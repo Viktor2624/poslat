@@ -1,115 +1,228 @@
+
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-  <meta charset="UTF-8">
-  <title>Pre kamošov</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre Katku ❤️</title>
 
-    .game {
-      text-align: center;
-      background: rgba(0,0,0,0.55);
-      padding: 40px;
-      border-radius: 16px;
-      max-width: 420px;
-      width: 90%;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    h1 {
-      margin-bottom: 10px;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #3b071c, #831c43, #d45b78);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  text-align: center;
+}
 
-    input {
-      padding: 12px;
-      width: 80%;
-      border-radius: 8px;
-      border: none;
-      margin-top: 15px;
-      font-size: 16px;
-      text-align: center;
-    }
+.container {
+  width: 90%;
+  max-width: 500px;
+  padding: 35px 20px;
+  background: rgba(40,0,15,0.5);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 25px;
+  box-shadow: 0 15px 50px #26000b80;
+  z-index: 2;
+}
 
-    button {
-      margin-top: 15px;
-      padding: 12px 30px;
-      border: none;
-      border-radius: 8px;
-      background: #4fd1c5;
-      color: #002;
-      font-size: 16px;
-      cursor: pointer;
-    }
+h1 {
+  font-size: 34px;
+  color: #ffd5df;
+}
 
-    button:hover {
-      background: #38b2ac;
-    }
+p {
+  font-size: 18px;
+  line-height: 1.7;
+}
 
-    .hint {
-      margin-top: 15px;
-      font-size: 14px;
-      opacity: 0.8;
-    }
+.gift {
+  font-size: 110px;
+  cursor: pointer;
+  display: inline-block;
+  margin: 25px 0;
+  transition: transform 0.4s;
+  animation: pulse 1.5s infinite;
+}
 
-    .win {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #0f2027;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-    }
+.gift:hover {
+  transform: scale(1.15) rotate(-5deg);
+}
 
-    .win h1 {
-      font-size: 48px;
-      color: #4fd1c5;
-    }
-  </style>
+@keyframes pulse {
+  50% { transform: scale(1.08); }
+}
+
+button {
+  background: #ffb6c8;
+  color: #5b102b;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: Arial;
+}
+
+button:hover {
+  background: white;
+}
+
+.hidden {
+  display: none;
+}
+
+.message {
+  animation: appear 1.5s ease forwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heart {
+  font-size: 45px;
+  margin: 15px;
+  animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.25); }
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  font-size: 22px;
+  pointer-events: none;
+  z-index: 5;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+.roses {
+  font-size: 45px;
+  margin: 15px;
+  animation: appear 2s ease;
+}
+
+small {
+  color: #ffd5df;
+  font-size: 16px;
+}
+</style>
 </head>
+
 <body>
 
-  <div class="game" id="game">
-    <h1></h1>
-    <p>Otázka pre teba</p>
+<div class="container" id="start">
+  <h1>Pre moju Katku ❤️</h1>
 
-    <p><strong>Odpovedz na otázku/strong></p>
-    <p>Ako sa máš?</p>
+  <p>
+    Mám pre teba jedno malé prekvapenie.
+    Nie je síce veľké, ale je z celého srdca.
+  </p>
 
-    <input type="text" id="answer" placeholder="Napíš odpoveď...">
-    <br>
-    <button onclick="checkAnswer()">Potvrdiť</button>
+  <p>Pripravená otvoriť si svoj darček?</p>
 
-    <div class="hint">
-      
-    </div>
+  <div class="gift" onclick="openGift()">🎁</div>
+
+  <br>
+  <button onclick="openGift()">Otvoriť darček ❤️</button>
+
+  <p><small>P.S. Je len a len tvoj.</small></p>
+</div>
+
+<div class="container hidden" id="surprise">
+  <div class="message">
+
+    <div class="roses">🌹🌹🌹</div>
+
+    <h1>Katka, ľúbim ťa! ❤️</h1>
+
+    <p>
+      Chcem, aby si vedela, že si pre mňa
+      nesmierne dôležitá.
+    </p>
+
+    <p>
+      Som vďačný za každý jeden okamih s tebou,
+      za tvoj úsmev, objatia, smiech aj všetky
+      tie malé chvíle, ktoré možno vyzerajú obyčajne,
+      ale pre mňa znamenajú veľmi veľa.
+    </p>
+
+    <p>
+      Možno ti to nehovorím vždy tak často,
+      ako by som mal, ale úprimne ťa ľúbim.
+      A som šťastný, že ťa mám.
+    </p>
+
+    <p>
+      Nechcem ti sľubovať dokonalý svet.
+      Chcem ti len sľúbiť, že sa budem snažiť,
+      aby si sa pri mne cítila milovaná,
+      šťastná a výnimočná.
+    </p>
+
+    <div class="heart">❤️</div>
+
+    <h2>Ľúbim ťa, Katka.</h2>
+
+    <small>Navždy tvoj ❤️</small>
+
   </div>
+</div>
 
-  <div class="win" id="win">
-    <h1>Mám ťa úprimne rád! 🫶<br><small>(a vážim si ťa)</small></h1>
-  </div>
+<script>
+function openGift() {
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("surprise").classList.remove("hidden");
 
-  <script>
-    function checkAnswer() {
-      const answer = document.getElementById("answer").value.trim();
-      if (answer.length > 0) {
-        document.getElementById("game").style.display = "none";
-        document.getElementById("win").style.display = "flex";
-      } else {
-        alert("Aspoň niečo napíš 😄");
-      }
-    }
-  </script>
+  // Padajúce lupienky a srdiečka
+  const symbols = ["🌹", "❤️", "🌸", "💗", "🌷"];
+
+  for (let i = 0; i < 50; i++) {
+    setTimeout(() => {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.innerHTML =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.animationDuration = (3 + Math.random() * 5) + "s";
+      petal.style.fontSize = (15 + Math.random() * 20) + "px";
+
+      document.body.appendChild(petal);
+
+      setTimeout(() => petal.remove(), 8000);
+    }, i * 100);
+  }
+}
+</script>
 
 </body>
 </html>
-
