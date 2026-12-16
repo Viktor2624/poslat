@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="sk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Služby – Click&amp;Roll | Video produkcia, Fotografia, Eventy &amp; Správa sociálnych sietí</title>
+    <meta name="description" content="Kompletný prehľad produkčných služieb štúdia Click&Roll vo Vranove nad Topľou. Reels a TikTok videá, reklamné spoty, produktová a priestorová fotografia, eventy, 4K dron a správa sociálnych sietí.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#FAF9F6',
+                        sand: '#F1EFE9',
+                        ink: '#111318',
+                        slatex: '#4B5563',
+                        line: '#E5E2DC',
+                        cobalt: {
+                            DEFAULT: '#1D4ED8',
+                            hover: '#1E40AF',
+                            soft: '#EFF6FF',
+                        },
+                        terracotta: {
+                            DEFAULT: '#D95D39',
+                            soft: '#FFF3EF',
+                        },
+                        midnight: '#111827',
+                    },
+                    fontFamily: {
+                        display: ['"Syne"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Syne, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #111318;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background-color: #1D4ED8;
+            color: #FFFFFF;
+        }
+
+        /* Jemná architektonická mriežka v Hero sekcii */
+        .hero-grid-bg {
+            background-color: #FAF9F6;
+            background-image:
+                linear-gradient(to right, rgba(17, 19, 24, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 19, 24, 0.045) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+
+        /* Karty s jemným tieňom a mikro-interakciou */
+        .studio-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E2DC;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease;
+        }
+        .studio-card:hover {
+            transform: translateY(-3px);
+            border-color: #C9C4B5;
+            box-shadow: 0 14px 30px -10px rgba(17, 19, 24, 0.08);
+        }
+
+        /* Scroll-reveal animácia */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 1. FIXNÁ NAVIGÁCIA V HLAVIČKE -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-line">
+        <div class="max-w-[1320px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            
+            <!-- Logo Click&Roll s terakotovým "&" -->
+            <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html')" class="flex items-center space-x-2.5 group shrink-0">
+                <span class="w-3 h-3 rounded-sm bg-cobalt group-hover:bg-terracotta transition-colors"></span>
+                <span class="font-display font-extrabold text-lg sm:text-xl tracking-[-0.02em] text-ink">
+                    Click<span class="text-terracotta">&amp;</span>Roll
+                </span>
+            </a>
+
+            <!-- Stredná navigácia -->
+            <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slatex">
+                <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html')" class="hover:text-ink transition-colors">Domov</a>
+                <a href="sluzby.html" class="text-cobalt font-bold relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-cobalt">Služby</a>
+                <a href="cennik.html" onclick="handleNavPreview(event, 'Cenník', 'cennik.html')" class="hover:text-ink transition-colors">Cenník</a>
+                <a href="kontakt.html" onclick="handleNavPreview(event, 'Kontakt', 'kontakt.html')" class="hover:text-ink transition-colors">Kontakt</a>
+                <a href="klient.html" onclick="handleNavPreview(event, 'Klientska zóna', 'klient.html')" class="inline-flex items-center space-x-1.5 font-mono text-xs font-bold px-3 py-1.5 rounded-lg bg-cobalt-soft text-cobalt border border-cobalt/20 hover:bg-cobalt hover:text-white transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                    <span>Klientská zóna</span>
+                </a>
+            </nav>
+
+            <!-- Pravá strana: CTA + Mobilné menu -->
+            <div class="flex items-center space-x-3">
+                <a href="cennik.html#dopyt" onclick="handleNavPreview(event, 'Nezáväzný dopyt', 'cennik.html#dopyt')" class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-lg bg-cobalt hover:bg-cobalt-hover text-white text-xs font-bold tracking-wide shadow-sm transition-colors">
+                    Nechajte si poradiť →
+                </a>
+                <button type="button" id="mobile-menu-btn" aria-label="Otvoriť menu" class="lg:hidden font-mono text-xs font-bold uppercase px-3 py-2 rounded-lg border border-line bg-white text-ink">
+                    Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- Responzívne mobilné menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-line px-4 py-5 space-y-3 text-sm shadow-lg">
+            <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html'); closeMobileMenu();" class="block py-1.5 text-slatex hover:text-ink">Domov</a>
+            <a href="sluzby.html" onclick="closeMobileMenu()" class="block py-1.5 text-cobalt font-bold">Služby</a>
+            <a href="cennik.html" onclick="handleNavPreview(event, 'Cenník', 'cennik.html'); closeMobileMenu();" class="block py-1.5 text-slatex hover:text-ink">Cenník</a>
+            <a href="kontakt.html" onclick="handleNavPreview(event, 'Kontakt', 'kontakt.html'); closeMobileMenu();" class="block py-1.5 text-slatex hover:text-ink">Kontakt</a>
+            <a href="klient.html" onclick="handleNavPreview(event, 'Klientska zóna', 'klient.html'); closeMobileMenu();" class="block py-1.5 text-terracotta font-bold">● Klientská zóna</a>
+            <div class="pt-3 border-t border-line">
+                <a href="cennik.html#dopyt" onclick="handleNavPreview(event, 'Nezáväzný dopyt', 'cennik.html#dopyt'); closeMobileMenu();" class="block text-center w-full py-2.5 rounded-lg bg-cobalt text-white text-xs font-bold">
+                    Nechajte si poradiť →
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast notifikácia (bez použitia alert) -->
+    <div id="studio-toast" class="fixed bottom-6 right-6 z-50 hidden bg-midnight text-white border border-cobalt rounded-xl px-5 py-3.5 shadow-2xl font-mono text-xs flex items-center space-x-3 max-w-md">
+        <span class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+        <span id="studio-toast-text">Prepojené v systéme Click&amp;Roll.</span>
+    </div>
+
+    <main id="top" class="pt-16 sm:pt-20">
+
+        <!-- 2. HERO SEKCIA -->
+        <section class="hero-grid-bg border-b border-line">
+            <div class="max-w-[1320px] mx-auto px-4 sm:px-8 py-14 sm:py-20 lg:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Ľavý stĺpec (7 cols) -->
+                    <div class="lg:col-span-7">
+                        <div class="flex flex-wrap items-center gap-2 mb-6">
+                            <span class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-terracotta-soft border border-terracotta/25 font-mono text-xs font-bold text-terracotta">
+                                <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+                                <span>SLUŽBY &amp; PRODUKCIA • CLICK&amp;ROLL</span>
+                            </span>
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-cobalt-soft border border-cobalt/20 font-mono text-xs font-bold text-cobalt">
+                                Vranov nad Topľou • Východné Slovensko &amp; Celá SR (0 € doprava do 30 km)
+                            </span>
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[58px] tracking-tight leading-[1.04] text-ink mb-6">
+                            Obsah pre značky, firmy aj <span class="text-cobalt">nezabudnuteľné eventy.</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slatex max-w-2xl leading-relaxed mb-8">
+                            Od dynamických Reels videí, produktovej fotografie a kompletnej správy firemných profilov až po aftermovie z koncertov, športových turnajov, osláv či 4K letecké zábery z dronu. Všetko zastrešíme pod jednou strechou.
+                        </p>
+
+                        <!-- Interaktívny filter služieb podľa publika -->
+                        <div class="space-y-3">
+                            <span class="block font-mono text-xs font-bold uppercase text-slatex">Filtrovať služby podľa zamerania:</span>
+                            <div class="inline-flex flex-wrap p-1.5 rounded-xl bg-sand border border-line gap-1.5" id="audience-filter-group">
+                                <button type="button" onclick="setAudienceFilter('all', this)" class="aud-btn px-4 py-2.5 rounded-lg bg-cobalt text-white text-xs font-bold shadow-sm transition-colors">
+                                    Všetky služby
+                                </button>
+                                <button type="button" onclick="setAudienceFilter('firms', this)" class="aud-btn px-4 py-2.5 rounded-lg text-slatex hover:text-ink text-xs font-semibold transition-colors">
+                                    Pre firmy a značky
+                                </button>
+                                <button type="button" onclick="setAudienceFilter('events', this)" class="aud-btn px-4 py-2.5 rounded-lg text-slatex hover:text-ink text-xs font-semibold transition-colors">
+                                    Pre eventy a jednotlivcov
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pravý stĺpec (5 cols): Interaktívny kamerový OSD hľadáčik (čisté SVG/HTML) -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white border border-line rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
+                            
+                            <!-- Prepínač režimu kamerového OSD -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-line">
+                                <span class="font-mono text-[11px] font-bold text-slatex uppercase">Kamerový OSD náhľad:</span>
+                                <div class="inline-flex rounded-lg bg-sand p-1 font-mono text-xs">
+                                    <button type="button" onclick="switchOsdMode('9:16', this)" class="osd-btn px-2.5 py-1 rounded-md bg-cobalt text-white font-bold transition-colors">9:16 Reels</button>
+                                    <button type="button" onclick="switchOsdMode('16:9', this)" class="osd-btn px-2.5 py-1 rounded-md text-slatex hover:text-ink font-medium transition-colors">16:9 Spot &amp; Event</button>
+                                    <button type="button" onclick="switchOsdMode('DRON', this)" class="osd-btn px-2.5 py-1 rounded-md text-slatex hover:text-ink font-medium transition-colors">4K Dron</button>
+                                </div>
+                            </div>
+
+                            <!-- Čistý SVG kamerový viewfinder bez externých obrázkov -->
+                            <div class="rounded-xl bg-midnight p-4 text-white relative overflow-hidden">
+                                <svg viewBox="0 0 420 220" class="w-full h-auto block" role="img" aria-label="Kamerový hľadáčik Click&Roll">
+                                    <!-- Mriežka tretín -->
+                                    <line x1="140" y1="12" x2="140" y2="208" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 3"/>
+                                    <line x1="280" y1="12" x2="280" y2="208" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 3"/>
+                                    <line x1="12" y1="78" x2="408" y2="78" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 3"/>
+                                    <line x1="12" y1="146" x2="408" y2="146" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 3"/>
+
+                                    <!-- Rohové zarážky hľadáčika -->
+                                    <path d="M16 32 V16 H36" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                                    <path d="M404 32 V16 H384" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                                    <path d="M16 188 V204 H36" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+                                    <path d="M404 188 V204 H384" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+
+                                    <!-- REC indikátor a telemetria -->
+                                    <circle cx="34" cy="36" r="5" fill="#D95D39"/>
+                                    <text id="osd-svg-rec" x="46" y="40" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">REC 4K • 1080×1920 VERTICAL</text>
+                                    <text id="osd-svg-badge" x="386" y="40" text-anchor="end" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">9:16 SAFE</text>
+
+                                    <!-- Dynamický rám bezpečnej zóny -->
+                                    <rect id="osd-svg-frame" x="155" y="48" width="110" height="128" rx="6" fill="rgba(29,78,216,0.22)" stroke="#FFFFFF" stroke-width="2"/>
+                                    <line x1="210" y1="102" x2="210" y2="122" stroke="#FFFFFF" stroke-width="1.5"/>
+                                    <line x1="200" y1="112" x2="220" y2="112" stroke="#FFFFFF" stroke-width="1.5"/>
+                                    <text id="osd-svg-center" x="210" y="156" text-anchor="middle" fill="#FCD34D" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">TITULKY &amp; HOOK ZÓNA</text>
+
+                                    <!-- Spodná lišta zvuku a batérie -->
+                                    <text id="osd-svg-audio" x="26" y="192" fill="rgba(255,255,255,0.78)" font-family="JetBrains Mono, monospace" font-size="10">DUAL WIRELESS MIC • -12dB</text>
+                                    <rect x="275" y="184" width="110" height="8" rx="2" fill="rgba(255,255,255,0.15)"/>
+                                    <rect x="275" y="184" width="82" height="8" rx="2" fill="#1D4ED8"/>
+                                    <rect x="357" y="184" width="16" height="8" rx="2" fill="#D95D39"/>
+                                </svg>
+                            </div>
+
+                            <!-- Technická poznámka režimu -->
+                            <div class="pt-1 flex items-center justify-between gap-2 font-mono text-xs">
+                                <div>
+                                    <span class="text-slatex block text-[10px] uppercase">VÝSTUPNÝ ŠTANDARD</span>
+                                    <span id="osd-spec-text" class="font-bold text-ink">IG Reels, TikTok, YouTube Shorts • 60 FPS</span>
+                                </div>
+                                <span id="osd-price-pill" class="px-2.5 py-1 rounded-md bg-terracotta-soft text-terracotta font-bold text-[11px] shrink-0">
+                                    od 60 € / 70 €
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SEKCIA 01 / ŠTYRI HLAVNÉ PRODUKČNÉ OBLASTI -->
+        <section id="oblasti" class="scroll-mt-24 border-b border-line py-16 sm:py-24 reveal-section">
+            <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <span class="font-mono text-xs font-bold text-cobalt uppercase tracking-widest block mb-2">01 / PRODUKČNÉ OBLASTI &amp; SLUŽBY</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight">
+                            Štyri piliere našej tvorby
+                        </h2>
+                    </div>
+                    <p id="audience-active-note" class="font-mono text-xs text-slatex">
+                        Zobrazené všetky 4 oblasti • Kliknite na „Detail výstupu“ pri každej službe
+                    </p>
+                </div>
+
+                <!-- Mriežka 4 hlavných produkčných oblastí -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="service-areas-grid">
+                    
+                    <!-- OBLASŤ 1: Reels & Video produkcia -->
+                    <article id="card-area-video" data-audience="firms" class="area-card studio-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-4 pb-5 mb-5 border-b border-line">
+                                <div class="flex items-center space-x-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-terracotta-soft border border-terracotta/25 flex items-center justify-center text-terracotta shrink-0">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="2" y="6" width="14" height="12" rx="2"/>
+                                            <path d="M16 10l6-3v10l-6-3v-4z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="font-mono text-[11px] font-bold text-terracotta uppercase">OBLASŤ 01 / VIDEO PRODUKCIA</span>
+                                        <h3 class="font-display font-bold text-xl sm:text-2xl text-ink">Reels &amp; Video produkcia</h3>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-alabaster border border-line font-mono text-[11px] font-bold text-ink shrink-0">
+                                    FIRMY &amp; ZNAČKY
+                                </span>
+                            </div>
+
+                            <div class="divide-y divide-line">
+                                <!-- 1.1 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">9:16 Reels / TikTok (do 30 s)</div>
+                                        <div class="text-xs text-slatex">Dynamické krátke videá so silným úvodom, hudbou a titulkami</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 70 € <span class="text-slatex font-normal">(od 60 € / 3+ mes.)</span></span>
+                                        <button type="button" onclick="openServiceModal('reels')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 1.2 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Reklamný spot (do 90 s)</div>
+                                        <div class="text-xs text-slatex">Reprezentatívny brandový spot na web, YouTube alebo kampaň</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 350 € <span class="text-slatex font-normal">(od 270 € / 3+ mes.)</span></span>
+                                        <button type="button" onclick="openServiceModal('spot')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 1.3 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Náborové video pre zamestnancov</div>
+                                        <div class="text-xs text-slatex">Autentický pohľad do tímu, ktorý osloví nových uchádzačov</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 250 € <span class="text-slatex font-normal">(od 200 € / 3+ mes.)</span></span>
+                                        <button type="button" onclick="openServiceModal('hiring')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 1.4 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Podcast produkcia na kľúč</div>
+                                        <div class="text-xs text-slatex">Viac-kamerový obraz, čistý štúdiový zvuk, strih + krátke klipy</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 300 € <span class="text-slatex font-normal">(od 250 € / 3+ mes.)</span></span>
+                                        <button type="button" onclick="openServiceModal('podcast')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 1.5 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Strih &amp; postprodukcia (z dodaných záberov)</div>
+                                        <div class="text-xs text-slatex">Zostriháme vaše vlastné zábery do pútavého videa s titulkami</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 7 € <span class="text-slatex font-normal">(od 5 €) / hod.</span></span>
+                                        <button type="button" onclick="openServiceModal('edit')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-line flex items-center justify-between font-mono text-xs">
+                            <span class="text-slatex">Dodanie zvyčajne do 5–7 prac. dní</span>
+                            <a href="cennik.html#konfigurator" onclick="handleNavPreview(event, 'Konfigurátor', 'cennik.html#konfigurator')" class="text-cobalt font-bold hover:underline">
+                                Naklikať videá v konfigurátore →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- OBLASŤ 2: Fotografia pre firmy & produkty -->
+                    <article id="card-area-photo" data-audience="firms" class="area-card studio-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-4 pb-5 mb-5 border-b border-line">
+                                <div class="flex items-center space-x-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-cobalt-soft border border-cobalt/25 flex items-center justify-center text-cobalt shrink-0">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+                                            <circle cx="12" cy="13" r="3.5"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="font-mono text-[11px] font-bold text-cobalt uppercase">OBLASŤ 02 / FOTOGRAFIA</span>
+                                        <h3 class="font-display font-bold text-xl sm:text-2xl text-ink">Fotografia pre firmy &amp; produkty</h3>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-alabaster border border-line font-mono text-[11px] font-bold text-ink shrink-0">
+                                    E-SHOP, WEB &amp; SIETE
+                                </span>
+                            </div>
+
+                            <div class="divide-y divide-line">
+                                <!-- 2.1 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Produktová fotografia s retušou</div>
+                                        <div class="text-xs text-slatex">Čisté katalógové aj aranžované zábery produktov na web a siete</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 10 € <span class="text-slatex font-normal">(od 7 €) / ks</span></span>
+                                        <button type="button" onclick="openServiceModal('productPhoto')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 2.2 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Fotenie priestorov &amp; prevádzok</div>
+                                        <div class="text-xs text-slatex">Interiéry predajní, kancelárií, kliník, ubytovania a realít</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 20 € <span class="text-slatex font-normal">(od 15 €) / ks</span></span>
+                                        <button type="button" onclick="openServiceModal('spacePhoto')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 2.3 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Gastro &amp; menu fotografia</div>
+                                        <div class="text-xs text-slatex">Chutné zábery jedál, dezertov, kávy a nápojov pre gastro</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-terracotta">od 140 €</span>
+                                        <button type="button" onclick="openServiceModal('gastroPhoto')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 2.4 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Biznis portréty tímu</div>
+                                        <div class="text-xs text-slatex">Prirodzené portréty majiteľov, maklérov, lekárov či tímu</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-terracotta">od 90 €</span>
+                                        <button type="button" onclick="openServiceModal('portraitPhoto')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 2.5 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Lifestyle &amp; brand fotenie</div>
+                                        <div class="text-xs text-slatex">Uvoľnené zábery pri práci, v exteriéri alebo pre osobnú značku</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-terracotta">od 110 €</span>
+                                        <button type="button" onclick="openServiceModal('lifestylePhoto')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-line flex items-center justify-between font-mono text-xs">
+                            <span class="text-slatex">Web + plné tlačové rozlíšenie</span>
+                            <a href="cennik.html#samostatny-cennik" onclick="handleNavPreview(event, 'Cenník fotografií', 'cennik.html#samostatny-cennik')" class="text-cobalt font-bold hover:underline">
+                                Kompletný cenník fotografií →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- OBLASŤ 3: Eventy, oslavy & letecké zábery 4K -->
+                    <article id="card-area-events" data-audience="events" class="area-card studio-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-4 pb-5 mb-5 border-b border-line">
+                                <div class="flex items-center space-x-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-terracotta-soft border border-terracotta/25 flex items-center justify-center text-terracotta shrink-0">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="3"/>
+                                            <path d="M5 5l3.5 3.5M19 5l-3.5 3.5M5 19l3.5-3.5M19 19l-3.5-3.5"/>
+                                            <circle cx="4.5" cy="4.5" r="2"/>
+                                            <circle cx="19.5" cy="4.5" r="2"/>
+                                            <circle cx="4.5" cy="19.5" r="2"/>
+                                            <circle cx="19.5" cy="19.5" r="2"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="font-mono text-[11px] font-bold text-terracotta uppercase">OBLASŤ 03 / EVENTY &amp; DRON 4K</span>
+                                        <h3 class="font-display font-bold text-xl sm:text-2xl text-ink">Eventy, oslavy &amp; letecké zábery 4K</h3>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-terracotta-soft border border-terracotta/25 font-mono text-[11px] font-bold text-terracotta shrink-0">
+                                    EVENTY &amp; JEDNOTLIVCI
+                                </span>
+                            </div>
+
+                            <div class="divide-y divide-line">
+                                <!-- 3.1 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Eventové video aftermovie</div>
+                                        <div class="text-xs text-slatex">Dynamický zostrih z firemných akcií, plesov a osláv</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 250 € <span class="text-slatex font-normal">(od 200 € / 3+ mes.)</span></span>
+                                        <button type="button" onclick="openServiceModal('eventVideo')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 3.2 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Eventová foto reportáž</div>
+                                        <div class="text-xs text-slatex">Živé momentky, atmosféra publika, program a detaily</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 250 € <span class="text-slatex font-normal">(od 200 € / 3+ mes.)</span></span>
+                                        <button type="button" onclick="openServiceModal('eventPhoto')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 3.3 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Svadobné highlight video &amp; stužkové</div>
+                                        <div class="text-xs text-slatex">Emotívny 2–4 minútový zostrih najkrajších okamihov dňa</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-terracotta">od 290 €</span>
+                                        <button type="button" onclick="openServiceModal('weddingVideo')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 3.4 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Koncerty, festivaly a športové akcie</div>
+                                        <div class="text-xs text-slatex">Akčný strih, svetelná šou aj krátke Reels pre propagáciu</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 250 €</span>
+                                        <button type="button" onclick="openServiceModal('concertSport')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 3.5 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Dronové letecké zábery 4K</div>
+                                        <div class="text-xs text-slatex">Letecké pohľady na sídla firiem, stavby, reality aj podujatia</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-terracotta">od 120 €</span>
+                                        <button type="button" onclick="openServiceModal('drone4k')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-line flex items-center justify-between font-mono text-xs">
+                            <span class="text-slatex">Rýchly výber záberov už do 48 hodín</span>
+                            <a href="cennik.html#dopyt" onclick="handleNavPreview(event, 'Overiť termín', 'cennik.html#dopyt')" class="text-terracotta font-bold hover:underline">
+                                Overiť voľný termín akcie →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- OBLASŤ 4: Správa sociálnych sietí & Dizajn -->
+                    <article id="card-area-social" data-audience="firms" class="area-card studio-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-4 pb-5 mb-5 border-b border-line">
+                                <div class="flex items-center space-x-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-cobalt-soft border border-cobalt/25 flex items-center justify-center text-cobalt shrink-0">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                                            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                                            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                                            <path d="M14 17.5h7M17.5 14v7"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="font-mono text-[11px] font-bold text-cobalt uppercase">OBLASŤ 04 / SOCIÁLNE SIETE &amp; DIZAJN</span>
+                                        <h3 class="font-display font-bold text-xl sm:text-2xl text-ink">Správa sociálnych sietí &amp; Dizajn</h3>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-alabaster border border-line font-mono text-[11px] font-bold text-ink shrink-0">
+                                    IG • FB • TIKTOK
+                                </span>
+                            </div>
+
+                            <div class="divide-y divide-line">
+                                <!-- 4.1 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Kompletná správa 1 siete</div>
+                                        <div class="text-xs text-slatex">Obsahový plán, pútavé texty, publikovanie a správa profilu</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 200 € <span class="text-slatex font-normal">(od 100 € / 3+ mes.)</span></span>
+                                        <button type="button" onclick="openServiceModal('socialManage')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 4.2 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Jednotná vizuálna identita sietí</div>
+                                        <div class="text-xs text-slatex">Upraviteľné šablóny, farby, typografia a ikony Highlights</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 250 € <span class="text-slatex font-normal">(od 150 € / 3+ mes.)</span></span>
+                                        <button type="button" onclick="openServiceModal('visualId')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 4.3 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Grafický príspevok na mieru</div>
+                                        <div class="text-xs text-slatex">Prehľadný predajný vizuál, akcia alebo edukačný carousel</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 50 € <span class="text-slatex font-normal">(od 40 € / 3+ mes.)</span></span>
+                                        <button type="button" onclick="openServiceModal('graphics')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 4.4 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Audit profilu &amp; Návrh kreatívnych kampaní</div>
+                                        <div class="text-xs text-slatex">Analýza účtu (od 300 €) a koncept kampaní (od 50 €)</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-cobalt">od 300 € / od 50 €</span>
+                                        <button type="button" onclick="openServiceModal('auditCampaign')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 4.5 -->
+                                <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div>
+                                        <div class="font-bold text-sm text-ink">Meta Ads správa reklám</div>
+                                        <div class="text-xs text-slatex">Cielenie a priebežná optimalizácia kampaní na IG a FB</div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 shrink-0">
+                                        <span class="font-mono text-xs font-bold text-terracotta">Individuálne</span>
+                                        <button type="button" onclick="openServiceModal('metaAds')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                            Detail výstupu
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-line flex items-center justify-between font-mono text-xs">
+                            <span class="text-slatex">Najvýhodnejšie v mesačných balíkoch</span>
+                            <a href="cennik.html#baliky" onclick="handleNavPreview(event, 'Mesačné balíky', 'cennik.html#baliky')" class="text-cobalt font-bold hover:underline">
+                                Porovnať balíky START / GROW / PRO →
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SEKCIA 02 / NATÁČACÍ DEŇ BEZ STRESU (INTERAKTÍVNA 4-KROKOVÁ ČASOVÁ OS - PIESKOVÝ PÁS #F1EFE9) -->
+        <section id="natacaci-den" class="bg-sand border-b border-line py-16 sm:py-24 reveal-section">
+            <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+                
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <span class="font-mono text-xs font-bold text-terracotta uppercase tracking-widest block mb-2">02 / NATÁČACÍ DEŇ BEZ STRESU</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight">
+                            Štyri kroky od prípravy po finálne schválenie
+                        </h2>
+                    </div>
+                    <p class="text-sm text-slatex max-w-md">
+                        Kliknite na jednotlivé kroky časovej osi a pozrite si, ako prebieha spolupráca v prevádzke aj na evente.
+                    </p>
+                </div>
+
+                <!-- 4 klikateľné kroky časovej osi -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8" id="shootday-steps">
+                    <button type="button" onclick="selectShootStep(0, this)" class="sday-btn text-left rounded-2xl bg-white border-2 border-cobalt p-6 shadow-md transition-all">
+                        <div class="flex items-center justify-between font-mono text-xs mb-3">
+                            <span class="px-2.5 py-1 rounded bg-cobalt text-white font-bold">01</span>
+                            <span class="text-cobalt font-bold">48 HOD. VOPRED</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink mb-2">Príprava &amp; Call Sheet</h3>
+                        <p class="text-xs text-slatex leading-relaxed">
+                            Dostanete presný zoznam záberov a 3 jednoduché oporné body bez nutnosti učiť sa scenáre naspamäť.
+                        </p>
+                    </button>
+
+                    <button type="button" onclick="selectShootStep(1, this)" class="sday-btn text-left rounded-2xl bg-white border border-line hover:border-cobalt/50 p-6 transition-all">
+                        <div class="flex items-center justify-between font-mono text-xs mb-3">
+                            <span class="px-2.5 py-1 rounded bg-sand text-ink font-bold">02</span>
+                            <span class="text-slatex font-semibold">NA MIESTE</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink mb-2">Natáčanie v prevádzke alebo na evente</h3>
+                        <p class="text-xs text-slatex leading-relaxed">
+                            Prídeme s 4K kamerou, svetlami, zvukom aj dronom a natočíme obsah na celý mesiac alebo celú akciu.
+                        </p>
+                    </button>
+
+                    <button type="button" onclick="selectShootStep(2, this)" class="sday-btn text-left rounded-2xl bg-white border border-line hover:border-cobalt/50 p-6 transition-all">
+                        <div class="flex items-center justify-between font-mono text-xs mb-3">
+                            <span class="px-2.5 py-1 rounded bg-sand text-ink font-bold">03</span>
+                            <span class="text-slatex font-semibold">STRIŽŇA &amp; RETUŠ</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink mb-2">Strih, farby a zvuk</h3>
+                        <p class="text-xs text-slatex leading-relaxed">
+                            Dynamický strih do hudby, čitateľné titulky v bezpečnej zóne, farebný grading a retuš fotografií.
+                        </p>
+                    </button>
+
+                    <button type="button" onclick="selectShootStep(3, this)" class="sday-btn text-left rounded-2xl bg-white border border-line hover:border-cobalt/50 p-6 transition-all">
+                        <div class="flex items-center justify-between font-mono text-xs mb-3">
+                            <span class="px-2.5 py-1 rounded bg-sand text-ink font-bold">04</span>
+                            <span class="text-terracotta font-bold">KLIENTSKÁ ZÓNA</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink mb-2">Kontrola v Klientskej zóne</h3>
+                        <p class="text-xs text-slatex leading-relaxed">
+                            Prehliadka výstupov s timecode pripomienkami k presnej sekunde a schválením jedným klikom.
+                        </p>
+                    </button>
+                </div>
+
+                <!-- Detail aktívneho kroku časovej osi -->
+                <div class="rounded-2xl bg-white border border-line p-6 sm:p-8 shadow-sm space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                        <span class="font-bold text-ink uppercase">INTERAKTÍVNA ČASOVÁ OS SPOLUPRÁCE</span>
+                        <span id="sday-badge" class="px-3 py-1 rounded-md bg-cobalt-soft text-cobalt font-bold">KROK 01 / PRÍPRAVA &amp; CALL SHEET</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="w-full h-3 rounded-full bg-sand overflow-hidden p-0.5 border border-line">
+                            <div id="sday-progress-bar" class="h-full rounded-full bg-cobalt transition-all duration-300" style="width: 25%;"></div>
+                        </div>
+                        <div class="grid grid-cols-4 font-mono text-[10px] sm:text-xs text-slatex">
+                            <span class="font-bold text-cobalt">01. Call Sheet</span>
+                            <span class="text-center">02. Natáčanie</span>
+                            <span class="text-center">03. Postprodukcia</span>
+                            <span class="text-right">04. Timecode kontrola</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-line items-center">
+                        <div class="lg:col-span-8 space-y-2">
+                            <h4 id="sday-detail-title" class="font-display font-bold text-xl sm:text-2xl text-ink">
+                                01. Príprava &amp; Call Sheet — jasný plán bez zbytočného stresu
+                            </h4>
+                            <p id="sday-detail-desc" class="text-sm text-slatex leading-relaxed">
+                                Ešte pred natáčaním pripravíme prehľadný Call Sheet: časový harmonogram záberov, tipy na prípravu priestoru či produktov a 3 jednoduché otázky, na ktoré pred kamerou odpoviete vlastnými slovami.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-4 p-4 rounded-xl bg-alabaster border border-line font-mono text-xs space-y-1.5">
+                            <div class="text-slatex text-[10px] uppercase">VÁŠ ČASOVÝ VKLAD:</div>
+                            <div id="sday-client-time" class="text-base font-bold text-terracotta">cca 15 minút (odsúhlasenie plánu)</div>
+                            <div id="sday-output-note" class="text-ink font-semibold pt-1">Výstup: Call Sheet &amp; scenár záberov</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. SEKCIA 03 / TECHNICKÝ ŠTANDARD & RÝCHLE PREPOJENIE NA BALÍKY (KONTRASTNÝ TMAVÝ BLOK #111827) -->
+        <section id="technicky-standard" class="bg-midnight text-white py-16 sm:py-24 reveal-section">
+            <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+                
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 mb-12 border-b border-white/15">
+                    <div>
+                        <span class="font-mono text-xs font-bold text-terracotta uppercase tracking-widest block mb-2">03 / TECHNICKÝ ŠTANDARD &amp; BALÍKY</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+                            4K produkcia v teréne &amp; výhodné balíčky
+                        </h2>
+                    </div>
+                    <p class="text-sm text-gray-300 max-w-md">
+                        Kompletnú obrazovú, svetelnú aj zvukovú techniku vozíme priamo za vami. Vo Vranove nad Topľou a okolí do 30 km máte dopravu pri balíkoch za 0 €.
+                    </p>
+                </div>
+
+                <!-- 4 technické piliere -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/15 p-6 space-y-2.5">
+                        <span class="font-mono text-xs font-bold text-terracotta">01 / OBRAZ 4K</span>
+                        <h3 class="font-display font-bold text-lg text-white">4K Cinema &amp; 100 fps</h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            Ostrý obraz a plynulé spomalené zábery produktov, gastronómie, interiérov aj dynamických eventov.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/15 p-6 space-y-2.5">
+                        <span class="font-mono text-xs font-bold text-cobalt">02 / DRON &amp; STABILIZÁCIA</span>
+                        <h3 class="font-display font-bold text-lg text-white">Letecké 4K &amp; Gimbal</h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            Stabilizované prehliadky priestorov bez trasenia a letecké zábery zo vzduchu pre firmy, reality aj podujatia.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/15 p-6 space-y-2.5">
+                        <span class="font-mono text-xs font-bold text-terracotta">03 / ZVUK &amp; SVETLO</span>
+                        <h3 class="font-display font-bold text-lg text-white">Bezdrôtový zvuk &amp; LED</h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            Čistý hlas pri rozhovoroch a podcastoch aj prenosné štúdiové svetlá do každej prevádzky.
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/15 p-6 space-y-2.5">
+                        <span class="font-mono text-xs font-bold text-cobalt">04 / MULTI-FORMÁT</span>
+                        <h3 class="font-display font-bold text-lg text-white">IG • TikTok • Web • Tlač</h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            Exporty pripravené na mieru pre sociálne siete (9:16, 4:5), webové bannery (16:9) aj tlačové katalógy.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rýchle prepojenie na balíky START, GROW a PRO -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/15 p-6 flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between font-mono text-xs pb-3 mb-4 border-b border-white/15">
+                                <span class="font-bold text-white">START BALÍČEK</span>
+                                <span class="text-gray-400">OD 3 MES. / 1×</span>
+                            </div>
+                            <div class="font-mono text-3xl font-bold text-white">od 350 € <span class="text-xs font-normal text-gray-400">/ mes.</span></div>
+                            <div class="font-mono text-xs text-gray-400 mt-1">Jednorazovo: od 500 €</div>
+                            <p class="text-xs text-gray-300 mt-3 leading-relaxed">
+                                2 sociálne siete, 4 short videá, 4 grafické príspevky, 4 Stories a 1 natáčací blok mesačne.
+                            </p>
+                        </div>
+                        <a href="cennik.html#baliky" onclick="handleNavPreview(event, 'START balíček', 'cennik.html#baliky')" class="block text-center w-full py-3 rounded-xl bg-white/10 hover:bg-cobalt text-white font-mono text-xs font-bold transition-colors">
+                            Pozrieť START v cenníku →
+                        </a>
+                    </div>
+
+                    <div class="rounded-2xl bg-white/[0.08] border-2 border-cobalt p-6 flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between font-mono text-xs pb-3 mb-4 border-b border-white/15">
+                                <span class="font-bold text-white">GROW BALÍČEK</span>
+                                <span class="px-2 py-0.5 rounded bg-cobalt text-white font-bold text-[10px]">NAJČASTEJŠIA VOĽBA</span>
+                            </div>
+                            <div class="font-mono text-3xl font-bold text-white">od 550 € <span class="text-xs font-normal text-gray-400">/ mes.</span></div>
+                            <div class="font-mono text-xs text-gray-400 mt-1">Jednorazovo: od 800 €</div>
+                            <p class="text-xs text-gray-300 mt-3 leading-relaxed">
+                                2 sociálne siete, 6 short videí, 10 fotografií, 4 grafiky, 6 Stories a 1 natáčací blok mesačne.
+                            </p>
+                        </div>
+                        <a href="cennik.html#baliky" onclick="handleNavPreview(event, 'GROW balíček', 'cennik.html#baliky')" class="block text-center w-full py-3 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold transition-colors">
+                            Pozrieť GROW v cenníku →
+                        </a>
+                    </div>
+
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/15 p-6 flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between font-mono text-xs pb-3 mb-4 border-b border-white/15">
+                                <span class="font-bold text-white">PRO BALÍČEK</span>
+                                <span class="text-terracotta font-bold">2× NATÁČANIE</span>
+                            </div>
+                            <div class="font-mono text-3xl font-bold text-white">od 800 € <span class="text-xs font-normal text-gray-400">/ mes.</span></div>
+                            <div class="font-mono text-xs text-gray-400 mt-1">Jednorazovo: od 1 200 €</div>
+                            <p class="text-xs text-gray-300 mt-3 leading-relaxed">
+                                2 siete, 6 short videí, 1 reklamný spot, 12 fotografií, 6 grafík, 6 Stories a 2 natáčacie bloky.
+                            </p>
+                        </div>
+                        <a href="cennik.html#baliky" onclick="handleNavPreview(event, 'PRO balíček', 'cennik.html#baliky')" class="block text-center w-full py-3 rounded-xl bg-white/10 hover:bg-cobalt text-white font-mono text-xs font-bold transition-colors">
+                            Pozrieť PRO v cenníku →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 6. PÄTIČKA CLICK&ROLL -->
+    <footer class="bg-sand border-t border-line py-12 text-xs text-slatex">
+        <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-line">
+                <div class="md:col-span-5 space-y-3">
+                    <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html')" class="inline-flex items-center space-x-2.5">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-cobalt"></span>
+                        <span class="font-display font-extrabold text-lg tracking-[-0.02em] text-ink">
+                            Click<span class="text-terracotta">&amp;</span>Roll
+                        </span>
+                    </a>
+                    <p class="text-xs text-slatex max-w-sm leading-relaxed">
+                        Kreatívne a produkčné štúdio so sídlom vo Vranove nad Topľou. Krátke videá Reels/TikTok, reklamné spoty, fotografia, eventy, 4K dron a správa sociálnych sietí.
+                    </p>
+                </div>
+
+                <div class="md:col-span-4 space-y-2 font-mono text-xs">
+                    <div class="font-bold text-ink uppercase text-[11px]">Lokalita &amp; Kontakt</div>
+                    <div>Vranov nad Topľou • Prešov • Košice • Celá SR</div>
+                    <div>
+                        <a href="mailto:ahoj@clickandroll.sk" class="text-cobalt font-bold hover:underline">ahoj@clickandroll.sk</a>
+                    </div>
+                    <div>0 € doprava vo Vranove nad Topľou a do 30 km</div>
+                </div>
+
+                <div class="md:col-span-3 space-y-2 font-mono text-xs">
+                    <div class="font-bold text-ink uppercase text-[11px]">Podstránky</div>
+                    <div class="flex flex-col space-y-1.5">
+                        <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html')" class="hover:text-cobalt transition-colors">Domov</a>
+                        <a href="sluzby.html" class="text-cobalt font-bold">Služby</a>
+                        <a href="cennik.html" onclick="handleNavPreview(event, 'Cenník', 'cennik.html')" class="hover:text-cobalt transition-colors">Cenník</a>
+                        <a href="kontakt.html" onclick="handleNavPreview(event, 'Kontakt', 'kontakt.html')" class="hover:text-cobalt transition-colors">Kontakt</a>
+                        <a href="klient.html" onclick="handleNavPreview(event, 'Klientska zóna', 'klient.html')" class="hover:text-terracotta transition-colors">Klientská zóna</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px]">
+                <div>© 2026 Click&amp;Roll — Všetky práva vyhradené.</div>
+                <div class="flex items-center space-x-5">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-cobalt transition-colors">Instagram</a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener" class="hover:text-cobalt transition-colors">TikTok</a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener" class="hover:text-cobalt transition-colors">YouTube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODÁLNE OKNO: DETAIL VÝSTUPU SLUŽBY -->
+    <div id="service-detail-modal" class="fixed inset-0 z-50 hidden bg-midnight/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl rounded-2xl bg-white border border-line overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-alabaster">
+                <span id="sm-category" class="font-mono text-xs font-bold text-terracotta">DETAIL VÝSTUPU SLUŽBY</span>
+                <button type="button" onclick="closeServiceModal()" class="font-mono text-xs font-bold px-3 py-1.5 rounded-lg bg-white border border-line text-ink hover:border-cobalt">
+                    Zavrieť ✕
+                </button>
+            </div>
+            <div class="p-6 sm:p-7 space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <h4 id="sm-title" class="font-display font-bold text-2xl text-ink">Názov služby</h4>
+                    <span id="sm-price" class="px-3 py-1 rounded-lg bg-cobalt-soft text-cobalt font-mono text-xs font-bold shrink-0">od 70 €</span>
+                </div>
+
+                <div class="space-y-4 text-sm text-slatex leading-relaxed">
+                    <div class="p-4 rounded-xl bg-alabaster border border-line">
+                        <div class="font-mono text-[11px] font-bold text-ink uppercase mb-1">1. Rozpis finálneho výstupu</div>
+                        <p id="sm-deliverables" class="text-xs sm:text-sm text-ink"></p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-alabaster border border-line">
+                        <div class="font-mono text-[11px] font-bold text-ink uppercase mb-1">2. Príprava klienta &amp; priebeh produkcie</div>
+                        <p id="sm-process" class="text-xs sm:text-sm text-slatex"></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-sand border border-line font-mono text-xs">
+                    <div>
+                        <span class="text-slatex block text-[10px]">ČAS DODANIA</span>
+                        <span id="sm-delivery" class="font-bold text-ink">Do 5 pracovných dní</span>
+                    </div>
+                    <div>
+                        <span class="text-slatex block text-[10px]">ODOVZDANIE &amp; SCHVÁLENIE</span>
+                        <span id="sm-format" class="font-bold text-cobalt">Klientska zóna Click&amp;Roll</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
+                    <a href="cennik.html" onclick="handleNavPreview(event, 'Cenník', 'cennik.html'); closeServiceModal();" class="px-4 py-3 rounded-xl bg-alabaster hover:bg-sand border border-line text-ink text-xs font-bold">
+                        Otvoriť cenník
+                    </a>
+                    <a href="cennik.html#dopyt" onclick="handleNavPreview(event, 'Nezáväzný dopyt', 'cennik.html#dopyt'); closeServiceModal();" class="px-5 py-3 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-bold">
+                        Dopytovať túto službu →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vanilla JavaScript -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mobilné menu & Toast notifikácia
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            }
+            window.closeMobileMenu = function () {
+                if (mobileMenu) mobileMenu.classList.add('hidden');
+            };
+
+            function showToast(msg) {
+                const toast = document.getElementById('studio-toast');
+                const text = document.getElementById('studio-toast-text');
+                if (!toast || !text) return;
+                text.textContent = msg;
+                toast.classList.remove('hidden');
+                clearTimeout(window._crToast);
+                window._crToast = setTimeout(() => toast.classList.add('hidden'), 3400);
+            }
+
+            window.handleNavPreview = function (event, label, url) {
+                if (window.location.protocol === 'about:' || window.location.href.includes('srcdoc')) {
+                    event.preventDefault();
+                    showToast(`Podstránka „${label}“ (${url}) je prepojená v projekte Click&Roll.`);
+                }
+            };
+
+            // 2. Scroll reveal animácia
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                });
+            }, { threshold: 0.08 });
+            document.querySelectorAll('.reveal-section').forEach(el => observer.observe(el));
+
+            // 3. Interaktívny kamerový OSD hľadáčik v Hero sekcii
+            const OSD_MODES = {
+                '9:16': {
+                    rec: 'REC 4K • 1080×1920 VERTICAL',
+                    badge: '9:16 SAFE',
+                    x: '155', y: '48', w: '110', h: '128',
+                    center: 'TITULKY & HOOK ZÓNA',
+                    audio: 'DUAL WIRELESS MIC • -12dB',
+                    spec: 'IG Reels, TikTok, YouTube Shorts • 60 FPS',
+                    price: 'od 60 € / 70 €'
+                },
+                '16:9': {
+                    rec: 'REC 4K • 3840×2160 CINEMA',
+                    badge: '16:9 WIDE',
+                    x: '76', y: '62', w: '268', h: '104',
+                    center: 'REKLAMNÝ SPOT & EVENT FRAME',
+                    audio: 'STEREO + LAVALIER • 24-BIT',
+                    spec: 'Web, YouTube, Reklamné spoty & Eventy',
+                    price: 'od 200 € / 350 €'
+                },
+                'DRON': {
+                    rec: 'AIR 4K • ALT 68M • GPS LOCK',
+                    badge: '4K DRON',
+                    x: '96', y: '56', w: '228', h: '114',
+                    center: 'LETECKÝ PANORAMATICKÝ ZÁBER',
+                    audio: '4K 60FPS • ND FILTER • HORIZON LOCK',
+                    spec: 'Exteriéry firiem, stavby, reality & eventy',
+                    price: 'od 120 € / výjazd'
+                }
+            };
+
+            window.switchOsdMode = function (mode, btnEl) {
+                document.querySelectorAll('.osd-btn').forEach(btn => {
+                    btn.className = 'osd-btn px-2.5 py-1 rounded-md text-slatex hover:text-ink font-medium transition-colors';
+                });
+                if (btnEl) {
+                    btnEl.className = 'osd-btn px-2.5 py-1 rounded-md bg-cobalt text-white font-bold transition-colors';
+                }
+
+                const info = OSD_MODES[mode];
+                if (!info) return;
+                document.getElementById('osd-svg-rec').textContent = info.rec;
+                document.getElementById('osd-svg-badge').textContent = info.badge;
+                const frame = document.getElementById('osd-svg-frame');
+                frame.setAttribute('x', info.x);
+                frame.setAttribute('y', info.y);
+                frame.setAttribute('width', info.w);
+                frame.setAttribute('height', info.h);
+                document.getElementById('osd-svg-center').textContent = info.center;
+                document.getElementById('osd-svg-audio').textContent = info.audio;
+                document.getElementById('osd-spec-text').textContent = info.spec;
+                document.getElementById('osd-price-pill').textContent = info.price;
+            };
+
+            // 4. Interaktívny filter služieb podľa publika
+            window.setAudienceFilter = function (mode, btnEl) {
+                document.querySelectorAll('.aud-btn').forEach(btn => {
+                    btn.className = 'aud-btn px-4 py-2.5 rounded-lg text-slatex hover:text-ink text-xs font-semibold transition-colors';
+                });
+                if (btnEl) {
+                    btnEl.className = 'aud-btn px-4 py-2.5 rounded-lg bg-cobalt text-white text-xs font-bold shadow-sm transition-colors';
+                }
+
+                const note = document.getElementById('audience-active-note');
+                const cards = document.querySelectorAll('.area-card');
+
+                cards.forEach(card => {
+                    const aud = card.getAttribute('data-audience');
+                    if (mode === 'all') {
+                        card.classList.remove('hidden', 'ring-2', 'ring-cobalt');
+                    } else if (aud === mode) {
+                        card.classList.remove('hidden');
+                        card.classList.add('ring-2', 'ring-cobalt');
+                    } else {
+                        card.classList.add('hidden');
+                        card.classList.remove('ring-2', 'ring-cobalt');
+                    }
+                });
+
+                if (note) {
+                    if (mode === 'firms') {
+                        note.textContent = 'Zobrazené služby pre firmy a značky (Video, Fotografia, Správa sietí)';
+                    } else if (mode === 'events') {
+                        note.textContent = 'Zobrazené služby pre eventy, oslavy, koncerty, šport a 4K dron';
+                    } else {
+                        note.textContent = 'Zobrazené všetky 4 oblasti • Kliknite na „Detail výstupu“ pri každej službe';
+                    }
+                }
+            };
+
+            // 5. Dáta pre Modálne okno „Detail výstupu“
+            const SERVICE_DETAILS = {
+                reels: {
+                    cat: 'OBLASŤ 01 / REELS & VIDEO PRODUKCIA',
+                    title: '9:16 Reels / TikTok (do 30 s)',
+                    price: 'od 70 € (od 60 € / 3+ mes.)',
+                    deliverables: '1 hotové vertikálne video (1080×1920 px, MP4) s dynamickým strihom, čitateľnými titulkami v bezpečnej zóne mobilu, farebnou úpravou a návrhom popisu príspevku.',
+                    process: 'Klientovi stačí potvrdiť 3 témy v Call Sheete. Na mieste natočíme zábery v 4K s bezdrôtovým mikrofónom a svetlom bez nutnosti učiť sa texty naspamäť.',
+                    delivery: 'Do 5 pracovných dní',
+                    format: '9:16 MP4 + Klientska zóna Click&Roll'
+                },
+                spot: {
+                    cat: 'OBLASŤ 01 / REELS & VIDEO PRODUKCIA',
+                    title: 'Reklamný spot (do 90 s)',
+                    price: 'od 350 € (od 270 € / 3+ mes.)',
+                    deliverables: 'Reprezentatívne 4K video (16:9 na web a YouTube + vertikálny orez pre reklamu) s profesionálnym zvukom, hudobným podmrazom a farebným gradingom.',
+                    process: 'Spoločne definujeme hlavný odkaz značky, pripravíme zoznam scén a natočíme reprezentatívne zábery vo vašej prevádzke alebo v teréne.',
+                    delivery: '5 – 7 pracovných dní',
+                    format: '3840×2160 4K Master + Web verzia'
+                },
+                hiring: {
+                    cat: 'OBLASŤ 01 / REELS & VIDEO PRODUKCIA',
+                    title: 'Náborové video pre zamestnancov',
+                    price: 'od 250 € (od 200 € / 3+ mes.)',
+                    deliverables: 'Autentické náborové video predstavujúce pracovné prostredie, tím a benefity firmy vrátane čitateľných titulkov a kontaktnej výzvy pre uchádzačov.',
+                    process: 'Kolegom položíme 3 jednoduché otázky bez umelého strojenia a doplníme ich o autentické zábery z bežného pracovného dňa.',
+                    delivery: '5 – 7 pracovných dní',
+                    format: '16:9 + 9:16 pre IG, FB a LinkedIn'
+                },
+                podcast: {
+                    cat: 'OBLASŤ 01 / REELS & VIDEO PRODUKCIA',
+                    title: 'Podcast produkcia na kľúč',
+                    price: 'od 300 € (od 250 € / 3+ mes.)',
+                    deliverables: 'Kompletná zostrihaná epizóda z viacerých kamier so štúdiovým zvukom z mikrofónov + krátke vertikálne klipy (Reels/Shorts) na propagáciu epizódy.',
+                    process: 'Prinesieme kamerovú, svetelnú aj zvukovú techniku priamo k vám alebo do dohodnutého priestoru, všetko zapojíme a postprodukčne spracujeme.',
+                    delivery: 'Do 5 pracovných dní',
+                    format: '4K Full Epizóda + 9:16 promo ukážky'
+                },
+                edit: {
+                    cat: 'OBLASŤ 01 / REELS & VIDEO PRODUKCIA',
+                    title: 'Strih & postprodukcia (z dodaných záberov)',
+                    price: 'od 7 € / hod. (od 5 € / 3+ mes.)',
+                    deliverables: 'Dynamicky zostrihané video z vašich vlastných záberov (z mobilu alebo kamery) vrátane titulkov, hudby, vystrihnutia hluchých miest a farebného doladenia.',
+                    process: 'Nahráte nám surové videá cez zdieľaný priečinok alebo Klientskú zónu a napíšete krátku predstavu o dĺžke a tempe.',
+                    delivery: '2 – 4 pracovné dni',
+                    format: '9:16 alebo 16:9 MP4'
+                },
+                productPhoto: {
+                    cat: 'OBLASŤ 02 / FOTOGRAFIA PRE FIRMY & PRODUKTY',
+                    title: 'Produktová fotografia s retušou',
+                    price: 'od 10 € / ks (od 7 € / 3+ mes.)',
+                    deliverables: 'Detailne nasvietené a vyretušované fotografie produktov (čisté pozadie aj aranžovaná scéna) v rozlíšení pre e-shop, tlač aj sociálne siete.',
+                    process: 'Fotíme priamo u vás vo firme s prenosnými štúdiovými svetlami alebo po zaslaní produktov v našom produkčnom zázemí.',
+                    delivery: '3 – 5 pracovných dní',
+                    format: 'JPG Web (2048px) + Full-Res tlač'
+                },
+                spacePhoto: {
+                    cat: 'OBLASŤ 02 / FOTOGRAFIA PRE FIRMY & PRODUKTY',
+                    title: 'Fotenie priestorov & prevádzok',
+                    price: 'od 20 € / ks (od 15 € / 3+ mes.)',
+                    deliverables: 'Širokouhlé aj detailné architektonické fotografie predajní, reštaurácií, kliník, apartmánov či nehnuteľností s vyrovnanými líniami.',
+                    process: 'Stačí pripraviť uprataný priestor – využijeme kombináciu denného svetla a doplnkového svietenia pre čistý, vzdušný dojem.',
+                    delivery: '3 – 5 pracovných dní',
+                    format: 'JPG Web + Full-Res katalóg'
+                },
+                gastroPhoto: {
+                    cat: 'OBLASŤ 02 / FOTOGRAFIA PRE FIRMY & PRODUKTY',
+                    title: 'Gastro & menu fotografia',
+                    price: 'od 140 € / fotenie',
+                    deliverables: 'Séria chutných, prirodzene nasvietených fotografií jedál, dezertov, kávy a drinkov pre jedálny lístok, donáškové portály a sociálne siete.',
+                    process: 'Prídeme priamo do vašej prevádzky so svetlami, jedlá fotíme hneď po naservírovaní, aby vyzerali čo najčerstvejšie.',
+                    delivery: '3 – 5 pracovných dní',
+                    format: '4:5 Feed + 16:9 Web & Menu'
+                },
+                portraitPhoto: {
+                    cat: 'OBLASŤ 02 / FOTOGRAFIA PRE FIRMY & PRODUKTY',
+                    title: 'Biznis portréty tímu',
+                    price: 'od 90 € / fotenie',
+                    deliverables: 'Jednotná séria reprezentatívnych portrétov majiteľov, maklérov, lekárov alebo celého pracovného tímu s jemnou prirodzenou retušou.',
+                    process: 'Fotíme priamo vo vašich kanceláriách alebo v exteriéri bez strnulých póz, aby ľudia pôsobili prirodzene a dôveryhodne.',
+                    delivery: '3 – 5 pracovných dní',
+                    format: 'Web, LinkedIn & Tlačové podklady'
+                },
+                lifestylePhoto: {
+                    cat: 'OBLASŤ 02 / FOTOGRAFIA PRE FIRMY & PRODUKTY',
+                    title: 'Lifestyle & brand fotenie',
+                    price: 'od 110 € / fotenie',
+                    deliverables: 'Uvoľnené fotografie z pracovného procesu, remesla, osobnej značky alebo rodinného/párového fotenia v prirodzenom prostredí.',
+                    process: 'Vyberieme vhodnú dennú hodinu a lokalitu, počas fotenia vás prirodzene usmerníme tak, aby zábery pôsobili autenticky.',
+                    delivery: '3 – 5 pracovných dní',
+                    format: 'Online galéria v plnom rozlíšení'
+                },
+                eventVideo: {
+                    cat: 'OBLASŤ 03 / EVENTY, OSLAVY & LETECKÉ ZÁBERY 4K',
+                    title: 'Eventové video aftermovie',
+                    price: 'od 250 € (od 200 € / 3+ mes.)',
+                    deliverables: 'Dynamický zostrih atmosféry podujatia (1–3 min.) doplnený o hudbu, reálne ruchy a voliteľne aj krátky vertikálny teaser na sociálne siete.',
+                    process: 'Pošlete nám časový harmonogram podujatia – zachytíme príchod hostí, program, emócie publika aj detaily bez rušenia priebehu akcie.',
+                    delivery: 'Do 5 pracovných dní (teaser do 48h)',
+                    format: '16:9 4K Master + 9:16 Teaser'
+                },
+                eventPhoto: {
+                    cat: 'OBLASŤ 03 / EVENTY, OSLAVY & LETECKÉ ZÁBERY 4K',
+                    title: 'Eventová foto reportáž',
+                    price: 'od 250 € (od 200 € / 3+ mes.)',
+                    deliverables: 'Kompletná sada upravených fotografií z celej akcie (momentky, program, hostia, detaily) pripravená pre PR, médiá aj sociálne siete.',
+                    process: 'Pracujeme so svetelnými objektívmi, ktoré zvládajú večerné sály aj dynamický pohyb bez rušivého blesku.',
+                    delivery: 'Výber do 48h, komplet do 4 dní',
+                    format: 'Online galéria + ZIP archív'
+                },
+                weddingVideo: {
+                    cat: 'OBLASŤ 03 / EVENTY, OSLAVY & LETECKÉ ZÁBERY 4K',
+                    title: 'Svadobné highlight video & stužkové',
+                    price: 'od 290 € / akcia',
+                    deliverables: 'Moderný 2–4 minútový emotívny zostrih najkrajších momentov zo svadby, stužkovej slávnosti alebo životného jubilea.',
+                    process: 'Nenápadný dokumentárny prístup zameraný na prirodzené emócie, detaily a atmosféru dňa bez umelého strojenia.',
+                    delivery: 'Do 7 – 10 pracovných dní',
+                    format: '4K MP4 na zdieľanie aj archiváciu'
+                },
+                concertSport: {
+                    cat: 'OBLASŤ 03 / EVENTY, OSLAVY & LETECKÉ ZÁBERY 4K',
+                    title: 'Koncerty, festivaly a športové akcie',
+                    price: 'od 250 € / akcia',
+                    deliverables: 'Energické aftermovie video alebo séria akčných fotografií z pódia, hľadiska či športoviska pripravená pre sponzorov a fanúšikov.',
+                    process: 'Využívame vysokú snímkovú frekvenciu (60/100 fps) a stabilizáciu pre plynulé zachytenie rýchleho pohybu a svetelných efektov.',
+                    delivery: 'Do 3 – 5 pracovných dní',
+                    format: '16:9 Aftermovie + 9:16 Reels'
+                },
+                drone4k: {
+                    cat: 'OBLASŤ 03 / EVENTY, OSLAVY & LETECKÉ ZÁBERY 4K',
+                    title: 'Dronové letecké zábery 4K',
+                    price: 'od 120 € / výjazd',
+                    deliverables: 'Plynulé letecké 4K videá a panoramatické fotografie sídla firmy, stavby, pozemku, nehnuteľnosti alebo vonkajšieho eventu.',
+                    process: 'Natáčanie plánujeme podľa počasia a svetelných podmienok vo Vranove nad Topľou, na východe SR aj po celom Slovensku.',
+                    delivery: '2 – 4 pracovné dni',
+                    format: '4K MP4 (farebne upravené) + Foto'
+                },
+                socialManage: {
+                    cat: 'OBLASŤ 04 / SPRÁVA SOCIÁLNYCH SIETÍ & DIZAJN',
+                    title: 'Kompletná správa 1 siete',
+                    price: 'od 200 € (od 100 € / 3+ mes.)',
+                    deliverables: 'Mesačný obsahový plán, písanie predajných aj ľudských textov, pravidelné publikovanie príspevkov a mesačný prehľad výsledkov.',
+                    process: 'Na začiatku mesiaca si odsúhlasíte harmonogram v Klientskej zóne a my sa postaráme o pravidelný chod profilu.',
+                    delivery: 'Priebežne počas celého mesiaca',
+                    format: 'Instagram / Facebook / TikTok / LinkedIn'
+                },
+                visualId: {
+                    cat: 'OBLASŤ 04 / SPRÁVA SOCIÁLNYCH SIETÍ & DIZAJN',
+                    title: 'Jednotná vizuálna identita sietí',
+                    price: 'od 250 € (od 150 € / 3+ mes.)',
+                    deliverables: 'Sada upraviteľných grafických šablón pre príspevky a Stories, definícia farieb, písiem, ikon výberov (Highlights) a úprava bio profilu.',
+                    process: 'Nadviažeme na vaše existujúce logo alebo vytvoríme čistý vizuálny systém, vďaka ktorému bude váš profil okamžite rozpoznateľný.',
+                    delivery: '4 – 6 pracovných dní',
+                    format: 'Upraviteľné šablóny + PDF manuál'
+                },
+                graphics: {
+                    cat: 'OBLASŤ 04 / SPRÁVA SOCIÁLNYCH SIETÍ & DIZAJN',
+                    title: 'Grafický príspevok na mieru',
+                    price: 'od 50 € (od 40 € / 3+ mes.)',
+                    deliverables: 'Prehľadný reklamný vizuál, akčná ponuka, otváracie hodiny alebo viacslajdový edukačný carousel optimalizovaný pre feed.',
+                    process: 'Dodáte nám základnú informáciu alebo fotografiu a my pripravíme čistú typografickú grafiku v štýle vašej značky.',
+                    delivery: '2 – 3 pracovné dni',
+                    format: '4:5 (1080×1350 px) + 9:16 Story'
+                },
+                auditCampaign: {
+                    cat: 'OBLASŤ 04 / SPRÁVA SOCIÁLNYCH SIETÍ & DIZAJN',
+                    title: 'Audit profilu & Návrh kreatívnych kampaní',
+                    price: 'Audit od 300 € • Kampaň od 50 €',
+                    deliverables: 'Hĺbková analýza vášho profilu s konkrétnymi krokmi na zlepšenie bio, vizuálu a obsahu, alebo návrh konceptu pre sezónnu kampaň.',
+                    process: 'Prejdeme si vaše doterajšie príspevky, komunikáciu konkurencie a pripravíme jasný akčný plán bez zbytočnej teórie.',
+                    delivery: '3 – 5 pracovných dní',
+                    format: 'Prehľadný PDF report + konzultácia'
+                },
+                metaAds: {
+                    cat: 'OBLASŤ 04 / SPRÁVA SOCIÁLNYCH SIETÍ & DIZAJN',
+                    title: 'Meta Ads správa reklám',
+                    price: 'Individuálne podľa rozpočtu',
+                    deliverables: 'Nastavenie reklamného účtu, cielenie na správne publikum v regióne alebo na celom Slovensku, nasadenie videí/grafík a vyhodnotenie.',
+                    process: 'Využijeme nami natočené Reels videá a fotografie, ktoré majú najvyšší organický ohlas, a podporíme ich platenou reklamou.',
+                    delivery: 'Spustenie do 3 pracovných dní',
+                    format: 'Meta Business Suite + mesačný report'
+                }
+            };
+
+            window.openServiceModal = function (key) {
+                const item = SERVICE_DETAILS[key];
+                if (!item) return;
+                document.getElementById('sm-category').textContent = item.cat;
+                document.getElementById('sm-title').textContent = item.title;
+                document.getElementById('sm-price').textContent = item.price;
+                document.getElementById('sm-deliverables').textContent = item.deliverables;
+                document.getElementById('sm-process').textContent = item.process;
+                document.getElementById('sm-delivery').textContent = item.delivery;
+                document.getElementById('sm-format').textContent = item.format;
+                document.getElementById('service-detail-modal').classList.remove('hidden');
+            };
+
+            window.closeServiceModal = function () {
+                document.getElementById('service-detail-modal').classList.add('hidden');
+            };
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeServiceModal();
+            });
+            document.getElementById('service-detail-modal')?.addEventListener('click', (e) => {
+                if (e.target.id === 'service-detail-modal') closeServiceModal();
+            });
+
+            // 6. Interaktívna 4-kroková časová os (Sekcia 02)
+            const SHOOT_STEPS = [
+                {
+                    badge: 'KROK 01 / PRÍPRAVA & CALL SHEET',
+                    progress: '25%',
+                    title: '01. Príprava & Call Sheet — jasný plán bez zbytočného stresu',
+                    desc: 'Dva dni pred príchodom štábu dostanete do Klientskej zóny prehľadný Call Sheet: presný harmonogram po polhodinách, 4 jednoduché body na prípravu priestoru a 3 otázky, na ktoré pred kamerou odpoviete vlastnými slovami.',
+                    clientTime: 'cca 15 minút (odsúhlasenie plánu)',
+                    outputNote: 'Výstup: Call Sheet & scenár záberov'
+                },
+                {
+                    badge: 'KROK 02 / NATÁČANIE V PREVÁDZKE ALEBO NA EVENTE',
+                    progress: '50%',
+                    title: '02. Natáčanie v prevádzke alebo na evente — obsah na celý mesiac naraz',
+                    desc: 'Prídeme priamo do vašej prevádzky alebo na podujatie s 4K kamerou, LED svetlami, klopovými mikrofónmi a dronom. Počas jedného natáčacieho bloku natočíme sériu Reels videí aj nafotíme produkty a priestory.',
+                    clientTime: '2 – 3,5 hodiny (priamo na mieste)',
+                    outputNote: 'Výstup: Surový 4K obraz + foto zábery'
+                },
+                {
+                    badge: 'KROK 03 / STRIH, FARBY A ZVUK',
+                    progress: '75%',
+                    title: '03. Strih, farby a zvuk — premena záberov na pútavý obsah',
+                    desc: 'V strižni vyberieme najsilnejšie momenty, strihneme ich do tempa hudby, doplníme čitateľné titulky v bezpečnej zóne mobilu, farebne zladíme obraz a vyretušujeme fotografie.',
+                    clientTime: '0 minút (všetko rieši štúdio Click&Roll)',
+                    outputNote: 'Výstup: Finálne MP4 videá a upravené JPG'
+                },
+                {
+                    badge: 'KROK 04 / KONTROLA V KLIENTSKEJ ZÓNE',
+                    progress: '100%',
+                    title: '04. Kontrola v Klientskej zóne — timecode pripomienky k presnej sekunde',
+                    desc: 'Hotové videá a fotky nahráme do vášho účtu v Klientskej zóne. Pozriete si ich v simulátore telefónu, kliknete na konkrétnu sekundu pre úpravu alebo ich jedným klikom schválite na publikovanie.',
+                    clientTime: 'cca 10 minút (online kontrola a schválenie)',
+                    outputNote: 'Výstup: Publikovanie na siete + archív'
+                }
+            ];
+
+            window.selectShootStep = function (idx, btnEl) {
+                document.querySelectorAll('.sday-btn').forEach(btn => {
+                    btn.className = 'sday-btn text-left rounded-2xl bg-white border border-line hover:border-cobalt/50 p-6 transition-all';
+                    const badge = btn.querySelector('span');
+                    if (badge) badge.className = 'px-2.5 py-1 rounded bg-sand text-ink font-bold';
+                });
+
+                if (btnEl) {
+                    btnEl.className = 'sday-btn text-left rounded-2xl bg-white border-2 border-cobalt p-6 shadow-md transition-all';
+                    const badge = btnEl.querySelector('span');
+                    if (badge) badge.className = 'px-2.5 py-1 rounded bg-cobalt text-white font-bold';
+                }
+
+                const step = SHOOT_STEPS[idx];
+                if (!step) return;
+                document.getElementById('sday-badge').textContent = step.badge;
+                document.getElementById('sday-progress-bar').style.width = step.progress;
+                document.getElementById('sday-detail-title').textContent = step.title;
+                document.getElementById('sday-detail-desc').textContent = step.desc;
+                document.getElementById('sday-client-time').textContent = step.clientTime;
+                document.getElementById('sday-output-note').textContent = step.outputNote;
+            };
+        })();
+    </script>
+</body>
+</html>
