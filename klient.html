@@ -186,24 +186,53 @@
                         </p>
 
                         <!-- Viditeľná nápoveda testovacích údajov -->
-                        <div class="rounded-2xl bg-sand border border-line p-5 space-y-3 max-w-md">
+                        <div class="rounded-2xl bg-sand border border-line p-5 space-y-3.5 max-w-lg">
                             <div class="flex items-center justify-between font-mono text-xs">
-                                <span class="font-bold text-ink uppercase">Skúšobné demo údaje</span>
+                                <span class="font-bold text-ink uppercase">Skúšobné demo účty (2 role)</span>
                                 <span class="px-2 py-0.5 rounded bg-cobalt-soft text-cobalt font-bold text-[10px]">PROTOTYP</span>
                             </div>
-                            <div class="grid grid-cols-2 gap-3 font-mono text-xs">
-                                <div class="p-2.5 rounded-lg bg-white border border-line">
-                                    <span class="block text-[10px] text-slatex uppercase">Meno</span>
-                                    <strong class="text-ink select-all">TrajaMafiani</strong>
+
+                            <!-- Účet 1: Klient -->
+                            <div class="p-3 rounded-xl bg-white border border-line space-y-2">
+                                <div class="flex items-center justify-between font-mono text-[11px]">
+                                    <span class="font-bold text-cobalt uppercase">01 / Klientský účet</span>
+                                    <span class="text-slatex">Traja Mafiáni (GROW)</span>
                                 </div>
-                                <div class="p-2.5 rounded-lg bg-white border border-line">
-                                    <span class="block text-[10px] text-slatex uppercase">Heslo</span>
-                                    <strong class="text-ink select-all">Traja_Mafiani</strong>
+                                <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+                                    <div class="px-2.5 py-1.5 rounded-lg bg-alabaster border border-line">
+                                        <span class="block text-[9px] text-slatex uppercase">Meno</span>
+                                        <strong class="text-ink select-all">TrajaMafiani</strong>
+                                    </div>
+                                    <div class="px-2.5 py-1.5 rounded-lg bg-alabaster border border-line">
+                                        <span class="block text-[9px] text-slatex uppercase">Heslo</span>
+                                        <strong class="text-ink select-all">Traja_Mafiani</strong>
+                                    </div>
                                 </div>
+                                <button type="button" onclick="demoQuickLogin('client')" class="w-full py-2 rounded-lg bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold shadow-sm transition-colors">
+                                    Prihlásiť ako klient TrajaMafiani →
+                                </button>
                             </div>
-                            <button type="button" onclick="demoQuickLogin()" class="w-full py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold shadow-sm transition-colors">
-                                1-klik Demo prihlásenie →
-                            </button>
+
+                            <!-- Účet 2: Admin -->
+                            <div class="p-3 rounded-xl bg-white border border-terracotta/40 space-y-2">
+                                <div class="flex items-center justify-between font-mono text-[11px]">
+                                    <span class="font-bold text-terracotta uppercase">02 / Produkčný Admin velín</span>
+                                    <span class="text-slatex">Všetci klienti &amp; kalendár</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+                                    <div class="px-2.5 py-1.5 rounded-lg bg-alabaster border border-line">
+                                        <span class="block text-[9px] text-slatex uppercase">Meno</span>
+                                        <strong class="text-ink select-all">admin</strong>
+                                    </div>
+                                    <div class="px-2.5 py-1.5 rounded-lg bg-alabaster border border-line">
+                                        <span class="block text-[9px] text-slatex uppercase">Heslo</span>
+                                        <strong class="text-ink select-all">admin1</strong>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="demoQuickLogin('admin')" class="w-full py-2 rounded-lg bg-midnight hover:bg-terracotta text-white font-mono text-xs font-bold shadow-sm transition-colors">
+                                    Prihlásiť ako Admin Click&amp;Roll →
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -211,17 +240,17 @@
                     <div class="lg:col-span-6">
                         <form id="login-form" onsubmit="handleLoginSubmit(event)" class="rounded-3xl bg-white border border-line p-7 sm:p-9 shadow-lg space-y-5 max-w-md lg:ml-auto">
                             <div class="pb-4 border-b border-line">
-                                <span class="font-mono text-xs font-bold text-cobalt uppercase block mb-1">AUTENTIFIKÁCIA KLIENTA</span>
-                                <h2 class="font-display font-bold text-2xl text-ink">Vstup do Klientskej zóny</h2>
+                                <span class="font-mono text-xs font-bold text-cobalt uppercase block mb-1">AUTENTIFIKÁCIA PORTÁLU</span>
+                                <h2 class="font-display font-bold text-2xl text-ink">Vstup do systému Click&amp;Roll</h2>
                             </div>
 
                             <div id="login-error" class="hidden p-3.5 rounded-xl bg-terracotta-soft border border-terracotta/30 text-terracotta font-mono text-xs font-semibold">
-                                Nesprávne prihlasovacie meno alebo heslo. Skúste demo údaje: <strong>TrajaMafiani</strong> / <strong>Traja_Mafiani</strong>.
+                                Nesprávne prihlasovacie meno alebo heslo. Použite <strong>TrajaMafiani</strong> / <strong>Traja_Mafiani</strong> (klient) alebo <strong>admin</strong> / <strong>admin1</strong> (produkcia).
                             </div>
 
                             <div>
                                 <label for="login-user" class="block font-mono text-[11px] font-bold text-slatex uppercase mb-1.5">Prihlasovacie meno</label>
-                                <input type="text" id="login-user" required autocomplete="username" placeholder="TrajaMafiani" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-line text-ink placeholder-gray-400 focus:outline-none focus:border-cobalt text-sm">
+                                <input type="text" id="login-user" required autocomplete="username" placeholder="TrajaMafiani alebo admin" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-line text-ink placeholder-gray-400 focus:outline-none focus:border-cobalt text-sm">
                             </div>
 
                             <div>
@@ -230,11 +259,11 @@
                             </div>
 
                             <button type="submit" class="w-full py-3.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-colors">
-                                Prihlásiť sa do zóny →
+                                Prihlásiť sa do portálu →
                             </button>
 
                             <div class="pt-2 text-center font-mono text-[11px] text-slatex">
-                                Dáta pripomienok, checklistu a hodnotenia sa ukladajú lokálne vo vašom prehliadači.
+                                Zmeny v admin velíne sa okamžite prejavia aj v klientskom účte (uložené v prehliadači).
                             </div>
                         </form>
                     </div>
@@ -243,7 +272,7 @@
             </div>
         </section>
 
-        <!-- 3. KLIENTSKÝ WORKSPACE (PO PRIHLÁSENÍ) -->
+        <!-- 3. KLIENTSKÝ WORKSPACE (PO PRIHLÁSENÍ NA KLIENTA) -->
         <section id="workspace-view" class="hidden">
             
             <!-- Horný informačný pás klienta (Kontrastný midnight pás) -->
@@ -253,19 +282,17 @@
                         <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
                             <span class="px-2 py-0.5 rounded bg-cobalt text-white font-bold">PRIHLÁSENÝ KLIENT</span>
                             <span class="text-gray-300">Vranov nad Topľou • 0 € doprava do 30 km</span>
-                            <span id="admin-mode-badge" class="hidden px-2 py-0.5 rounded bg-terracotta text-white font-bold">PRODUKČNÝ ADMIN REŽIM</span>
+                            <span id="impersonate-badge" class="hidden px-2 py-0.5 rounded bg-terracotta text-white font-bold">ADMIN NÁHĽAD KLIENTA</span>
                         </div>
                         <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
-                            Traja Mafiáni <span class="text-gray-400 font-sans text-base sm:text-lg font-medium">— Balík GROW (od 550 € / mes.)</span>
+                            <span id="client-ws-name">Traja Mafiáni</span> <span id="client-ws-pkg" class="text-gray-400 font-sans text-base sm:text-lg font-medium">— Balík GROW (od 550 € / mes.)</span>
                         </h1>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3">
-                        <!-- Prepínač Produkčný Admin režim -->
-                        <label class="inline-flex items-center space-x-2.5 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 cursor-pointer select-none">
-                            <input type="checkbox" id="admin-toggle" onchange="toggleAdminMode(this.checked)" class="accent-[#D95D39] w-4 h-4">
-                            <span class="font-mono text-xs font-bold text-white">Produkčný Admin režim</span>
-                        </label>
+                        <button type="button" id="back-to-admin-btn" onclick="returnToAdminFromPreview()" class="hidden px-4 py-2 rounded-xl bg-terracotta hover:opacity-90 font-mono text-xs font-bold text-white transition-opacity">
+                            ← Späť do Admin velína
+                        </button>
                         <button type="button" onclick="logoutClient()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-terracotta border border-white/15 font-mono text-xs font-bold text-white transition-colors">
                             Odhlásiť sa
                         </button>
@@ -338,16 +365,16 @@
                             <div id="admin-add-project-box" class="hidden bg-terracotta-soft border border-terracotta/30 rounded-2xl p-5 space-y-3">
                                 <div class="font-mono text-xs font-bold text-terracotta uppercase">Admin: Pridať nový výstup</div>
                                 <input type="text" id="admin-new-title" placeholder="Názov projektu (napr. Reels: Promo akcia)" class="w-full px-3 py-2 rounded-lg bg-white border border-line text-xs text-ink focus:outline-none focus:border-cobalt">
-                                <div class="grid grid-cols-2 gap-2">
-                                    <select id="admin-new-ratio" class="px-3 py-2 rounded-lg bg-white border border-line text-xs text-ink font-mono">
-                                        <option value="9:16">9:16 Reels</option>
-                                        <option value="16:9">16:9 Spot / Event</option>
-                                    </select>
-                                    <input type="number" id="admin-new-duration" value="30" min="5" max="300" placeholder="Sekundy" class="px-3 py-2 rounded-lg bg-white border border-line text-xs text-ink font-mono">
+                        <!-- Ľavý stĺpec (4 cols): Zoznam projektov -->
+                        <div class="lg:col-span-4 space-y-4">
+                            <div class="bg-white border border-line rounded-2xl p-5 space-y-3">
+                                <div class="flex items-center justify-between pb-3 border-b border-line">
+                                    <span class="font-mono text-xs font-bold text-ink uppercase">Zoznam projektov</span>
+                                    <span class="font-mono text-[11px] text-slatex">Kliknite pre otvorenie</span>
                                 </div>
-                                <button type="button" onclick="adminAddProject()" class="w-full py-2.5 rounded-lg bg-terracotta hover:opacity-90 text-white font-mono text-xs font-bold transition-opacity">
-                                    + Nahrať projekt do zóny
-                                </button>
+                                <div id="projects-list" class="space-y-2.5">
+                                    <!-- Vykreslí sa cez JS -->
+                                </div>
                             </div>
                         </div>
 
@@ -432,9 +459,9 @@
                                         <select id="admin-status-select" onchange="adminChangeStatus(this.value)" class="px-2.5 py-1.5 rounded-lg bg-alabaster border border-line text-ink font-semibold">
                                             <option value="Na schválenie">Na schválenie</option>
                                             <option value="Pripomienky">Pripomienky</option>
-                                            <option value="Schválené">Schválené</option>
-                                        </select>
-                                    </div>
+                                <!-- Akčný riadok: Schválenie výstupu -->
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                                    <span class="font-mono text-xs text-slatex">Po schválení pripravíme finálny export do Brand Vaultu.</span>
                                     <button type="button" id="approve-btn" onclick="approveCurrentProject()" class="sm:ml-auto px-5 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-bold shadow-sm transition-colors">
                                         Schváliť výstup ✓
                                     </button>
@@ -712,6 +739,375 @@
             </div>
         </section>
 
+        <!-- 4. ADMIN PRODUKČNÝ VELÍN (PO PRIHLÁSENÍ NA ADMIN / ADMIN1) -->
+        <section id="admin-view" class="hidden">
+            
+            <!-- Tmavý velínsky pás -->
+            <div class="bg-midnight text-white border-b border-white/10">
+                <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                            <span class="px-2 py-0.5 rounded bg-terracotta text-white font-bold">ADMIN VELÍN • PRODUKCIA</span>
+                            <span class="text-gray-300">Základňa: Vranov nad Topľou • Celé Slovensko</span>
+                        </div>
+                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                            Click<span class="text-terracotta">&amp;</span>Roll Produkčný Dispečing
+                        </h1>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button type="button" onclick="previewAsClient('cli_trajamafiani')" class="px-4 py-2 rounded-xl bg-cobalt hover:bg-cobalt-hover font-mono text-xs font-bold text-white transition-colors">
+                            Otvoriť náhľad: Traja Mafiáni →
+                        </button>
+                        <button type="button" onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-mono text-xs text-gray-200 transition-colors">
+                            Obnoviť demo dáta
+                        </button>
+                        <button type="button" onclick="logoutClient()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-terracotta border border-white/15 font-mono text-xs font-bold text-white transition-colors">
+                            Odhlásiť sa
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hlavný obsah Admin velína -->
+            <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-8">
+                
+                <!-- 4 KPI karty štúdia -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white border border-line rounded-2xl p-5">
+                        <span class="font-mono text-[10px] font-bold text-slatex uppercase">Aktívne spolupráce</span>
+                        <div id="adm-kpi-clients" class="font-mono text-2xl sm:text-3xl font-bold text-ink mt-1">5</div>
+                        <span class="font-mono text-[11px] text-slatex">4 mesačné balíky + 1 event</span>
+                    </div>
+                    <div class="bg-white border border-line rounded-2xl p-5">
+                        <span class="font-mono text-[10px] font-bold text-cobalt uppercase">Mesačný objem balíkov</span>
+                        <div id="adm-kpi-mrr" class="font-mono text-2xl sm:text-3xl font-bold text-cobalt mt-1">2 250 €</div>
+                        <span class="font-mono text-[11px] text-slatex">START / GROW / PRO</span>
+                    </div>
+                    <div class="bg-white border border-line rounded-2xl p-5">
+                        <span class="font-mono text-[10px] font-bold text-terracotta uppercase">Otvorené výstupy</span>
+                        <div id="adm-kpi-deliverables" class="font-mono text-2xl sm:text-3xl font-bold text-terracotta mt-1">6</div>
+                        <span class="font-mono text-[11px] text-slatex">V strihu &amp; na schválenie</span>
+                    </div>
+                    <div class="bg-white border border-line rounded-2xl p-5">
+                        <span class="font-mono text-[10px] font-bold text-slatex uppercase">Najbližšie natáčanie</span>
+                        <div class="font-mono text-xl sm:text-2xl font-bold text-ink mt-1">18. 12. • 09:00</div>
+                        <span class="font-mono text-[11px] text-terracotta font-semibold">Traja Mafiáni (Vranov n/T)</span>
+                    </div>
+                </div>
+
+                <!-- Navigácia modulov Admin velína -->
+                <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-sand border border-line overflow-x-auto" id="admin-tabs">
+                    <button type="button" onclick="switchAdminTab('overview', this)" class="atab-btn px-4 py-2.5 rounded-xl bg-midnight text-white text-xs font-bold shadow-sm transition-colors whitespace-nowrap">
+                        Prehľad &amp; Pripomienky klientov
+                    </button>
+                    <button type="button" onclick="switchAdminTab('clients', this)" class="atab-btn px-4 py-2.5 rounded-xl text-slatex hover:text-ink text-xs font-semibold transition-colors whitespace-nowrap">
+                        Klienti &amp; Spolupráce (CRM)
+                    </button>
+                    <button type="button" onclick="switchAdminTab('deliverables', this)" class="atab-btn px-4 py-2.5 rounded-xl text-slatex hover:text-ink text-xs font-semibold transition-colors whitespace-nowrap">
+                        Odovzdania &amp; Správa výstupov
+                    </button>
+                    <button type="button" onclick="switchAdminTab('calendar', this)" class="atab-btn px-4 py-2.5 rounded-xl text-slatex hover:text-ink text-xs font-semibold transition-colors whitespace-nowrap">
+                        Kalendár &amp; Termíny
+                    </button>
+                    <button type="button" onclick="switchAdminTab('shooting', this)" class="atab-btn px-4 py-2.5 rounded-xl text-slatex hover:text-ink text-xs font-semibold transition-colors whitespace-nowrap">
+                        Program nahrávania (Call Sheet)
+                    </button>
+                </div>
+
+                <!-- ADMIN MODUL A: PREHĽAD & PRIPOMIENKY OD KLIENTOV -->
+                <div id="admin-panel-overview" class="admin-panel space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        
+                        <!-- Ľavý stĺpec (7 cols): Najbližšie termíny a deadliny -->
+                        <div class="lg:col-span-7 bg-white border border-line rounded-2xl p-6 space-y-4">
+                            <div class="flex items-center justify-between pb-3 border-b border-line">
+                                <h2 class="font-display font-bold text-xl text-ink">Najbližšie natáčania &amp; odovzdania</h2>
+                                <button type="button" onclick="switchAdminTabByKey('calendar')" class="font-mono text-xs font-bold text-cobalt hover:underline">Celý kalendár →</button>
+                            </div>
+                            <div id="adm-overview-timeline" class="space-y-3">
+                                <!-- Vykreslí sa cez JS -->
+                            </div>
+                        </div>
+
+                        <!-- Pravý stĺpec (5 cols): Pripomienky od klientov naprieč projektmi -->
+                        <div class="lg:col-span-5 bg-white border border-line rounded-2xl p-6 space-y-4">
+                            <div class="flex items-center justify-between pb-3 border-b border-line">
+                                <h2 class="font-display font-bold text-xl text-ink">Živé pripomienky klientov</h2>
+                                <span id="adm-comments-count" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-terracotta-soft text-terracotta">0</span>
+                            </div>
+                            <div id="adm-all-comments" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+                                <!-- Vykreslí sa cez JS -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ADMIN MODUL B: VŠETCI KLIENTI & SPOLUPRÁCE (CRM) -->
+                <div id="admin-panel-clients" class="admin-panel hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        
+                        <!-- Zoznam klientov (8 cols) -->
+                        <div class="lg:col-span-8 space-y-4" id="adm-clients-grid">
+                            <!-- Vykreslí sa cez JS -->
+                        </div>
+
+                        <!-- Pridať novú spoluprácu / klienta (4 cols) -->
+                        <form onsubmit="adminCreateClient(event)" class="lg:col-span-4 bg-white border border-line rounded-2xl p-6 space-y-4">
+                            <div class="pb-3 border-b border-line">
+                                <span class="font-mono text-[11px] font-bold text-cobalt uppercase">NOVÁ SPOLUPRÁCA</span>
+                                <h3 class="font-display font-bold text-xl text-ink mt-0.5">Pridať klienta do CRM</h3>
+                            </div>
+
+                            <div>
+                                <label class="block font-mono text-[10px] font-bold text-slatex uppercase mb-1">Názov firmy / projektu *</label>
+                                <input type="text" id="new-cli-name" required placeholder="napr. Bistro Zemplín" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-line text-sm text-ink focus:outline-none focus:border-cobalt">
+                            </div>
+
+                            <div>
+                                <label class="block font-mono text-[10px] font-bold text-slatex uppercase mb-1">Balík / Typ spolupráce</label>
+                                <select id="new-cli-pkg" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-line text-sm text-ink font-mono">
+                                    <option value="START (od 350 € / mes.)|350">START (od 350 € / mes.)</option>
+                                    <option value="GROW (od 550 € / mes.)|550" selected>GROW (od 550 € / mes.)</option>
+                                    <option value="PRO (od 800 € / mes.)|800">PRO (od 800 € / mes.)</option>
+                                    <option value="Event + 4K Dron (jednorazovo)|370">Event + 4K Dron (jednorazovo)</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block font-mono text-[10px] font-bold text-slatex uppercase mb-1">Mesto / Zóna</label>
+                                    <input type="text" id="new-cli-city" value="Vranov nad Topľou" class="w-full px-3 py-2.5 rounded-xl bg-alabaster border border-line text-xs text-ink">
+                                </div>
+                                <div>
+                                    <label class="block font-mono text-[10px] font-bold text-slatex uppercase mb-1">Kontakt (telefón)</label>
+                                    <input type="text" id="new-cli-phone" placeholder="+421 9XX..." class="w-full px-3 py-2.5 rounded-xl bg-alabaster border border-line text-xs text-ink">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold shadow-sm transition-colors">
+                                + Pridať spoluprácu
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+
+                <!-- ADMIN MODUL C: ODOVZDANIA & SPRÁVA VÝSTUPOV -->
+                <div id="admin-panel-deliverables" class="admin-panel hidden space-y-6">
+                    
+                    <!-- Horný formulár na pridanie nového odovzdania pre klienta -->
+                    <form onsubmit="adminCreateDeliverable(event)" class="bg-white border border-line rounded-2xl p-6 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-line">
+                            <div>
+                                <span class="font-mono text-[11px] font-bold text-terracotta uppercase">NOVÝ VÝSTUP / ODOVZDANIE</span>
+                                <h2 class="font-display font-bold text-xl text-ink">Pridať video alebo foto balík klientovi</h2>
+                            </div>
+                            <span class="font-mono text-xs text-slatex">Pri výbere „Traja Mafiáni“ sa výstup ihneď objaví v ich účte</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <div>
+                                <label class="block font-mono text-[10px] font-bold text-slatex uppercase mb-1">Klient *</label>
+                                <select id="deliv-client-select" class="w-full px-3 py-2.5 rounded-xl bg-alabaster border border-line text-xs text-ink font-semibold">
+                                    <!-- Vykreslí sa cez JS -->
+                                </select>
+                            </div>
+                            <div class="lg:col-span-2">
+                                <label class="block font-mono text-[10px] font-bold text-slatex uppercase mb-1">Názov výstupu *</label>
+                                <input type="text" id="deliv-title" required placeholder="napr. Reels: Špeciálna víkendová ponuka" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-line text-xs text-ink">
+                            </div>
+                            <div>
+                                <label class="block font-mono text-[10px] font-bold text-slatex uppercase mb-1">Formát &amp; Dĺžka (s)</label>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <select id="deliv-ratio" class="px-2 py-2.5 rounded-xl bg-alabaster border border-line text-xs font-mono">
+                                        <option value="9:16">9:16</option>
+                                        <option value="16:9">16:9</option>
+                                        <option value="FOTO">FOTO</option>
+                                    </select>
+                                    <input type="number" id="deliv-dur" value="30" min="5" max="600" class="px-2.5 py-2.5 rounded-xl bg-alabaster border border-line text-xs font-mono">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-mono text-[10px] font-bold text-slatex uppercase mb-1">Deadline odovzdania</label>
+                                <input type="date" id="deliv-deadline" value="2026-12-23" class="w-full px-3 py-2.5 rounded-xl bg-alabaster border border-line text-xs font-mono text-ink">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold shadow-sm transition-colors">
+                                + Vytvoriť výstup &amp; odoslať na schválenie
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Tabuľka všetkých odovzdaní -->
+                    <div class="bg-white border border-line rounded-2xl overflow-hidden">
+                        <div class="p-5 border-b border-line flex flex-wrap items-center justify-between gap-3">
+                            <h3 class="font-display font-bold text-lg text-ink">Prehľad všetkých odovzdaní štúdia</h3>
+                            <div class="flex flex-wrap gap-1.5 font-mono text-xs" id="deliv-filter-bar">
+                                <button type="button" onclick="setDelivFilter('ALL', this)" class="dfilt-btn px-3 py-1.5 rounded-lg bg-midnight text-white font-bold">Všetky</button>
+                                <button type="button" onclick="setDelivFilter('Na schválenie', this)" class="dfilt-btn px-3 py-1.5 rounded-lg bg-alabaster border border-line text-slatex">Na schválenie</button>
+                                <button type="button" onclick="setDelivFilter('Pripomienky', this)" class="dfilt-btn px-3 py-1.5 rounded-lg bg-alabaster border border-line text-slatex">Pripomienky</button>
+                                <button type="button" onclick="setDelivFilter('V strihu', this)" class="dfilt-btn px-3 py-1.5 rounded-lg bg-alabaster border border-line text-slatex">V strihu</button>
+                                <button type="button" onclick="setDelivFilter('Schválené', this)" class="dfilt-btn px-3 py-1.5 rounded-lg bg-alabaster border border-line text-slatex">Schválené</button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-alabaster border-b border-line font-mono text-[10px] font-bold text-slatex uppercase">
+                                        <th class="py-3.5 px-5">Klient</th>
+                                        <th class="py-3.5 px-4">Názov výstupu</th>
+                                        <th class="py-3.5 px-4">Formát</th>
+                                        <th class="py-3.5 px-4">Deadline</th>
+                                        <th class="py-3.5 px-4">Zodpovedný</th>
+                                        <th class="py-3.5 px-5">Stav odovzdania</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adm-deliverables-tbody" class="divide-y divide-line text-xs">
+                                    <!-- Vykreslí sa cez JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ADMIN MODUL D: PRODUKČNÝ KALENDÁR & TERMÍNY -->
+                <div id="admin-panel-calendar" class="admin-panel hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        
+                        <!-- Vizuálny kalendár December 2026 (7 cols) -->
+                        <div class="lg:col-span-7 bg-white border border-line rounded-2xl p-6 space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line">
+                                <div>
+                                    <span class="font-mono text-[11px] font-bold text-cobalt uppercase">PRODUKČNÝ KALENDÁR</span>
+                                    <h2 class="font-display font-bold text-2xl text-ink">December 2026</h2>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>Natáčanie</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cobalt"></span>Odovzdanie</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>Event / Dron</span>
+                                </div>
+                            </div>
+
+                            <!-- Dni v týždni -->
+                            <div class="grid grid-cols-7 gap-1.5 text-center font-mono text-[11px] font-bold text-slatex">
+                                <div>PO</div><div>UT</div><div>ST</div><div>ŠT</div><div>PI</div><div>SO</div><div>NE</div>
+                            </div>
+
+                            <!-- Mriežka dní -->
+                            <div id="adm-calendar-grid" class="grid grid-cols-7 gap-1.5">
+                                <!-- Vykreslí sa cez JS -->
+                            </div>
+                        </div>
+
+                        <!-- Zoznam udalostí + Pridanie termínu (5 cols) -->
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="bg-white border border-line rounded-2xl p-6 space-y-4">
+                                <h3 class="font-display font-bold text-xl text-ink pb-3 border-b border-line">Harmonogram termínov</h3>
+                                <div id="adm-events-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                                    <!-- Vykreslí sa cez JS -->
+                                </div>
+                            </div>
+
+                            <form onsubmit="adminAddCalendarEvent(event)" class="bg-white border border-line rounded-2xl p-6 space-y-3.5">
+                                <div class="font-mono text-xs font-bold text-ink uppercase">Pridať termín do kalendára</div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block font-mono text-[10px] text-slatex uppercase mb-1">Deň v decembri</label>
+                                        <input type="number" id="cal-new-day" min="1" max="31" value="27" required class="w-full px-3 py-2 rounded-xl bg-alabaster border border-line text-xs font-mono">
+                                    </div>
+                                    <div>
+                                        <label class="block font-mono text-[10px] text-slatex uppercase mb-1">Čas</label>
+                                        <input type="text" id="cal-new-time" value="10:00" required class="w-full px-3 py-2 rounded-xl bg-alabaster border border-line text-xs font-mono">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <select id="cal-new-type" class="px-3 py-2 rounded-xl bg-alabaster border border-line text-xs font-mono">
+                                        <option value="shoot">Natáčanie</option>
+                                        <option value="delivery">Odovzdanie</option>
+                                        <option value="event">Event / 4K Dron</option>
+                                    </select>
+                                    <input type="text" id="cal-new-client" placeholder="Klient (napr. AutoCentrum)" required class="px-3 py-2 rounded-xl bg-alabaster border border-line text-xs">
+                                </div>
+                                <input type="text" id="cal-new-title" placeholder="Popis (napr. Natáčanie 4× Reels v showroome)" required class="w-full px-3 py-2 rounded-xl bg-alabaster border border-line text-xs">
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold">
+                                    + Uložiť do kalendára
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ADMIN MODUL E: PROGRAM NAHRÁVANIA (CALL SHEET & SHOT LIST) -->
+                <div id="admin-panel-shooting" class="admin-panel hidden space-y-6">
+                    <div class="bg-white border border-line rounded-2xl p-6 sm:p-8 space-y-6">
+                        
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-line">
+                            <div>
+                                <span class="font-mono text-xs font-bold text-terracotta uppercase">DENNÝ PROGRAM NAHRÁVANIA • CALL SHEET</span>
+                                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-1">Produkčný plán pre štáb na pľaci</h2>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <select id="shoot-day-select" onchange="selectShootDay(this.value)" class="px-4 py-2.5 rounded-xl bg-alabaster border border-line font-mono text-xs font-bold text-ink">
+                                    <option value="sd1">18. 12. 2026 • Traja Mafiáni (Vranov n/T)</option>
+                                    <option value="sd2">20. 12. 2026 • AutoCentrum Vranov (PRO)</option>
+                                    <option value="sd3">22. 12. 2026 • Kaviareň Zemplín (Humenné)</option>
+                                </select>
+                                <button type="button" onclick="copyCurrentCallSheet()" class="px-4 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold">
+                                    Kopírovať Call Sheet pre tím
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Meta údaje natáčacieho dňa -->
+                        <div id="shoot-meta-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <!-- Vykreslí sa cez JS -->
+                        </div>
+
+                        <!-- Hodinový harmonogram + Shot List -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                            
+                            <!-- Hodinový rozpis (6 cols) -->
+                            <div class="lg:col-span-6 space-y-3">
+                                <h3 class="font-display font-bold text-lg text-ink">Časový harmonogram dňa</h3>
+                                <div id="shoot-schedule-list" class="space-y-2.5">
+                                    <!-- Vykreslí sa cez JS -->
+                                </div>
+                            </div>
+
+                            <!-- Shot List / Zoznam záberov (6 cols) -->
+                            <div class="lg:col-span-6 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="font-display font-bold text-lg text-ink">Shot List (Zoznam záberov)</h3>
+                                    <span id="shotlist-counter" class="font-mono text-xs font-bold text-cobalt">0 / 0 natočené</span>
+                                </div>
+                                <div id="shoot-shotlist" class="space-y-2.5">
+                                    <!-- Vykreslí sa cez JS -->
+                                </div>
+
+                                <!-- Pridať nový záber do Shot Listu -->
+                                <form onsubmit="adminAddShotItem(event)" class="pt-2 flex gap-2">
+                                    <input type="text" id="new-shot-input" required placeholder="Pridať záber (napr. Detail na produkt + gimbal pohyb)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-alabaster border border-line text-xs text-ink">
+                                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-midnight hover:bg-cobalt text-white font-mono text-xs font-bold shrink-0">
+                                        + Záber
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
     <!-- PÄTIČKA -->
@@ -730,15 +1126,19 @@
         (function () {
             'use strict';
 
-            const STORAGE_KEY = 'clickandroll_klient_state_v1';
+            const STORAGE_KEY = 'clickandroll_portal_v2';
 
-            // Predvolené projekty
+            // Predvolené projekty klienta Traja Mafiáni
             const DEFAULT_PROJECTS = [
                 {
                     id: 'p1',
+                    clientId: 'cli_trajamafiani',
+                    clientName: 'Traja Mafiáni',
                     title: 'Reels: Zákulisie natáčania #01',
                     ratio: '9:16',
                     status: 'Na schválenie',
+                    deadline: '2026-12-19',
+                    assignee: 'Lukáš (Strih & Color)',
                     duration: 28,
                     img: 'https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=1200&q=80',
                     comments: [
@@ -748,9 +1148,13 @@
                 },
                 {
                     id: 'p2',
+                    clientId: 'cli_trajamafiani',
+                    clientName: 'Traja Mafiáni',
                     title: 'Reklamný spot: Nová kampaň',
                     ratio: '16:9',
                     status: 'Pripomienky',
+                    deadline: '2026-12-21',
+                    assignee: 'Martin (Réžia & Kamera)',
                     duration: 64,
                     img: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1200&q=80',
                     comments: [
@@ -759,14 +1163,134 @@
                 },
                 {
                     id: 'p3',
+                    clientId: 'cli_trajamafiani',
+                    clientName: 'Traja Mafiáni',
                     title: 'Event Highlight & 4K Dron',
                     ratio: '16:9',
                     status: 'Schválené',
+                    deadline: '2026-12-14',
+                    assignee: 'Lukáš (Strih & Color)',
                     duration: 92,
                     img: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80',
                     comments: []
                 }
             ];
+
+            // Ostatné odovzdania iných klientov (viditeľné len v Admin velíne)
+            const DEFAULT_OTHER_DELIVERABLES = [
+                {
+                    id: 'd_ext_1',
+                    clientId: 'cli_autocentrum',
+                    clientName: 'AutoCentrum Vranov',
+                    title: 'PRO Balík: 4× Reels Zimný servis + 15 foto',
+                    ratio: '9:16',
+                    status: 'Na schválenie',
+                    deadline: '2026-12-20',
+                    assignee: 'Martin (Kamera & Strih)',
+                    duration: 35,
+                    comments: [
+                        { id: 'ce1', tc: 8, author: 'AutoCentrum Vranov', role: 'client', text: 'Super záber z dronu nad areálom!' }
+                    ]
+                },
+                {
+                    id: 'd_ext_2',
+                    clientId: 'cli_kaviaren',
+                    clientName: 'Kaviareň & Pražiareň Zemplín',
+                    title: 'START Balík: Vianočné espresso & dezerty (4× Reels)',
+                    ratio: '9:16',
+                    status: 'V strihu',
+                    deadline: '2026-12-22',
+                    assignee: 'Lukáš (Strih & Color)',
+                    duration: 24,
+                    comments: []
+                },
+                {
+                    id: 'd_ext_3',
+                    clientId: 'cli_domasa',
+                    clientName: 'Event & Svadba Domaša',
+                    title: 'Aftermovie + 4K Dron zábery z Domaše',
+                    ratio: '16:9',
+                    status: 'Schválené',
+                    deadline: '2026-12-15',
+                    assignee: 'Martin (Réžia & Dron)',
+                    duration: 145,
+                    comments: []
+                }
+            ];
+
+            // CRM klienti a spolupráce
+            const DEFAULT_CLIENTS = [
+                { id: 'cli_trajamafiani', name: 'Traja Mafiáni', pkg: 'GROW (od 550 € / mes.)', mrr: 550, city: 'Vranov nad Topľou (0 € doprava)', phone: '+421 905 441 210', status: 'Aktívna spolupráca', deliverablesDone: '4 / 6 Reels' },
+                { id: 'cli_autocentrum', name: 'AutoCentrum Vranov', pkg: 'PRO (od 800 € / mes.)', mrr: 800, city: 'Vranov nad Topľou (0 € doprava)', phone: '+421 911 320 889', status: 'Aktívna spolupráca', deliverablesDone: '6 / 8 Reels' },
+                { id: 'cli_kaviaren', name: 'Kaviareň & Pražiareň Zemplín', pkg: 'START (od 350 € / mes.)', mrr: 350, city: 'Humenné (22 km • 0 € doprava)', phone: '+421 903 712 404', status: 'Aktívna spolupráca', deliverablesDone: '2 / 4 Reels' },
+                { id: 'cli_fitzone', name: 'FitZone Košice', pkg: 'GROW (od 550 € / mes.)', mrr: 550, city: 'Košice (výjazd podľa ponuky)', phone: '+421 948 119 502', status: 'Aktívna spolupráca', deliverablesDone: '5 / 6 Reels' },
+                { id: 'cli_domasa', name: 'Event & Svadba Domaša', pkg: 'Event + 4K Dron (jednorazovo)', mrr: 0, city: 'Domaša Dobrá (16 km • 0 €)', phone: '+421 907 882 115', status: 'Odovzdané', deliverablesDone: 'Aftermovie + Dron' }
+            ];
+
+            // Produkčný kalendár December 2026
+            const DEFAULT_CALENDAR = [
+                { id: 'ev1', day: 18, time: '09:00', type: 'shoot', client: 'Traja Mafiáni', title: 'Natáčací blok #2 (4× Reels + produktové foto) • Vranov n/T' },
+                { id: 'ev2', day: 19, time: '16:00', type: 'delivery', client: 'Traja Mafiáni', title: 'Deadline odovzdania: Reels Zákulisie #01 (V2)' },
+                { id: 'ev3', day: 20, time: '10:30', type: 'shoot', client: 'AutoCentrum Vranov', title: 'Natáčanie PRO balíka + 4K dron exteriér' },
+                { id: 'ev4', day: 22, time: '08:30', type: 'shoot', client: 'Kaviareň Zemplín', title: 'Natáčanie prípravy kávy a dezertov (Humenné)' },
+                { id: 'ev5', day: 23, time: '15:00', type: 'delivery', client: 'FitZone Košice', title: 'Odovzdanie mesačného balíka GROW (6× Reels)' },
+                { id: 'ev6', day: 28, time: '11:00', type: 'event', client: 'Silvestrovský Galavečer', title: 'Eventové video + foto reportáž (Domaša)' }
+            ];
+
+            // Programy nahrávania (Call Sheets)
+            const DEFAULT_SHOOT_DAYS = {
+                sd1: {
+                    date: '18. 12. 2026 (Piatok)',
+                    client: 'Traja Mafiáni • Balík GROW',
+                    location: 'Vranov nad Topľou — Hlavná prevádzka (Doprava 0 € • do 30 km)',
+                    gear: 'Sony FX3 4K, Gimbal DJI RS4, 2× bezdrôtový mikrofón, LED key light',
+                    contact: 'Traja Mafiáni • +421 905 441 210',
+                    schedule: [
+                        { time: '09:00 – 09:30', task: 'Príchod štábu Click&Roll, obhliadka svetla a príprava techniky' },
+                        { time: '09:30 – 10:45', task: 'Blok A: 2× dynamické Reels (hooky na kameru + b-roll z prípravy)' },
+                        { time: '10:45 – 11:45', task: 'Blok B: Produktové a priestorové fotografie (10 finálnych záberov)' },
+                        { time: '11:45 – 12:30', task: 'Blok C: 2× edukačné / zákulisné Reels + záloha dát na SSD' }
+                    ],
+                    shots: [
+                        { id: 'sh1', text: 'Reels #1: Rýchly 3-sekundový hook pri vstupe (gimbal push-in)', done: true },
+                        { id: 'sh2', text: 'Reels #2: Detail na prípravu / prácu tímu v 120fps slow-motion', done: true },
+                        { id: 'sh3', text: 'Reels #3: Odpovede na 3 najčastejšie otázky zákazníkov (klopač)', done: false },
+                        { id: 'sh4', text: 'Foto séria: 10 reprezentatívnych fotiek tímu a produktov', done: false }
+                    ]
+                },
+                sd2: {
+                    date: '20. 12. 2026 (Nedeľa)',
+                    client: 'AutoCentrum Vranov • Balík PRO',
+                    location: 'Vranov nad Topľou — Priemyselná zóna (Doprava 0 € • do 30 km)',
+                    gear: 'Sony FX3 4K, DJI Mavic 3 Pro (4K Dron), Polarizačný filter, Mikroporty',
+                    contact: 'Ing. Peter Kováč • +421 911 320 889',
+                    schedule: [
+                        { time: '10:30 – 11:00', task: 'Príprava vozidiel a kontrola letovej zóny pre 4K dron' },
+                        { time: '11:00 – 12:00', task: 'Letecké 4K Dron zábery areálu a dynamická jazda vozidla' },
+                        { time: '12:00 – 13:30', task: 'Natáčanie 4× Reels v showroome + rozhovor s technikom' }
+                    ],
+                    shots: [
+                        { id: 'sh21', text: '4K Dron: Prelet ponad showroom a vozový park', done: false },
+                        { id: 'sh22', text: 'Reels #1: Kontrola auta pred zimou v 3 bodoch', done: false },
+                        { id: 'sh23', text: 'Detailné zábery interiéru a odovzdania kľúčov klientovi', done: false }
+                    ]
+                },
+                sd3: {
+                    date: '22. 12. 2026 (Utorok)',
+                    client: 'Kaviareň & Pražiareň Zemplín • Balík START',
+                    location: 'Humenné — Námestie slobody (22 km od Vranova • Doprava 0 €)',
+                    gear: 'Sony FX3 4K, Makro objektív 90mm, Trvalé LED svetlo s softboxom',
+                    contact: 'Lucia Horváthová • +421 903 712 404',
+                    schedule: [
+                        { time: '08:30 – 09:00', task: 'Príchod pred otvorením prevádzky, nastavenie makro svetla' },
+                        { time: '09:00 – 10:30', task: 'Natáčanie 4× Reels (latte art, praženie, vianočné dezerty)' }
+                    ],
+                    shots: [
+                        { id: 'sh31', text: 'Makro záber na extrakciu espressa (120fps)', done: false },
+                        { id: 'sh32', text: 'Latte art + reakcia baristu na kameru', done: false }
+                    ]
+                }
+            };
 
             const DEFAULT_CHECKLIST = [
                 { id: 'chk1', text: 'Upratať a pripraviť hlavný priestor / stoly na natáčanie', done: true },
@@ -779,26 +1303,34 @@
             let state = loadState();
             let activeProjectId = state.projects[0]?.id || 'p1';
             let activeVersion = 'V2';
-            let isAdminMode = false;
             let isPlaying = false;
             let playInterval = null;
             let currentTime = 0;
             let voicePlaying = false;
             let voiceInterval = null;
             let voiceSec = 0;
+            let delivFilter = 'ALL';
+            let activeShootDayKey = 'sd1';
 
             function loadState() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (raw) {
                         const parsed = JSON.parse(raw);
-                        if (parsed && Array.isArray(parsed.projects)) return parsed;
+                        if (parsed && Array.isArray(parsed.projects) && Array.isArray(parsed.clients)) {
+                            return parsed;
+                        }
                     }
                 } catch (e) {}
                 return {
-                    loggedIn: false,
-                    projects: DEFAULT_PROJECTS,
-                    checklist: DEFAULT_CHECKLIST,
+                    role: null, // 'client' | 'admin' | null
+                    impersonatingClientId: null,
+                    projects: JSON.parse(JSON.stringify(DEFAULT_PROJECTS)),
+                    otherDeliverables: JSON.parse(JSON.stringify(DEFAULT_OTHER_DELIVERABLES)),
+                    clients: JSON.parse(JSON.stringify(DEFAULT_CLIENTS)),
+                    calendar: JSON.parse(JSON.stringify(DEFAULT_CALENDAR)),
+                    shootDays: JSON.parse(JSON.stringify(DEFAULT_SHOOT_DAYS)),
+                    checklist: JSON.parse(JSON.stringify(DEFAULT_CHECKLIST)),
                     rating: 5,
                     feedback: ''
                 };
@@ -810,6 +1342,16 @@
                 } catch (e) {}
             }
 
+            window.resetDemoData = function () {
+                const currentRole = state.role;
+                localStorage.removeItem(STORAGE_KEY);
+                state = loadState();
+                state.role = currentRole;
+                saveState();
+                renderAuthView();
+                showToast('Demo dáta štúdia Click&Roll boli obnovené do pôvodného stavu.');
+            };
+
             // Toast
             function showToast(msg) {
                 const toast = document.getElementById('studio-toast');
@@ -818,7 +1360,7 @@
                 text.textContent = msg;
                 toast.classList.remove('hidden');
                 clearTimeout(window._crKlientToast);
-                window._crKlientToast = setTimeout(() => toast.classList.add('hidden'), 3200);
+                window._crKlientToast = setTimeout(() => toast.classList.add('hidden'), 3400);
             }
 
             window.handleNavPreview = function (event, label, url) {
@@ -838,7 +1380,7 @@
                 if (mobileMenu) mobileMenu.classList.add('hidden');
             };
 
-            // Autentifikácia
+            // Autentifikácia (2 samostatné účty: TrajaMafiani / Traja_Mafiani a admin / admin1)
             window.handleLoginSubmit = function (event) {
                 event.preventDefault();
                 const user = document.getElementById('login-user').value.trim();
@@ -847,57 +1389,115 @@
 
                 if (user === 'TrajaMafiani' && pass === 'Traja_Mafiani') {
                     err.classList.add('hidden');
-                    state.loggedIn = true;
+                    state.role = 'client';
+                    state.impersonatingClientId = null;
                     saveState();
                     renderAuthView();
                     showToast('Vitajte v Klientskej zóne, Traja Mafiáni!');
+                } else if (user === 'admin' && pass === 'admin1') {
+                    err.classList.add('hidden');
+                    state.role = 'admin';
+                    state.impersonatingClientId = null;
+                    saveState();
+                    renderAuthView();
+                    showToast('Vitajte v Produkčnom Admin velíne Click&Roll!');
                 } else {
                     err.classList.remove('hidden');
                 }
             };
 
-            window.demoQuickLogin = function () {
-                document.getElementById('login-user').value = 'TrajaMafiani';
-                document.getElementById('login-pass').value = 'Traja_Mafiani';
+            window.demoQuickLogin = function (roleType) {
                 document.getElementById('login-error').classList.add('hidden');
-                state.loggedIn = true;
-                saveState();
-                renderAuthView();
-                showToast('Demo prihlásenie úspešné (TrajaMafiani).');
+                if (roleType === 'admin') {
+                    document.getElementById('login-user').value = 'admin';
+                    document.getElementById('login-pass').value = 'admin1';
+                    state.role = 'admin';
+                    state.impersonatingClientId = null;
+                    saveState();
+                    renderAuthView();
+                    showToast('Prihlásený ako Admin (Produkčný velín Click&Roll).');
+                } else {
+                    document.getElementById('login-user').value = 'TrajaMafiani';
+                    document.getElementById('login-pass').value = 'Traja_Mafiani';
+                    state.role = 'client';
+                    state.impersonatingClientId = null;
+                    saveState();
+                    renderAuthView();
+                    showToast('Prihlásený ako klient TrajaMafiani.');
+                }
             };
 
             window.logoutClient = function () {
                 stopPlayback();
-                state.loggedIn = false;
-                isAdminMode = false;
-                const toggle = document.getElementById('admin-toggle');
-                if (toggle) toggle.checked = false;
+                state.role = null;
+                state.impersonatingClientId = null;
                 saveState();
                 renderAuthView();
                 showToast('Boli ste úspešne odhlásení.');
             };
 
+            window.previewAsClient = function (clientId) {
+                state.impersonatingClientId = clientId || 'cli_trajamafiani';
+                saveState();
+                renderAuthView();
+                showToast('Zobrazený živý klientský náhľad.');
+            };
+
+            window.returnToAdminFromPreview = function () {
+                stopPlayback();
+                state.impersonatingClientId = null;
+                saveState();
+                renderAuthView();
+            };
+
             function renderAuthView() {
                 const loginView = document.getElementById('login-view');
                 const wsView = document.getElementById('workspace-view');
+                const adminView = document.getElementById('admin-view');
                 const hLogout = document.getElementById('header-logout-btn');
                 const mLogout = document.getElementById('mobile-logout-btn');
 
-                if (state.loggedIn) {
-                    loginView.classList.add('hidden');
+                loginView.classList.add('hidden');
+                wsView.classList.add('hidden');
+                adminView.classList.add('hidden');
+
+                if (!state.role) {
+                    loginView.classList.remove('hidden');
+                    hLogout?.classList.add('hidden');
+                    mLogout?.classList.add('hidden');
+                } else if (state.role === 'admin' && !state.impersonatingClientId) {
+                    adminView.classList.remove('hidden');
+                    hLogout?.classList.remove('hidden');
+                    mLogout?.classList.remove('hidden');
+                    renderAdminAll();
+                } else {
                     wsView.classList.remove('hidden');
                     hLogout?.classList.remove('hidden');
                     mLogout?.classList.remove('hidden');
+
+                    const impBadge = document.getElementById('impersonate-badge');
+                    const backBtn = document.getElementById('back-to-admin-btn');
+                    if (state.role === 'admin' && state.impersonatingClientId) {
+                        impBadge?.classList.remove('hidden');
+                        backBtn?.classList.remove('hidden');
+                    } else {
+                        impBadge?.classList.add('hidden');
+                        backBtn?.classList.add('hidden');
+                    }
+
+                    const targetClient = state.clients.find(c => c.id === (state.impersonatingClientId || 'cli_trajamafiani')) || state.clients[0];
+                    if (targetClient) {
+                        document.getElementById('client-ws-name').textContent = targetClient.name;
+                        document.getElementById('client-ws-pkg').textContent = `— Balík ${targetClient.pkg}`;
+                        document.getElementById('comment-author-label').textContent = state.role === 'admin' ? 'Autor: Click&Roll tím' : `Autor: ${targetClient.name}`;
+                    }
                     renderAll();
-                } else {
-                    loginView.classList.remove('hidden');
-                    wsView.classList.add('hidden');
-                    hLogout?.classList.add('hidden');
-                    mLogout?.classList.add('hidden');
                 }
             }
 
-            // Prepínanie záložiek
+            // =========================================================
+            // KLIENTSKÝ WORKSPACE FUNKCIE
+            // =========================================================
             window.switchTab = function (tabKey, btnEl) {
                 document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
                 document.getElementById('tab-' + tabKey)?.classList.remove('hidden');
@@ -907,16 +1507,6 @@
                 if (btnEl) {
                     btnEl.className = 'wtab-btn px-4 py-2.5 rounded-xl bg-cobalt text-white text-xs font-bold shadow-sm transition-colors whitespace-nowrap';
                 }
-            };
-
-            // Admin režim
-            window.toggleAdminMode = function (checked) {
-                isAdminMode = checked;
-                document.getElementById('admin-mode-badge')?.classList.toggle('hidden', !checked);
-                document.getElementById('admin-add-project-box')?.classList.toggle('hidden', !checked);
-                document.getElementById('admin-status-controls')?.classList.toggle('hidden', !checked);
-                document.getElementById('comment-author-label').textContent = checked ? 'Autor: Click&Roll tím (Admin)' : 'Autor: Traja Mafiáni';
-                showToast(checked ? 'Produkčný Admin režim je zapnutý.' : 'Prepnuto späť do klientského pohľadu.');
             };
 
             function formatTC(sec) {
@@ -929,31 +1519,42 @@
             function getStatusClass(status) {
                 if (status === 'Schválené') return 'bg-cobalt-soft text-cobalt';
                 if (status === 'Pripomienky') return 'bg-amber-100 text-amber-800';
+                if (status === 'V strihu') return 'bg-sand text-ink';
                 return 'bg-terracotta-soft text-terracotta';
             }
 
+            function getClientVisibleProjects() {
+                const targetId = state.impersonatingClientId || 'cli_trajamafiani';
+                if (targetId === 'cli_trajamafiani') return state.projects;
+                const filtered = state.otherDeliverables.filter(d => d.clientId === targetId);
+                return filtered.length > 0 ? filtered : state.projects;
+            }
+
             function getActiveProject() {
-                return state.projects.find(p => p.id === activeProjectId) || state.projects[0];
+                const list = getClientVisibleProjects();
+                return list.find(p => p.id === activeProjectId) || list[0];
             }
 
             function renderStats() {
-                document.getElementById('stat-total').textContent = state.projects.length;
-                document.getElementById('stat-pending').textContent = state.projects.filter(p => p.status === 'Na schválenie').length;
-                document.getElementById('stat-approved').textContent = state.projects.filter(p => p.status === 'Schválené').length;
+                const list = getClientVisibleProjects();
+                document.getElementById('stat-total').textContent = list.length;
+                document.getElementById('stat-pending').textContent = list.filter(p => p.status === 'Na schválenie').length;
+                document.getElementById('stat-approved').textContent = list.filter(p => p.status === 'Schválené').length;
             }
 
             function renderProjectsList() {
+                const list = getClientVisibleProjects();
                 const container = document.getElementById('projects-list');
-                container.innerHTML = state.projects.map(p => {
-                    const isActive = p.id === activeProjectId;
+                container.innerHTML = list.map(p => {
+                    const isActive = p.id === (getActiveProject()?.id);
                     return `
                         <button type="button" onclick="selectProject('${p.id}')" class="w-full text-left p-3.5 rounded-xl border transition-all ${isActive ? 'bg-cobalt-soft border-cobalt shadow-sm' : 'bg-alabaster border-line hover:border-cobalt/40'}">
                             <div class="flex items-center justify-between gap-2 font-mono text-[10px] mb-1">
-                                <span class="font-bold text-ink">${p.ratio} • ${formatTC(p.duration)}</span>
+                                <span class="font-bold text-ink">${p.ratio} • ${formatTC(p.duration || 30)}</span>
                                 <span class="px-2 py-0.5 rounded font-bold ${getStatusClass(p.status)}">${p.status}</span>
                             </div>
                             <div class="font-bold text-sm text-ink leading-snug">${p.title}</div>
-                            <div class="font-mono text-[10px] text-slatex mt-1">${p.comments.length} pripomienok</div>
+                            <div class="font-mono text-[10px] text-slatex mt-1">${(p.comments || []).length} pripomienok</div>
                         </button>
                     `;
                 }).join('');
@@ -970,25 +1571,23 @@
                 const p = getActiveProject();
                 if (!p) return;
 
+                const dur = p.duration || 30;
                 document.getElementById('active-proj-title').textContent = p.title;
                 document.getElementById('active-proj-ratio').textContent = p.ratio;
                 const statusEl = document.getElementById('active-proj-status');
                 statusEl.textContent = p.status;
                 statusEl.className = 'px-2.5 py-0.5 rounded font-bold ' + getStatusClass(p.status);
 
-                document.getElementById('player-bg-img').src = p.img;
+                document.getElementById('player-bg-img').src = p.img || 'https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=1200&q=80';
                 document.getElementById('player-osd-version').textContent = `CLICK&ROLL • ${activeVersion} ${activeVersion === 'V2' ? 'MASTER' : 'ARCHÍV'}`;
 
                 const seek = document.getElementById('player-seek');
-                seek.max = p.duration;
+                seek.max = dur;
                 seek.value = currentTime;
 
                 document.getElementById('player-current-tc').textContent = formatTC(currentTime);
-                document.getElementById('player-total-tc').textContent = formatTC(p.duration);
+                document.getElementById('player-total-tc').textContent = formatTC(dur);
                 document.getElementById('comment-target-tc').textContent = formatTC(currentTime);
-
-                const adminSel = document.getElementById('admin-status-select');
-                if (adminSel) adminSel.value = p.status;
 
                 const approveBtn = document.getElementById('approve-btn');
                 if (p.status === 'Schválené') {
@@ -999,20 +1598,19 @@
                     approveBtn.className = 'sm:ml-auto px-5 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-bold shadow-sm transition-colors';
                 }
 
-                // Značky pripomienok na časovej osi
+                const comments = p.comments || [];
                 const markersEl = document.getElementById('timeline-markers');
-                markersEl.innerHTML = p.comments.map(c => {
-                    const pct = Math.min(98, Math.max(2, (c.tc / p.duration) * 100));
+                markersEl.innerHTML = comments.map(c => {
+                    const pct = Math.min(98, Math.max(2, (c.tc / dur) * 100));
                     return `<span style="left:${pct}%" class="absolute top-0 w-2 h-2 -ml-1 rounded-full bg-amber-300 border border-midnight" title="${formatTC(c.tc)} – ${c.text}"></span>`;
                 }).join('');
 
-                // Zoznam pripomienok
                 const listEl = document.getElementById('comments-list');
-                document.getElementById('comments-count-badge').textContent = p.comments.length;
-                if (p.comments.length === 0) {
+                document.getElementById('comments-count-badge').textContent = comments.length;
+                if (comments.length === 0) {
                     listEl.innerHTML = `<div class="text-xs text-slatex py-4 text-center font-mono">Zatiaľ žiadne pripomienky k tomuto videu.</div>`;
                 } else {
-                    const sorted = [...p.comments].sort((a, b) => a.tc - b.tc);
+                    const sorted = [...comments].sort((a, b) => a.tc - b.tc);
                     listEl.innerHTML = sorted.map(c => `
                         <div class="p-3.5 rounded-xl border ${c.role === 'admin' ? 'bg-cobalt-soft/60 border-cobalt/20' : 'bg-alabaster border-line'} space-y-1.5">
                             <div class="flex items-center justify-between font-mono text-[11px]">
@@ -1048,13 +1646,16 @@
             function stopPlayback() {
                 isPlaying = false;
                 clearInterval(playInterval);
-                document.getElementById('center-play-icon').textContent = '▶';
-                document.getElementById('bar-play-btn').textContent = 'Play';
+                const icon = document.getElementById('center-play-icon');
+                const bar = document.getElementById('bar-play-btn');
+                if (icon) icon.textContent = '▶';
+                if (bar) bar.textContent = 'Play';
             }
 
             window.togglePlay = function () {
                 const p = getActiveProject();
                 if (!p) return;
+                const dur = p.duration || 30;
                 if (isPlaying) {
                     stopPlayback();
                 } else {
@@ -1063,7 +1664,7 @@
                     document.getElementById('bar-play-btn').textContent = 'Pause';
                     playInterval = setInterval(() => {
                         currentTime += 0.2;
-                        if (currentTime >= p.duration) {
+                        if (currentTime >= dur) {
                             currentTime = 0;
                             stopPlayback();
                         }
@@ -1083,7 +1684,8 @@
             window.skipSeconds = function (delta) {
                 const p = getActiveProject();
                 if (!p) return;
-                currentTime = Math.min(p.duration, Math.max(0, currentTime + delta));
+                const dur = p.duration || 30;
+                currentTime = Math.min(dur, Math.max(0, currentTime + delta));
                 document.getElementById('player-seek').value = currentTime;
                 document.getElementById('player-current-tc').textContent = formatTC(currentTime);
                 document.getElementById('comment-target-tc').textContent = formatTC(currentTime);
@@ -1113,14 +1715,15 @@
                 const text = input.value.trim();
                 if (!p || !text) return;
 
+                if (!p.comments) p.comments = [];
                 p.comments.push({
                     id: 'c_' + Date.now(),
                     tc: Math.floor(currentTime),
-                    author: isAdminMode ? 'Click&Roll tím' : 'Traja Mafiáni',
-                    role: isAdminMode ? 'admin' : 'client',
+                    author: state.role === 'admin' ? 'Click&Roll tím' : 'Traja Mafiáni',
+                    role: state.role === 'admin' ? 'admin' : 'client',
                     text
                 });
-                if (!isAdminMode && p.status === 'Na schválenie') {
+                if (state.role !== 'admin' && p.status === 'Na schválenie') {
                     p.status = 'Pripomienky';
                 }
                 input.value = '';
@@ -1138,43 +1741,9 @@
                 showToast(`Výstup „${p.title}“ bol schválený.`);
             };
 
-            window.adminChangeStatus = function (newStatus) {
-                const p = getActiveProject();
-                if (!p) return;
-                p.status = newStatus;
-                saveState();
-                renderAll();
-                showToast(`Admin zmenil stav na: ${newStatus}`);
-            };
-
-            window.adminAddProject = function () {
-                const title = document.getElementById('admin-new-title').value.trim();
-                const ratio = document.getElementById('admin-new-ratio').value;
-                const duration = parseInt(document.getElementById('admin-new-duration').value, 10) || 30;
-                if (!title) {
-                    showToast('Zadajte názov nového projektu.');
-                    return;
-                }
-                const newProj = {
-                    id: 'p_' + Date.now(),
-                    title,
-                    ratio,
-                    status: 'Na schválenie',
-                    duration,
-                    img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80',
-                    comments: []
-                };
-                state.projects.unshift(newProj);
-                activeProjectId = newProj.id;
-                document.getElementById('admin-new-title').value = '';
-                saveState();
-                renderAll();
-                showToast(`Projekt „${title}“ bol pridaný.`);
-            };
-
             // Klávesové skratky pre prehrávač
             document.addEventListener('keydown', (e) => {
-                if (!state.loggedIn) return;
+                if (!state.role || (state.role === 'admin' && !state.impersonatingClientId)) return;
                 const tag = (e.target.tagName || '').toLowerCase();
                 if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
                 if (document.getElementById('tab-player').classList.contains('hidden')) return;
@@ -1266,12 +1835,10 @@
                 }
             };
 
-            // Brand Vault simulované sťahovanie
             window.simulateDownload = function (filename) {
                 showToast(`Sťahovanie súboru ${filename} bolo spustené...`);
             };
 
-            // Hodnotenie spolupráce
             function renderFeedback() {
                 document.querySelectorAll('.star-btn').forEach((btn, idx) => {
                     btn.className = 'star-btn text-3xl transition-colors ' + (idx < state.rating ? 'text-amber-400' : 'text-gray-300');
@@ -1300,6 +1867,427 @@
                 renderActivePlayer();
                 renderChecklist();
                 renderFeedback();
+            }
+
+            // =========================================================
+            // ADMIN PRODUKČNÝ VELÍN FUNKCIE (admin / admin1)
+            // =========================================================
+            function getAllStudioDeliverables() {
+                return [...state.projects, ...state.otherDeliverables];
+            }
+
+            window.switchAdminTab = function (panelKey, btnEl) {
+                document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+                document.getElementById('admin-panel-' + panelKey)?.classList.remove('hidden');
+                document.querySelectorAll('.atab-btn').forEach(b => {
+                    b.className = 'atab-btn px-4 py-2.5 rounded-xl text-slatex hover:text-ink text-xs font-semibold transition-colors whitespace-nowrap';
+                });
+                if (btnEl) {
+                    btnEl.className = 'atab-btn px-4 py-2.5 rounded-xl bg-midnight text-white text-xs font-bold shadow-sm transition-colors whitespace-nowrap';
+                }
+            };
+
+            window.switchAdminTabByKey = function (panelKey) {
+                const map = { overview: 0, clients: 1, deliverables: 2, calendar: 3, shooting: 4 };
+                const btns = document.querySelectorAll('.atab-btn');
+                const idx = map[panelKey] ?? 0;
+                switchAdminTab(panelKey, btns[idx]);
+            };
+
+            function renderAdminKpis() {
+                const activeCount = state.clients.length;
+                const totalMrr = state.clients.reduce((sum, c) => sum + (Number(c.mrr) || 0), 0);
+                const openDeliv = getAllStudioDeliverables().filter(d => d.status !== 'Schválené').length;
+
+                document.getElementById('adm-kpi-clients').textContent = activeCount;
+                document.getElementById('adm-kpi-mrr').textContent = totalMrr.toLocaleString('sk-SK') + ' €';
+                document.getElementById('adm-kpi-deliverables').textContent = openDeliv;
+            }
+
+            function renderAdminOverview() {
+                // Timeline najbližších udalostí
+                const tlBox = document.getElementById('adm-overview-timeline');
+                const sortedCal = [...state.calendar].sort((a, b) => a.day - b.day);
+                tlBox.innerHTML = sortedCal.map(ev => {
+                    const badge = ev.type === 'shoot'
+                        ? '<span class="px-2 py-0.5 rounded bg-terracotta-soft text-terracotta font-bold">NATÁČANIE</span>'
+                        : ev.type === 'delivery'
+                            ? '<span class="px-2 py-0.5 rounded bg-cobalt-soft text-cobalt font-bold">ODOVZDANIE</span>'
+                            : '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">EVENT / DRON</span>';
+                    return `
+                        <div class="p-3.5 rounded-xl bg-alabaster border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+                                    <span class="font-bold text-ink">${ev.day}. 12. 2026 • ${ev.time}</span>
+                                    ${badge}
+                                    <span class="font-bold text-cobalt">${ev.client}</span>
+                                </div>
+                                <div class="text-xs sm:text-sm font-medium text-ink">${ev.title}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // Všetky pripomienky naprieč projektmi
+                const allDelivs = getAllStudioDeliverables();
+                const commentsFlat = [];
+                allDelivs.forEach(d => {
+                    (d.comments || []).forEach(c => {
+                        commentsFlat.push({
+                            delivId: d.id,
+                            delivTitle: d.title,
+                            clientName: d.clientName || 'Traja Mafiáni',
+                            ...c
+                        });
+                    });
+                });
+
+                document.getElementById('adm-comments-count').textContent = commentsFlat.length;
+                const cBox = document.getElementById('adm-all-comments');
+                if (commentsFlat.length === 0) {
+                    cBox.innerHTML = '<div class="text-xs font-mono text-slatex py-4 text-center">Žiadne nové pripomienky.</div>';
+                } else {
+                    cBox.innerHTML = commentsFlat.map(c => `
+                        <div class="p-3.5 rounded-xl border ${c.role === 'admin' ? 'bg-cobalt-soft/50 border-cobalt/20' : 'bg-alabaster border-line'} space-y-1.5">
+                            <div class="flex items-center justify-between font-mono text-[10px]">
+                                <span class="font-bold text-cobalt">${c.clientName} • @ ${formatTC(c.tc)}</span>
+                                <span class="text-slatex">${c.delivTitle}</span>
+                            </div>
+                            <p class="text-xs text-ink leading-relaxed">${c.text}</p>
+                            <div class="pt-1 flex justify-end">
+                                <button type="button" onclick="adminQuickReply('${c.delivId}')" class="font-mono text-[10px] font-bold text-terracotta hover:underline">
+                                    Odpovedať do projektu →
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            window.adminQuickReply = function (delivId) {
+                const reply = 'Štúdio Click&Roll: Zapracované v novom strihu, pripravené na finálne schválenie.';
+                const target = getAllStudioDeliverables().find(d => d.id === delivId);
+                if (!target) return;
+                if (!target.comments) target.comments = [];
+                target.comments.push({
+                    id: 'cr_' + Date.now(),
+                    tc: 0,
+                    author: 'Click&Roll tím',
+                    role: 'admin',
+                    text: reply
+                });
+                target.status = 'Na schválenie';
+                saveState();
+                renderAdminAll();
+                showToast(`Odpoveď pridaná k projektu „${target.title}“.`);
+            };
+
+            function renderAdminClients() {
+                const grid = document.getElementById('adm-clients-grid');
+                grid.innerHTML = state.clients.map(c => `
+                    <div class="bg-white border border-line rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                                <span class="px-2 py-0.5 rounded bg-cobalt-soft text-cobalt font-bold">${c.pkg}</span>
+                                <span class="px-2 py-0.5 rounded bg-sand text-ink font-semibold">${c.status}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-ink">${c.name}</h3>
+                            <div class="font-mono text-xs text-slatex">
+                                Lokalita: <strong class="text-ink">${c.city}</strong> • Tel: ${c.phone} • Čerpanie: <strong class="text-terracotta">${c.deliverablesDone}</strong>
+                            </div>
+                        </div>
+                        <div class="flex sm:flex-col items-end gap-2 shrink-0">
+                            <button type="button" onclick="previewAsClient('${c.id}')" class="px-3.5 py-2 rounded-xl bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-xs font-bold text-ink transition-colors">
+                                Náhľad klienta →
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Naplniť select klientov v záložke Odovzdania
+                const sel = document.getElementById('deliv-client-select');
+                if (sel) {
+                    sel.innerHTML = state.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+                }
+            }
+
+            window.adminCreateClient = function (event) {
+                event.preventDefault();
+                const name = document.getElementById('new-cli-name').value.trim();
+                const pkgRaw = document.getElementById('new-cli-pkg').value.split('|');
+                const city = document.getElementById('new-cli-city').value.trim() || 'Vranov nad Topľou';
+                const phone = document.getElementById('new-cli-phone').value.trim() || '+421 900 000 000';
+                if (!name) return;
+
+                state.clients.unshift({
+                    id: 'cli_' + Date.now(),
+                    name,
+                    pkg: pkgRaw[0],
+                    mrr: parseInt(pkgRaw[1], 10) || 0,
+                    city,
+                    phone,
+                    status: 'Aktívna spolupráca',
+                    deliverablesDone: 'Nový klient'
+                });
+                document.getElementById('new-cli-name').value = '';
+                saveState();
+                renderAdminAll();
+                showToast(`Nová spolupráca „${name}“ bola pridaná do CRM.`);
+            };
+
+            function renderAdminDeliverables() {
+                const all = getAllStudioDeliverables();
+                const filtered = delivFilter === 'ALL' ? all : all.filter(d => d.status === delivFilter);
+                const tbody = document.getElementById('adm-deliverables-tbody');
+
+                tbody.innerHTML = filtered.map(d => `
+                    <tr class="hover:bg-alabaster/70 transition-colors">
+                        <td class="py-3.5 px-5 font-bold text-ink whitespace-nowrap">${d.clientName || 'Traja Mafiáni'}</td>
+                        <td class="py-3.5 px-4 font-medium text-ink">${d.title}</td>
+                        <td class="py-3.5 px-4 font-mono text-[11px] text-slatex">${d.ratio} (${formatTC(d.duration || 30)})</td>
+                        <td class="py-3.5 px-4 font-mono text-[11px] text-ink whitespace-nowrap">${d.deadline || '2026-12-23'}</td>
+                        <td class="py-3.5 px-4 text-slatex whitespace-nowrap">${d.assignee || 'Click&Roll tím'}</td>
+                        <td class="py-3.5 px-5">
+                            <select onchange="adminUpdateDeliverableStatus('${d.id}', this.value)" class="px-2.5 py-1.5 rounded-lg border border-line font-mono text-[11px] font-bold ${getStatusClass(d.status)}">
+                                <option value="V strihu" ${d.status === 'V strihu' ? 'selected' : ''}>V strihu</option>
+                                <option value="Na schválenie" ${d.status === 'Na schválenie' ? 'selected' : ''}>Na schválenie</option>
+                                <option value="Pripomienky" ${d.status === 'Pripomienky' ? 'selected' : ''}>Pripomienky</option>
+                                <option value="Schválené" ${d.status === 'Schválené' ? 'selected' : ''}>Schválené</option>
+                            </select>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            window.setDelivFilter = function (filterKey, btnEl) {
+                delivFilter = filterKey;
+                document.querySelectorAll('.dfilt-btn').forEach(b => {
+                    b.className = 'dfilt-btn px-3 py-1.5 rounded-lg bg-alabaster border border-line text-slatex';
+                });
+                if (btnEl) {
+                    btnEl.className = 'dfilt-btn px-3 py-1.5 rounded-lg bg-midnight text-white font-bold';
+                }
+                renderAdminDeliverables();
+            };
+
+            window.adminUpdateDeliverableStatus = function (id, newStatus) {
+                const target = getAllStudioDeliverables().find(d => d.id === id);
+                if (!target) return;
+                target.status = newStatus;
+                saveState();
+                renderAdminAll();
+                showToast(`Stav výstupu „${target.title}“ zmenený na: ${newStatus}`);
+            };
+
+            window.adminCreateDeliverable = function (event) {
+                event.preventDefault();
+                const clientId = document.getElementById('deliv-client-select').value;
+                const clientObj = state.clients.find(c => c.id === clientId);
+                const title = document.getElementById('deliv-title').value.trim();
+                const ratio = document.getElementById('deliv-ratio').value;
+                const duration = parseInt(document.getElementById('deliv-dur').value, 10) || 30;
+                const deadline = document.getElementById('deliv-deadline').value || '2026-12-23';
+                if (!title) return;
+
+                const newItem = {
+                    id: 'del_' + Date.now(),
+                    clientId,
+                    clientName: clientObj ? clientObj.name : 'Traja Mafiáni',
+                    title,
+                    ratio,
+                    status: 'Na schválenie',
+                    deadline,
+                    assignee: 'Click&Roll Produkcia',
+                    duration,
+                    img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80',
+                    comments: []
+                };
+
+                if (clientId === 'cli_trajamafiani') {
+                    state.projects.unshift(newItem);
+                    activeProjectId = newItem.id;
+                } else {
+                    state.otherDeliverables.unshift(newItem);
+                }
+
+                document.getElementById('deliv-title').value = '';
+                saveState();
+                renderAdminAll();
+                showToast(`Výstup „${title}“ vytvorený pre ${newItem.clientName}.`);
+            };
+
+            function renderAdminCalendar() {
+                const grid = document.getElementById('adm-calendar-grid');
+                // December 2026 začína v utorok (1 blank pondelok)
+                let cellsHtml = `<div class="p-2 rounded-xl bg-alabaster/40 border border-transparent"></div>`;
+                for (let d = 1; d <= 31; d++) {
+                    const dayEvents = state.calendar.filter(e => Number(e.day) === d);
+                    const isToday = d === 16;
+                    const dots = dayEvents.map(ev => {
+                        const clr = ev.type === 'shoot' ? 'bg-terracotta' : ev.type === 'delivery' ? 'bg-cobalt' : 'bg-emerald-600';
+                        return `<span class="w-2 h-2 rounded-full ${clr}" title="${ev.client}: ${ev.title}"></span>`;
+                    }).join('');
+
+                    cellsHtml += `
+                        <div class="min-h-[62px] p-2 rounded-xl border ${isToday ? 'bg-cobalt-soft border-cobalt' : dayEvents.length ? 'bg-alabaster border-line' : 'bg-white border-line/60'} flex flex-col justify-between">
+                            <div class="flex items-center justify-between font-mono text-xs">
+                                <span class="${isToday ? 'font-bold text-cobalt' : 'font-semibold text-ink'}">${d}</span>
+                                ${isToday ? '<span class="text-[9px] font-bold text-cobalt">DNES</span>' : ''}
+                            </div>
+                            <div class="flex flex-wrap gap-1 mt-1">${dots}</div>
+                        </div>
+                    `;
+                }
+                grid.innerHTML = cellsHtml;
+
+                const list = document.getElementById('adm-events-list');
+                const sorted = [...state.calendar].sort((a, b) => a.day - b.day);
+                list.innerHTML = sorted.map(ev => {
+                    const dot = ev.type === 'shoot' ? 'bg-terracotta' : ev.type === 'delivery' ? 'bg-cobalt' : 'bg-emerald-600';
+                    return `
+                        <div class="p-3 rounded-xl bg-alabaster border border-line flex items-start space-x-3">
+                            <span class="w-2.5 h-2.5 rounded-full ${dot} mt-1.5 shrink-0"></span>
+                            <div class="space-y-0.5 text-xs">
+                                <div class="font-mono text-[11px] font-bold text-ink">${ev.day}. 12. 2026 • ${ev.time} — <span class="text-cobalt">${ev.client}</span></div>
+                                <div class="text-slatex">${ev.title}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            window.adminAddCalendarEvent = function (event) {
+                event.preventDefault();
+                const day = parseInt(document.getElementById('cal-new-day').value, 10) || 27;
+                const time = document.getElementById('cal-new-time').value.trim() || '10:00';
+                const type = document.getElementById('cal-new-type').value;
+                const client = document.getElementById('cal-new-client').value.trim();
+                const title = document.getElementById('cal-new-title').value.trim();
+                if (!client || !title) return;
+
+                state.calendar.push({
+                    id: 'ev_' + Date.now(),
+                    day,
+                    time,
+                    type,
+                    client,
+                    title
+                });
+                document.getElementById('cal-new-client').value = '';
+                document.getElementById('cal-new-title').value = '';
+                saveState();
+                renderAdminAll();
+                showToast(`Termín ${day}. 12. pridaný do produkčného kalendára.`);
+            };
+
+            function renderAdminShooting() {
+                const sd = state.shootDays[activeShootDayKey] || state.shootDays.sd1;
+                if (!sd) return;
+
+                document.getElementById('shoot-meta-cards').innerHTML = `
+                    <div class="p-4 rounded-xl bg-alabaster border border-line">
+                        <span class="font-mono text-[10px] font-bold text-slatex uppercase">Dátum &amp; Klient</span>
+                        <div class="font-bold text-sm text-ink mt-1">${sd.date}</div>
+                        <div class="font-mono text-xs text-cobalt font-semibold mt-0.5">${sd.client}</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-alabaster border border-line">
+                        <span class="font-mono text-[10px] font-bold text-slatex uppercase">Lokácia &amp; Doprava</span>
+                        <div class="text-xs font-semibold text-ink mt-1 leading-snug">${sd.location}</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-alabaster border border-line">
+                        <span class="font-mono text-[10px] font-bold text-slatex uppercase">Technika na pľac</span>
+                        <div class="text-xs text-ink mt-1 leading-snug">${sd.gear}</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-alabaster border border-line">
+                        <span class="font-mono text-[10px] font-bold text-slatex uppercase">Kontakt na mieste</span>
+                        <div class="font-mono text-xs font-bold text-terracotta mt-1">${sd.contact}</div>
+                    </div>
+                `;
+
+                document.getElementById('shoot-schedule-list').innerHTML = sd.schedule.map(row => `
+                    <div class="p-3.5 rounded-xl bg-alabaster border border-line flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+                        <span class="font-mono text-xs font-bold text-cobalt shrink-0">${row.time}</span>
+                        <span class="text-xs sm:text-sm text-ink">${row.task}</span>
+                    </div>
+                `).join('');
+
+                const doneShots = sd.shots.filter(s => s.done).length;
+                document.getElementById('shotlist-counter').textContent = `${doneShots} / ${sd.shots.length} natočené`;
+
+                document.getElementById('shoot-shotlist').innerHTML = sd.shots.map(s => `
+                    <label class="flex items-start space-x-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${s.done ? 'bg-cobalt-soft/50 border-cobalt/30' : 'bg-alabaster border-line hover:border-cobalt/30'}">
+                        <input type="checkbox" ${s.done ? 'checked' : ''} onchange="adminToggleShot('${s.id}')" class="accent-[#1D4ED8] w-4 h-4 mt-0.5 shrink-0">
+                        <span class="text-xs sm:text-sm ${s.done ? 'line-through text-slatex' : 'text-ink font-medium'}">${s.text}</span>
+                    </label>
+                `).join('');
+            }
+
+            window.selectShootDay = function (key) {
+                activeShootDayKey = key;
+                renderAdminShooting();
+            };
+
+            window.adminToggleShot = function (shotId) {
+                const sd = state.shootDays[activeShootDayKey];
+                const shot = sd?.shots.find(s => s.id === shotId);
+                if (shot) {
+                    shot.done = !shot.done;
+                    saveState();
+                    renderAdminShooting();
+                }
+            };
+
+            window.adminAddShotItem = function (event) {
+                event.preventDefault();
+                const sd = state.shootDays[activeShootDayKey];
+                const input = document.getElementById('new-shot-input');
+                const text = input.value.trim();
+                if (!sd || !text) return;
+
+                sd.shots.push({ id: 'sh_' + Date.now(), text, done: false });
+                input.value = '';
+                saveState();
+                renderAdminShooting();
+                showToast('Záber bol pridaný do Shot Listu.');
+            };
+
+            window.copyCurrentCallSheet = function () {
+                const sd = state.shootDays[activeShootDayKey];
+                if (!sd) return;
+                const lines = [
+                    `CLICK&ROLL CALL SHEET — ${sd.date}`,
+                    `Projekt: ${sd.client}`,
+                    `Lokácia: ${sd.location}`,
+                    `Technika: ${sd.gear}`,
+                    `Kontakt: ${sd.contact}`,
+                    `--- HARMONOGRAM ---`,
+                    ...sd.schedule.map(r => `${r.time}: ${r.task}`),
+                    `--- SHOT LIST ---`,
+                    ...sd.shots.map(s => `[${s.done ? 'x' : ' '}] ${s.text}`)
+                ].join('\n');
+
+                const temp = document.createElement('textarea');
+                temp.value = lines;
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Call Sheet a Shot List boli skopírované do schránky.');
+                } catch (e) {
+                    showToast('Call Sheet je pripravený.');
+                }
+                document.body.removeChild(temp);
+            };
+
+            function renderAdminAll() {
+                renderAdminKpis();
+                renderAdminOverview();
+                renderAdminClients();
+                renderAdminDeliverables();
+                renderAdminCalendar();
+                renderAdminShooting();
             }
 
             // Štart
