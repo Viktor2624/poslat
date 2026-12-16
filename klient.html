@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="sk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klientská zóna – Click&amp;Roll | Prehľad projektov &amp; schvaľovanie výstupov</title>
+    <meta name="description" content="Klientský portál produkčného štúdia Click&Roll vo Vranove nad Topľou. Prehľad projektov, pripomienkovanie videí k presnej sekunde, In-Feed simulátor, Call Sheet a Brand Vault.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#FAF9F6',
+                        sand: '#F1EFE9',
+                        ink: '#111318',
+                        slatex: '#4B5563',
+                        line: '#E2E0D8',
+                        cobalt: {
+                            DEFAULT: '#1D4ED8',
+                            hover: '#1E40AF',
+                            soft: '#EFF6FF',
+                        },
+                        terracotta: {
+                            DEFAULT: '#D95D39',
+                            soft: '#FFF3EF',
+                        },
+                        midnight: '#111827',
+                    },
+                    fontFamily: {
+                        display: ['"Syne"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Syne, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #111318;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background-color: #1D4ED8;
+            color: #FFFFFF;
+        }
+
+        /* Jemná architektonická mriežka v pozadí */
+        .studio-grid-bg {
+            background-color: #FAF9F6;
+            background-image:
+                linear-gradient(to right, rgba(17, 19, 24, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 19, 24, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Animovaný ekvalizér pre režisérsku hlasovú poznámku */
+        @keyframes eqBounce {
+            0%, 100% { transform: scaleY(0.28); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar {
+            transform-origin: bottom;
+            transition: transform 0.2s ease;
+        }
+        .eq-playing .eq-bar {
+            animation: eqBounce 0.9s ease-in-out infinite;
+        }
+        .eq-playing .eq-bar:nth-child(2n) { animation-duration: 0.72s; animation-delay: 0.15s; }
+        .eq-playing .eq-bar:nth-child(3n) { animation-duration: 1.05s; animation-delay: 0.3s; }
+        .eq-playing .eq-bar:nth-child(4n) { animation-duration: 0.65s; animation-delay: 0.1s; }
+
+        /* Jemný štýl posuvníka */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: rgba(255, 255, 255, 0.22);
+            height: 6px;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -5px;
+            background-color: #D95D39;
+            border: 2px solid #FFFFFF;
+            height: 16px;
+            width: 16px;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- 1. FIXNÁ NAVIGÁCIA V HLAVIČKE -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-line">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            
+            <!-- Logo Click&Roll s terakotovým "&" -->
+            <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html')" class="flex items-center space-x-2.5 group shrink-0">
+                <span class="w-3 h-3 rounded-sm bg-cobalt group-hover:bg-terracotta transition-colors"></span>
+                <span class="font-display font-extrabold text-lg sm:text-xl tracking-[-0.02em] text-ink">
+                    Click<span class="text-terracotta">&amp;</span>Roll
+                </span>
+            </a>
+
+            <!-- Stredná navigácia -->
+            <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slatex">
+                <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html')" class="hover:text-ink transition-colors">Domov</a>
+                <a href="sluzby.html" onclick="handleNavPreview(event, 'Služby', 'sluzby.html')" class="hover:text-ink transition-colors">Služby</a>
+                <a href="cennik.html" onclick="handleNavPreview(event, 'Cenník', 'cennik.html')" class="hover:text-ink transition-colors">Cenník</a>
+                <a href="kontakt.html" onclick="handleNavPreview(event, 'Kontakt', 'kontakt.html')" class="hover:text-ink transition-colors">Kontakt</a>
+                <a href="klient.html" class="inline-flex items-center space-x-1.5 font-mono text-xs font-bold px-3 py-1.5 rounded-lg bg-cobalt text-white shadow-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                    <span>Klientská zóna</span>
+                </a>
+            </nav>
+
+            <!-- Pravá strana: stav / mobilné menu -->
+            <div class="flex items-center space-x-3">
+                <button type="button" id="header-logout-btn" onclick="logoutClient()" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-lg border border-line bg-white hover:border-terracotta hover:text-terracotta text-xs font-mono font-bold text-ink transition-colors">
+                    Odhlásiť sa
+                </button>
+                <button type="button" id="mobile-menu-btn" aria-label="Otvoriť menu" class="lg:hidden font-mono text-xs font-bold uppercase px-3 py-2 rounded-lg border border-line bg-white text-ink">
+                    Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobilné menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-line px-4 py-5 space-y-3 text-sm shadow-lg">
+            <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html'); closeMobileMenu();" class="block py-1.5 text-slatex hover:text-ink">Domov</a>
+            <a href="sluzby.html" onclick="handleNavPreview(event, 'Služby', 'sluzby.html'); closeMobileMenu();" class="block py-1.5 text-slatex hover:text-ink">Služby</a>
+            <a href="cennik.html" onclick="handleNavPreview(event, 'Cenník', 'cennik.html'); closeMobileMenu();" class="block py-1.5 text-slatex hover:text-ink">Cenník</a>
+            <a href="kontakt.html" onclick="handleNavPreview(event, 'Kontakt', 'kontakt.html'); closeMobileMenu();" class="block py-1.5 text-slatex hover:text-ink">Kontakt</a>
+            <a href="klient.html" onclick="closeMobileMenu()" class="block py-1.5 text-cobalt font-bold">● Klientská zóna</a>
+            <button type="button" id="mobile-logout-btn" onclick="logoutClient(); closeMobileMenu();" class="hidden w-full text-left py-1.5 text-terracotta font-bold border-t border-line pt-3">
+                Odhlásiť sa z portálu
+            </button>
+        </div>
+    </header>
+
+    <!-- Toast notifikácia (bez použitia alert) -->
+    <div id="studio-toast" class="fixed bottom-6 right-6 z-50 hidden bg-midnight text-white border border-cobalt rounded-xl px-5 py-3.5 shadow-2xl font-mono text-xs flex items-center space-x-3 max-w-md">
+        <span class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+        <span id="studio-toast-text">Pripravené.</span>
+    </div>
+
+    <main class="pt-16 sm:pt-20 flex-1">
+
+        <!-- 2. PRIHLASOVACIA OBRAZOVKA (AUTENTIFIKÁCIA) -->
+        <section id="login-view" class="studio-grid-bg min-h-[calc(100vh-5rem)] flex items-center py-12 sm:py-16">
+            <div class="max-w-[1160px] mx-auto px-4 sm:px-8 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- Ľavý stĺpec: Intro -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-terracotta-soft border border-terracotta/25 font-mono text-xs font-bold text-terracotta">
+                            <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+                            <span>KLIENTSKÝ PORTÁL • CLICK&amp;ROLL</span>
+                        </span>
+
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight leading-[1.04] text-ink">
+                            Vaše videá, pripomienky a schvaľovanie <span class="text-cobalt">na jednom mieste.</span>
+                        </h1>
+
+                        <p class="text-sm sm:text-base text-slatex leading-relaxed max-w-lg">
+                            Prihláste sa do svojho klientského priestoru. Prehrajte si najnovšie strihy, pridajte pripomienku k presnej sekunde, otestujte vzhľad v In-Feed simulátore alebo si stiahnite finálne súbory z Brand Vaultu.
+                        </p>
+
+                        <!-- Viditeľná nápoveda testovacích údajov -->
+                        <div class="rounded-2xl bg-sand border border-line p-5 space-y-3 max-w-md">
+                            <div class="flex items-center justify-between font-mono text-xs">
+                                <span class="font-bold text-ink uppercase">Skúšobné demo údaje</span>
+                                <span class="px-2 py-0.5 rounded bg-cobalt-soft text-cobalt font-bold text-[10px]">PROTOTYP</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+                                <div class="p-2.5 rounded-lg bg-white border border-line">
+                                    <span class="block text-[10px] text-slatex uppercase">Meno</span>
+                                    <strong class="text-ink select-all">TrajaMafiani</strong>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-white border border-line">
+                                    <span class="block text-[10px] text-slatex uppercase">Heslo</span>
+                                    <strong class="text-ink select-all">Traja_Mafiani</strong>
+                                </div>
+                            </div>
+                            <button type="button" onclick="demoQuickLogin()" class="w-full py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold shadow-sm transition-colors">
+                                1-klik Demo prihlásenie →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pravý stĺpec: Prihlasovacia karta -->
+                    <div class="lg:col-span-6">
+                        <form id="login-form" onsubmit="handleLoginSubmit(event)" class="rounded-3xl bg-white border border-line p-7 sm:p-9 shadow-lg space-y-5 max-w-md lg:ml-auto">
+                            <div class="pb-4 border-b border-line">
+                                <span class="font-mono text-xs font-bold text-cobalt uppercase block mb-1">AUTENTIFIKÁCIA KLIENTA</span>
+                                <h2 class="font-display font-bold text-2xl text-ink">Vstup do Klientskej zóny</h2>
+                            </div>
+
+                            <div id="login-error" class="hidden p-3.5 rounded-xl bg-terracotta-soft border border-terracotta/30 text-terracotta font-mono text-xs font-semibold">
+                                Nesprávne prihlasovacie meno alebo heslo. Skúste demo údaje: <strong>TrajaMafiani</strong> / <strong>Traja_Mafiani</strong>.
+                            </div>
+
+                            <div>
+                                <label for="login-user" class="block font-mono text-[11px] font-bold text-slatex uppercase mb-1.5">Prihlasovacie meno</label>
+                                <input type="text" id="login-user" required autocomplete="username" placeholder="TrajaMafiani" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-line text-ink placeholder-gray-400 focus:outline-none focus:border-cobalt text-sm">
+                            </div>
+
+                            <div>
+                                <label for="login-pass" class="block font-mono text-[11px] font-bold text-slatex uppercase mb-1.5">Heslo</label>
+                                <input type="password" id="login-pass" required autocomplete="current-password" placeholder="••••••••••••" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-line text-ink placeholder-gray-400 focus:outline-none focus:border-cobalt text-sm">
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-colors">
+                                Prihlásiť sa do zóny →
+                            </button>
+
+                            <div class="pt-2 text-center font-mono text-[11px] text-slatex">
+                                Dáta pripomienok, checklistu a hodnotenia sa ukladajú lokálne vo vašom prehliadači.
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KLIENTSKÝ WORKSPACE (PO PRIHLÁSENÍ) -->
+        <section id="workspace-view" class="hidden">
+            
+            <!-- Horný informačný pás klienta (Kontrastný midnight pás) -->
+            <div class="bg-midnight text-white border-b border-white/10">
+                <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                            <span class="px-2 py-0.5 rounded bg-cobalt text-white font-bold">PRIHLÁSENÝ KLIENT</span>
+                            <span class="text-gray-300">Vranov nad Topľou • 0 € doprava do 30 km</span>
+                            <span id="admin-mode-badge" class="hidden px-2 py-0.5 rounded bg-terracotta text-white font-bold">PRODUKČNÝ ADMIN REŽIM</span>
+                        </div>
+                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                            Traja Mafiáni <span class="text-gray-400 font-sans text-base sm:text-lg font-medium">— Balík GROW (od 550 € / mes.)</span>
+                        </h1>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <!-- Prepínač Produkčný Admin režim -->
+                        <label class="inline-flex items-center space-x-2.5 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 cursor-pointer select-none">
+                            <input type="checkbox" id="admin-toggle" onchange="toggleAdminMode(this.checked)" class="accent-[#D95D39] w-4 h-4">
+                            <span class="font-mono text-xs font-bold text-white">Produkčný Admin režim</span>
+                        </label>
+                        <button type="button" onclick="logoutClient()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-terracotta border border-white/15 font-mono text-xs font-bold text-white transition-colors">
+                            Odhlásiť sa
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hlavný obsah workspace -->
+            <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-8">
+                
+                <!-- 4 rýchle štatistiky -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white border border-line rounded-2xl p-4 sm:p-5">
+                        <span class="font-mono text-[10px] font-bold text-slatex uppercase">Aktívne projekty</span>
+                        <div id="stat-total" class="font-mono text-2xl sm:text-3xl font-bold text-ink mt-1">3</div>
+                    </div>
+                    <div class="bg-white border border-line rounded-2xl p-4 sm:p-5">
+                        <span class="font-mono text-[10px] font-bold text-terracotta uppercase">Na schválenie</span>
+                        <div id="stat-pending" class="font-mono text-2xl sm:text-3xl font-bold text-terracotta mt-1">1</div>
+                    </div>
+                    <div class="bg-white border border-line rounded-2xl p-4 sm:p-5">
+                        <span class="font-mono text-[10px] font-bold text-cobalt uppercase">Schválené výstupy</span>
+                        <div id="stat-approved" class="font-mono text-2xl sm:text-3xl font-bold text-cobalt mt-1">1</div>
+                    </div>
+                    <div class="bg-white border border-line rounded-2xl p-4 sm:p-5">
+                        <span class="font-mono text-[10px] font-bold text-slatex uppercase">Čerpanie balíka</span>
+                        <div class="font-mono text-2xl sm:text-3xl font-bold text-ink mt-1">4 / 6 <span class="text-xs font-normal text-slatex">Reels</span></div>
+                    </div>
+                </div>
+
+                <!-- Navigácia záložiek Klientskej zóny -->
+                <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-sand border border-line overflow-x-auto" id="workspace-tabs">
+                    <button type="button" onclick="switchTab('player', this)" class="wtab-btn px-4 py-2.5 rounded-xl bg-cobalt text-white text-xs font-bold shadow-sm transition-colors whitespace-nowrap">
+                        Prehrávač &amp; Revízie
+                    </button>
+                    <button type="button" onclick="switchTab('infeed', this)" class="wtab-btn px-4 py-2.5 rounded-xl text-slatex hover:text-ink text-xs font-semibold transition-colors whitespace-nowrap">
+                        In-Feed simulátor
+                    </button>
+                    <button type="button" onclick="switchTab('director', this)" class="wtab-btn px-4 py-2.5 rounded-xl text-slatex hover:text-ink text-xs font-semibold transition-colors whitespace-nowrap">
+                        Režisérska poznámka
+                    </button>
+                    <button type="button" onclick="switchTab('callsheet', this)" class="wtab-btn px-4 py-2.5 rounded-xl text-slatex hover:text-ink text-xs font-semibold transition-colors whitespace-nowrap">
+                        Call Sheet &amp; Príprava
+                    </button>
+                    <button type="button" onclick="switchTab('vault', this)" class="wtab-btn px-4 py-2.5 rounded-xl text-slatex hover:text-ink text-xs font-semibold transition-colors whitespace-nowrap">
+                        Brand Vault
+                    </button>
+                    <button type="button" onclick="switchTab('feedback', this)" class="wtab-btn px-4 py-2.5 rounded-xl text-slatex hover:text-ink text-xs font-semibold transition-colors whitespace-nowrap">
+                        Hodnotenie spolupráce
+                    </button>
+                </div>
+
+                <!-- ZÁLOŽKA 1: PREHRÁVAČ & REVÍZIE S TIMECODOM -->
+                <div id="tab-player" class="tab-panel space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        
+                        <!-- Ľavý stĺpec (4 cols): Zoznam projektov + Admin pridanie projektu -->
+                        <div class="lg:col-span-4 space-y-4">
+                            <div class="bg-white border border-line rounded-2xl p-5 space-y-3">
+                                <div class="flex items-center justify-between pb-3 border-b border-line">
+                                    <span class="font-mono text-xs font-bold text-ink uppercase">Zoznam projektov</span>
+                                    <span class="font-mono text-[11px] text-slatex">Kliknite pre otvorenie</span>
+                                </div>
+                                <div id="projects-list" class="space-y-2.5">
+                                    <!-- Vykreslí sa cez JS -->
+                                </div>
+                            </div>
+
+                            <!-- Admin formulár: Pridať nový projekt (len v Admin režime) -->
+                            <div id="admin-add-project-box" class="hidden bg-terracotta-soft border border-terracotta/30 rounded-2xl p-5 space-y-3">
+                                <div class="font-mono text-xs font-bold text-terracotta uppercase">Admin: Pridať nový výstup</div>
+                                <input type="text" id="admin-new-title" placeholder="Názov projektu (napr. Reels: Promo akcia)" class="w-full px-3 py-2 rounded-lg bg-white border border-line text-xs text-ink focus:outline-none focus:border-cobalt">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <select id="admin-new-ratio" class="px-3 py-2 rounded-lg bg-white border border-line text-xs text-ink font-mono">
+                                        <option value="9:16">9:16 Reels</option>
+                                        <option value="16:9">16:9 Spot / Event</option>
+                                    </select>
+                                    <input type="number" id="admin-new-duration" value="30" min="5" max="300" placeholder="Sekundy" class="px-3 py-2 rounded-lg bg-white border border-line text-xs text-ink font-mono">
+                                </div>
+                                <button type="button" onclick="adminAddProject()" class="w-full py-2.5 rounded-lg bg-terracotta hover:opacity-90 text-white font-mono text-xs font-bold transition-opacity">
+                                    + Nahrať projekt do zóny
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pravý stĺpec (8 cols): Prehrávač videí + Časová os + Pripomienky -->
+                        <div class="lg:col-span-8 space-y-5">
+                            <div class="bg-white border border-line rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+                                
+                                <!-- Hlavička aktívneho projektu -->
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-line">
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] mb-1">
+                                            <span id="active-proj-ratio" class="px-2 py-0.5 rounded bg-sand text-ink font-bold">9:16</span>
+                                            <span id="active-proj-status" class="px-2.5 py-0.5 rounded bg-terracotta-soft text-terracotta font-bold">Na schválenie</span>
+                                        </div>
+                                        <h2 id="active-proj-title" class="font-display font-bold text-xl sm:text-2xl text-ink">Reels: Zákulisie natáčania #01</h2>
+                                    </div>
+
+                                    <!-- Prepínač verzií videa (V2 / V1) -->
+                                    <div class="flex items-center gap-2">
+                                        <div class="inline-flex rounded-lg bg-sand p-1 font-mono text-xs">
+                                            <button type="button" id="ver-btn-v2" onclick="switchVersion('V2')" class="px-2.5 py-1 rounded-md bg-cobalt text-white font-bold">V2 aktuálna</button>
+                                            <button type="button" id="ver-btn-v1" onclick="switchVersion('V1')" class="px-2.5 py-1 rounded-md text-slatex hover:text-ink font-medium">V1 predošlá</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Simulovaný prehrávač videa -->
+                                <div class="relative rounded-2xl bg-midnight overflow-hidden aspect-video flex flex-col justify-between p-4 sm:p-5 text-white select-none">
+                                    <img id="player-bg-img"
+                                         src="https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=1200&q=80"
+                                         onerror="this.src='https://placehold.co/1200x675/111827/FFFFFF?text=Click%26Roll+Preview'"
+                                         alt="Náhľad videa"
+                                         class="absolute inset-0 w-full h-full object-cover opacity-55">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/20 to-midnight/50"></div>
+
+                                    <!-- Horný OSD riadok -->
+                                    <div class="relative z-10 flex items-center justify-between font-mono text-[11px]">
+                                        <span class="inline-flex items-center space-x-2 px-2.5 py-1 rounded bg-black/50 border border-white/15">
+                                            <span id="player-rec-dot" class="w-2 h-2 rounded-full bg-terracotta"></span>
+                                            <span id="player-osd-version">CLICK&amp;ROLL • V2 MASTER</span>
+                                        </span>
+                                        <span class="px-2.5 py-1 rounded bg-black/50 border border-white/15">
+                                            Skratky: Space • J/L (±5s) • M (poznámka)
+                                        </span>
+                                    </div>
+
+                                    <!-- Stredné Play/Pause tlačidlo -->
+                                    <div class="relative z-10 flex items-center justify-center my-auto">
+                                        <button type="button" id="center-play-btn" onclick="togglePlay()" class="w-16 h-16 rounded-full bg-cobalt hover:bg-cobalt-hover text-white flex items-center justify-center shadow-xl transition-transform hover:scale-105" aria-label="Prehrať alebo pozastaviť">
+                                            <span id="center-play-icon" class="font-mono text-lg font-bold ml-0.5">▶</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- Spodná lišta: Progress bar so značkami pripomienok -->
+                                    <div class="relative z-10 space-y-2.5">
+                                        <div class="relative h-6 flex items-center">
+                                            <input type="range" id="player-seek" min="0" max="28" step="0.1" value="0" oninput="seekVideo(this.value)" class="w-full relative z-20">
+                                            <!-- Značky pripomienok na časovej osi -->
+                                            <div id="timeline-markers" class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 pointer-events-none z-10"></div>
+                                        </div>
+
+                                        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                                            <div class="flex items-center space-x-3">
+                                                <button type="button" onclick="togglePlay()" id="bar-play-btn" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 font-bold">Play</button>
+                                                <button type="button" onclick="skipSeconds(-5)" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">-5s</button>
+                                                <button type="button" onclick="skipSeconds(5)" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20">+5s</button>
+                                                <span class="font-bold text-amber-300">
+                                                    <span id="player-current-tc">00:00</span> / <span id="player-total-tc">00:28</span>
+                                                </span>
+                                            </div>
+                                            <button type="button" onclick="focusCommentAtCurrentTime()" class="px-3 py-1 rounded bg-terracotta hover:opacity-90 text-white font-bold text-[11px]">
+                                                + Pripomienka na tento čas (M)
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Akčný riadok: Schválenie výstupu & Admin zmena stavu -->
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                                    <div id="admin-status-controls" class="hidden flex items-center gap-2 font-mono text-xs">
+                                        <span class="text-terracotta font-bold">Admin stav:</span>
+                                        <select id="admin-status-select" onchange="adminChangeStatus(this.value)" class="px-2.5 py-1.5 rounded-lg bg-alabaster border border-line text-ink font-semibold">
+                                            <option value="Na schválenie">Na schválenie</option>
+                                            <option value="Pripomienky">Pripomienky</option>
+                                            <option value="Schválené">Schválené</option>
+                                        </select>
+                                    </div>
+                                    <button type="button" id="approve-btn" onclick="approveCurrentProject()" class="sm:ml-auto px-5 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-bold shadow-sm transition-colors">
+                                        Schváliť výstup ✓
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            <!-- Panel pripomienok s timecodom -->
+                            <div class="bg-white border border-line rounded-2xl p-5 sm:p-6 space-y-5">
+                                <div class="flex items-center justify-between pb-3 border-b border-line">
+                                    <h3 class="font-display font-bold text-lg text-ink">Timecode pripomienky</h3>
+                                    <span id="comments-count-badge" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-sand text-ink">0</span>
+                                </div>
+
+                                <!-- Zoznam pripomienok -->
+                                <div id="comments-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                                    <!-- Vykreslí sa cez JS -->
+                                </div>
+
+                                <!-- Formulár novej pripomienky -->
+                                <form onsubmit="addCommentSubmit(event)" class="pt-4 border-t border-line space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                                        <span class="font-bold text-ink">Nová poznámka na čas <span id="comment-target-tc" class="text-terracotta">00:00</span></span>
+                                        <span id="comment-author-label" class="text-slatex">Autor: Traja Mafiáni</span>
+                                    </div>
+                                    <div class="flex flex-col sm:flex-row gap-2.5">
+                                        <input type="text" id="comment-input" required placeholder="Napíšte, čo upraviť (napr. mierne zosvetliť záber, upraviť titulok)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-alabaster border border-line text-sm text-ink placeholder-gray-400 focus:outline-none focus:border-cobalt">
+                                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold shrink-0 transition-colors">
+                                            Pridať pripomienku
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ZÁLOŽKA 2: IN-FEED SIMULÁTOR -->
+                <div id="tab-infeed" class="tab-panel hidden">
+                    <div class="bg-white border border-line rounded-2xl p-6 sm:p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            
+                            <div class="lg:col-span-6 space-y-5">
+                                <span class="font-mono text-xs font-bold text-terracotta uppercase tracking-widest block">IN-FEED SIMULÁTOR</span>
+                                <h2 class="font-display font-extrabold text-3xl text-ink tracking-tight">
+                                    Pozrite si, ako bude video vyzerať priamo v mobile
+                                </h2>
+                                <p class="text-sm text-slatex leading-relaxed">
+                                    Overte si, či tlačidlá lajkov, popis alebo profilová ikona neprekrývajú vaše titulky či logo v rozhraní Instagram Reels alebo TikTok.
+                                </p>
+
+                                <div class="space-y-4 pt-2">
+                                    <div>
+                                        <span class="block font-mono text-xs font-bold text-ink uppercase mb-2">Platforma</span>
+                                        <div class="inline-flex rounded-xl bg-sand p-1 font-mono text-xs">
+                                            <button type="button" id="sim-btn-ig" onclick="switchSimulatorPlatform('ig')" class="px-4 py-2 rounded-lg bg-cobalt text-white font-bold">Instagram Reels</button>
+                                            <button type="button" id="sim-btn-tt" onclick="switchSimulatorPlatform('tt')" class="px-4 py-2 rounded-lg text-slatex hover:text-ink font-semibold">TikTok</button>
+                                        </div>
+                                    </div>
+
+                                    <label class="inline-flex items-center space-x-2.5 px-4 py-3 rounded-xl bg-alabaster border border-line cursor-pointer select-none">
+                                        <input type="checkbox" id="sim-safezone-toggle" onchange="toggleSimSafeZone(this.checked)" checked class="accent-[#D95D39] w-4 h-4">
+                                        <span class="font-mono text-xs font-bold text-ink">Zobraziť bezpečnú zónu (Safe Zone) pre titulky</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Mobilný rámček simulátora -->
+                            <div class="lg:col-span-6 flex justify-center">
+                                <div class="relative w-[290px] sm:w-[310px] h-[540px] rounded-[2.4rem] bg-midnight border-[8px] border-ink shadow-2xl overflow-hidden text-white flex flex-col justify-between p-4">
+                                    <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=700&q=80"
+                                         onerror="this.src='https://placehold.co/700x1200/111827/FFFFFF?text=9:16+Reels+Preview'"
+                                         alt="Mobilný náhľad"
+                                         class="absolute inset-0 w-full h-full object-cover opacity-75">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/40"></div>
+
+                                    <!-- Safe Zone prekrytie -->
+                                    <div id="sim-safezone-overlay" class="absolute inset-x-3 top-14 bottom-24 right-14 border-2 border-dashed border-amber-300/90 rounded-lg pointer-events-none flex items-center justify-center bg-amber-300/5">
+                                        <span class="font-mono text-[10px] font-bold text-amber-200 bg-black/60 px-2 py-1 rounded">
+                                            SAFE ZÓNA TITULKOV
+                                        </span>
+                                    </div>
+
+                                    <!-- Horná lišta -->
+                                    <div class="relative z-10 flex items-center justify-between font-mono text-[11px]">
+                                        <span id="sim-top-label" class="font-bold">Reels</span>
+                                        <span class="px-2 py-0.5 rounded bg-black/45">9:16</span>
+                                    </div>
+
+                                    <!-- Pravé ikony interakcií -->
+                                    <div class="relative z-10 self-end flex flex-col items-center space-y-4 font-mono text-[10px] mt-auto mb-4">
+                                        <div class="text-center"><div class="w-9 h-9 rounded-full bg-black/45 flex items-center justify-center text-sm mb-0.5">♥</div><span>2,4 tis.</span></div>
+                                        <div class="text-center"><div class="w-9 h-9 rounded-full bg-black/45 flex items-center justify-center text-sm mb-0.5">💬</div><span>84</span></div>
+                                        <div class="text-center"><div class="w-9 h-9 rounded-full bg-black/45 flex items-center justify-center text-sm mb-0.5">↗</div><span>312</span></div>
+                                    </div>
+
+                                    <!-- Spodný popis -->
+                                    <div class="relative z-10 space-y-1.5 pr-12">
+                                        <div class="flex items-center space-x-2">
+                                            <span class="w-6 h-6 rounded-full bg-cobalt font-mono text-[10px] font-bold flex items-center justify-center">TM</span>
+                                            <span id="sim-handle" class="font-bold text-xs">@trajamafiani</span>
+                                        </div>
+                                        <p class="text-[11px] text-gray-200 leading-snug">
+                                            Zákulisie nášho natáčania vo Vranove s tímom Click&amp;Roll. Novinka už čoskoro!
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ZÁLOŽKA 3: REŽISÉRSKA POZNÁMKA -->
+                <div id="tab-director" class="tab-panel hidden">
+                    <div class="bg-white border border-line rounded-2xl p-6 sm:p-8 space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-line">
+                            <div>
+                                <span class="font-mono text-xs font-bold text-cobalt uppercase">REŽISÉRSKA HLASOVÁ POZNÁMKA</span>
+                                <h2 class="font-display font-bold text-2xl text-ink mt-1">Odkaz od strihača &amp; režiséra Click&amp;Roll</h2>
+                            </div>
+                            <span class="font-mono text-xs text-slatex">Aktualizované dnes o 14:20</span>
+                        </div>
+
+                        <div class="rounded-2xl bg-midnight text-white p-6 flex flex-col sm:flex-row items-center gap-6">
+                            <button type="button" id="voice-play-btn" onclick="toggleVoiceNote()" class="w-14 h-14 rounded-full bg-terracotta hover:opacity-90 text-white flex items-center justify-center font-mono text-lg font-bold shrink-0 transition-transform hover:scale-105">
+                                ▶
+                            </button>
+
+                            <div class="flex-1 w-full space-y-2">
+                                <div class="flex items-center justify-between font-mono text-xs">
+                                    <span class="font-bold">Režisérsky_komentár_V2.mp3</span>
+                                    <span id="voice-timer" class="text-amber-300">00:00 / 00:34</span>
+                                </div>
+                                <!-- Animovaný ekvalizér -->
+                                <div id="voice-eq" class="flex items-end space-x-1 h-10 w-full">
+                                    <span class="eq-bar w-2 bg-cobalt rounded-sm h-[35%]"></span>
+                                    <span class="eq-bar w-2 bg-cobalt rounded-sm h-[70%]"></span>
+                                    <span class="eq-bar w-2 bg-terracotta rounded-sm h-[95%]"></span>
+                                    <span class="eq-bar w-2 bg-cobalt rounded-sm h-[50%]"></span>
+                                    <span class="eq-bar w-2 bg-cobalt rounded-sm h-[85%]"></span>
+                                    <span class="eq-bar w-2 bg-terracotta rounded-sm h-[40%]"></span>
+                                    <span class="eq-bar w-2 bg-cobalt rounded-sm h-[75%]"></span>
+                                    <span class="eq-bar w-2 bg-cobalt rounded-sm h-[60%]"></span>
+                                    <span class="eq-bar w-2 bg-terracotta rounded-sm h-[90%]"></span>
+                                    <span class="eq-bar w-2 bg-cobalt rounded-sm h-[45%]"></span>
+                                    <span class="eq-bar w-2 bg-cobalt rounded-sm h-[80%]"></span>
+                                    <span class="eq-bar w-2 bg-terracotta rounded-sm h-[55%]"></span>
+                                    <span class="eq-bar w-2 bg-cobalt rounded-sm h-[68%]"></span>
+                                    <span class="eq-bar w-2 bg-cobalt rounded-sm h-[92%]"></span>
+                                    <span class="eq-bar w-2 bg-terracotta rounded-sm h-[42%]"></span>
+                                    <span class="eq-bar w-2 bg-cobalt rounded-sm h-[78%]"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-alabaster border border-line space-y-2">
+                            <div class="font-mono text-[11px] font-bold text-slatex uppercase">Prepis hlasovej správy</div>
+                            <p class="text-sm text-ink leading-relaxed">
+                                „Ahojte! Do verzie V2 sme zrýchlili úvodné 3 sekundy presne tak, aby to hneď v prvom okamihu zastavilo scrollovanie na Instagrame. Farby sú mierne teplejšie, titulky sme posunuli presne do Safe Zóny a zvuk v strednej časti je vyčistený od šumu z pozadia. Pozrite si to prosím na čase 00:12, kde sme vložili nový prestrih.“
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ZÁLOŽKA 4: CALL SHEET & PRÍPRAVA -->
+                <div id="tab-callsheet" class="tab-panel hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 bg-white border border-line rounded-2xl p-6 space-y-5">
+                            <div class="pb-3 border-b border-line flex items-center justify-between">
+                                <h2 class="font-display font-bold text-2xl text-ink">Checklist pred natáčaním</h2>
+                                <span id="checklist-progress" class="font-mono text-xs font-bold text-cobalt">0 / 5 hotovo</span>
+                            </div>
+                            <div id="callsheet-checklist" class="space-y-3">
+                                <!-- Vykreslí sa cez JS -->
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-white border border-line rounded-2xl p-6 space-y-4">
+                            <h3 class="font-display font-bold text-xl text-ink pb-3 border-b border-line">Termíny &amp; harmonogram</h3>
+                            <div class="space-y-3 font-mono text-xs">
+                                <div class="p-3.5 rounded-xl bg-alabaster border border-line flex justify-between gap-3">
+                                    <span class="font-bold text-ink">Najbližší natáčací blok</span>
+                                    <span class="text-cobalt font-bold">22. 12. • 09:00</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-alabaster border border-line flex justify-between gap-3">
+                                    <span class="font-bold text-ink">Prvý náhľad strihu (V1)</span>
+                                    <span class="text-ink">26. 12. 2026</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-alabaster border border-line flex justify-between gap-3">
+                                    <span class="font-bold text-ink">Finálne odovzdanie balíka</span>
+                                    <span class="text-terracotta font-bold">29. 12. 2026</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-sand border border-line text-slatex leading-relaxed">
+                                    Miesto: <strong class="text-ink">Vranov nad Topľou</strong> (doprava <strong class="text-terracotta">0 €</strong> do 30 km).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ZÁLOŽKA 5: BRAND VAULT -->
+                <div id="tab-vault" class="tab-panel hidden">
+                    <div class="bg-white border border-line rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div class="pb-4 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="font-mono text-xs font-bold text-cobalt uppercase">BRAND VAULT • ARCHÍV VÝSTUPOV</span>
+                                <h2 class="font-display font-bold text-2xl text-ink mt-1">Finálne súbory na stiahnutie</h2>
+                            </div>
+                            <span class="font-mono text-xs text-slatex">Plné rozlíšenie 4K &amp; web exporty</span>
+                        </div>
+
+                        <div class="divide-y divide-line">
+                            <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-ink">Reels_Balik_December_4K_MP4.zip</div>
+                                    <div class="font-mono text-xs text-slatex">4× vertikálne video 9:16 • 640 MB • Pripravené</div>
+                                </div>
+                                <button type="button" onclick="simulateDownload('Reels_Balik_December_4K_MP4.zip')" class="px-4 py-2 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold shrink-0">
+                                    Stiahnuť ZIP ↓
+                                </button>
+                            </div>
+                            <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-ink">Fotografie_Web_a_Tlac_JPG.zip</div>
+                                    <div class="font-mono text-xs text-slatex">10× vyretušovaná fotografia • 185 MB • Pripravené</div>
+                                </div>
+                                <button type="button" onclick="simulateDownload('Fotografie_Web_a_Tlac_JPG.zip')" class="px-4 py-2 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold shrink-0">
+                                    Stiahnuť ZIP ↓
+                                </button>
+                            </div>
+                            <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <div class="font-bold text-sm text-ink">Logo_a_Sablony_ClickAndRoll.zip</div>
+                                    <div class="font-mono text-xs text-slatex">SVG, PNG logá &amp; Highlights ikony • 24 MB • Pripravené</div>
+                                </div>
+                                <button type="button" onclick="simulateDownload('Logo_a_Sablony_ClickAndRoll.zip')" class="px-4 py-2 rounded-xl bg-sand hover:bg-cobalt hover:text-white text-ink font-mono text-xs font-bold shrink-0 transition-colors">
+                                    Stiahnuť ZIP ↓
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ZÁLOŽKA 6: HODNOTENIE SPOLUPRÁCE -->
+                <div id="tab-feedback" class="tab-panel hidden">
+                    <div class="bg-white border border-line rounded-2xl p-6 sm:p-8 max-w-2xl space-y-6">
+                        <div>
+                            <span class="font-mono text-xs font-bold text-terracotta uppercase">SPÄTNÁ VÄZBA</span>
+                            <h2 class="font-display font-bold text-2xl text-ink mt-1">Ako ste spokojní so spoluprácou?</h2>
+                            <p class="text-sm text-slatex mt-1">Vaše hodnotenie nám pomáha neustále zlepšovať priebeh natáčania aj kvalitu výstupov.</p>
+                        </div>
+
+                        <div class="flex items-center space-x-2" id="star-rating-group">
+                            <button type="button" onclick="setRating(1)" class="star-btn text-3xl text-amber-400">★</button>
+                            <button type="button" onclick="setRating(2)" class="star-btn text-3xl text-amber-400">★</button>
+                            <button type="button" onclick="setRating(3)" class="star-btn text-3xl text-amber-400">★</button>
+                            <button type="button" onclick="setRating(4)" class="star-btn text-3xl text-amber-400">★</button>
+                            <button type="button" onclick="setRating(5)" class="star-btn text-3xl text-amber-400">★</button>
+                        </div>
+
+                        <form onsubmit="saveFeedbackSubmit(event)" class="space-y-4">
+                            <textarea id="feedback-text" rows="4" placeholder="Napíšte krátku spätnú väzbu (čo sa vám najviac páčilo alebo čo môžeme ešte vylepšiť)..." class="w-full px-4 py-3 rounded-xl bg-alabaster border border-line text-sm text-ink placeholder-gray-400 focus:outline-none focus:border-cobalt"></textarea>
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold transition-colors">
+                                    Uložiť hodnotenie
+                                </button>
+                                <span id="feedback-saved-note" class="hidden font-mono text-xs text-cobalt font-bold">✓ Hodnotenie je uložené v prehliadači</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PÄTIČKA -->
+    <footer class="bg-sand border-t border-line py-8 text-xs text-slatex mt-auto">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px]">
+            <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-sm bg-cobalt"></span>
+                <span class="font-display font-bold text-ink">Click<span class="text-terracotta">&amp;</span>Roll</span>
+                <span>• Klientská zóna</span>
+            </div>
+            <div>Vranov nad Topľou • <a href="mailto:ahoj@clickandroll.sk" class="text-cobalt font-bold hover:underline">ahoj@clickandroll.sk</a></div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'clickandroll_klient_state_v1';
+
+            // Predvolené projekty
+            const DEFAULT_PROJECTS = [
+                {
+                    id: 'p1',
+                    title: 'Reels: Zákulisie natáčania #01',
+                    ratio: '9:16',
+                    status: 'Na schválenie',
+                    duration: 28,
+                    img: 'https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=1200&q=80',
+                    comments: [
+                        { id: 'c1', tc: 4, author: 'Traja Mafiáni', role: 'client', text: 'Úvodný záber je super, mohol by byť ešte o chlp rýchlejší prestrih?' },
+                        { id: 'c2', tc: 12, author: 'Click&Roll tím', role: 'admin', text: 'Zapracované vo verzii V2, titulky sú presne v Safe Zóne.' }
+                    ]
+                },
+                {
+                    id: 'p2',
+                    title: 'Reklamný spot: Nová kampaň',
+                    ratio: '16:9',
+                    status: 'Pripomienky',
+                    duration: 64,
+                    img: 'https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1200&q=80',
+                    comments: [
+                        { id: 'c3', tc: 21, author: 'Traja Mafiáni', role: 'client', text: 'Prosíme na konci zväčšiť logo a pridať webovú adresu.' }
+                    ]
+                },
+                {
+                    id: 'p3',
+                    title: 'Event Highlight & 4K Dron',
+                    ratio: '16:9',
+                    status: 'Schválené',
+                    duration: 92,
+                    img: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80',
+                    comments: []
+                }
+            ];
+
+            const DEFAULT_CHECKLIST = [
+                { id: 'chk1', text: 'Upratať a pripraviť hlavný priestor / stoly na natáčanie', done: true },
+                { id: 'chk2', text: 'Pripraviť produkty alebo oblečenie s logom značky', done: true },
+                { id: 'chk3', text: 'Odsúhlasiť 3 krátke témy / otázky pred kameru', done: false },
+                { id: 'chk4', text: 'Zabezpečiť tichú miestnosť bez hudby v pozadí počas nahrávania hlasu', done: false },
+                { id: 'chk5', text: 'Potvrdiť presnú adresu a parkovanie pre techniku (0 € do 30 km)', done: false }
+            ];
+
+            let state = loadState();
+            let activeProjectId = state.projects[0]?.id || 'p1';
+            let activeVersion = 'V2';
+            let isAdminMode = false;
+            let isPlaying = false;
+            let playInterval = null;
+            let currentTime = 0;
+            let voicePlaying = false;
+            let voiceInterval = null;
+            let voiceSec = 0;
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && Array.isArray(parsed.projects)) return parsed;
+                    }
+                } catch (e) {}
+                return {
+                    loggedIn: false,
+                    projects: DEFAULT_PROJECTS,
+                    checklist: DEFAULT_CHECKLIST,
+                    rating: 5,
+                    feedback: ''
+                };
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {}
+            }
+
+            // Toast
+            function showToast(msg) {
+                const toast = document.getElementById('studio-toast');
+                const text = document.getElementById('studio-toast-text');
+                if (!toast || !text) return;
+                text.textContent = msg;
+                toast.classList.remove('hidden');
+                clearTimeout(window._crKlientToast);
+                window._crKlientToast = setTimeout(() => toast.classList.add('hidden'), 3200);
+            }
+
+            window.handleNavPreview = function (event, label, url) {
+                if (window.location.protocol === 'about:' || window.location.href.includes('srcdoc')) {
+                    event.preventDefault();
+                    showToast(`Podstránka „${label}“ (${url}) je prepojená v projekte Click&Roll.`);
+                }
+            };
+
+            // Mobilné menu
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            }
+            window.closeMobileMenu = function () {
+                if (mobileMenu) mobileMenu.classList.add('hidden');
+            };
+
+            // Autentifikácia
+            window.handleLoginSubmit = function (event) {
+                event.preventDefault();
+                const user = document.getElementById('login-user').value.trim();
+                const pass = document.getElementById('login-pass').value;
+                const err = document.getElementById('login-error');
+
+                if (user === 'TrajaMafiani' && pass === 'Traja_Mafiani') {
+                    err.classList.add('hidden');
+                    state.loggedIn = true;
+                    saveState();
+                    renderAuthView();
+                    showToast('Vitajte v Klientskej zóne, Traja Mafiáni!');
+                } else {
+                    err.classList.remove('hidden');
+                }
+            };
+
+            window.demoQuickLogin = function () {
+                document.getElementById('login-user').value = 'TrajaMafiani';
+                document.getElementById('login-pass').value = 'Traja_Mafiani';
+                document.getElementById('login-error').classList.add('hidden');
+                state.loggedIn = true;
+                saveState();
+                renderAuthView();
+                showToast('Demo prihlásenie úspešné (TrajaMafiani).');
+            };
+
+            window.logoutClient = function () {
+                stopPlayback();
+                state.loggedIn = false;
+                isAdminMode = false;
+                const toggle = document.getElementById('admin-toggle');
+                if (toggle) toggle.checked = false;
+                saveState();
+                renderAuthView();
+                showToast('Boli ste úspešne odhlásení.');
+            };
+
+            function renderAuthView() {
+                const loginView = document.getElementById('login-view');
+                const wsView = document.getElementById('workspace-view');
+                const hLogout = document.getElementById('header-logout-btn');
+                const mLogout = document.getElementById('mobile-logout-btn');
+
+                if (state.loggedIn) {
+                    loginView.classList.add('hidden');
+                    wsView.classList.remove('hidden');
+                    hLogout?.classList.remove('hidden');
+                    mLogout?.classList.remove('hidden');
+                    renderAll();
+                } else {
+                    loginView.classList.remove('hidden');
+                    wsView.classList.add('hidden');
+                    hLogout?.classList.add('hidden');
+                    mLogout?.classList.add('hidden');
+                }
+            }
+
+            // Prepínanie záložiek
+            window.switchTab = function (tabKey, btnEl) {
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+                document.getElementById('tab-' + tabKey)?.classList.remove('hidden');
+                document.querySelectorAll('.wtab-btn').forEach(b => {
+                    b.className = 'wtab-btn px-4 py-2.5 rounded-xl text-slatex hover:text-ink text-xs font-semibold transition-colors whitespace-nowrap';
+                });
+                if (btnEl) {
+                    btnEl.className = 'wtab-btn px-4 py-2.5 rounded-xl bg-cobalt text-white text-xs font-bold shadow-sm transition-colors whitespace-nowrap';
+                }
+            };
+
+            // Admin režim
+            window.toggleAdminMode = function (checked) {
+                isAdminMode = checked;
+                document.getElementById('admin-mode-badge')?.classList.toggle('hidden', !checked);
+                document.getElementById('admin-add-project-box')?.classList.toggle('hidden', !checked);
+                document.getElementById('admin-status-controls')?.classList.toggle('hidden', !checked);
+                document.getElementById('comment-author-label').textContent = checked ? 'Autor: Click&Roll tím (Admin)' : 'Autor: Traja Mafiáni';
+                showToast(checked ? 'Produkčný Admin režim je zapnutý.' : 'Prepnuto späť do klientského pohľadu.');
+            };
+
+            function formatTC(sec) {
+                const s = Math.max(0, Math.floor(sec));
+                const m = Math.floor(s / 60);
+                const r = s % 60;
+                return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+            }
+
+            function getStatusClass(status) {
+                if (status === 'Schválené') return 'bg-cobalt-soft text-cobalt';
+                if (status === 'Pripomienky') return 'bg-amber-100 text-amber-800';
+                return 'bg-terracotta-soft text-terracotta';
+            }
+
+            function getActiveProject() {
+                return state.projects.find(p => p.id === activeProjectId) || state.projects[0];
+            }
+
+            function renderStats() {
+                document.getElementById('stat-total').textContent = state.projects.length;
+                document.getElementById('stat-pending').textContent = state.projects.filter(p => p.status === 'Na schválenie').length;
+                document.getElementById('stat-approved').textContent = state.projects.filter(p => p.status === 'Schválené').length;
+            }
+
+            function renderProjectsList() {
+                const container = document.getElementById('projects-list');
+                container.innerHTML = state.projects.map(p => {
+                    const isActive = p.id === activeProjectId;
+                    return `
+                        <button type="button" onclick="selectProject('${p.id}')" class="w-full text-left p-3.5 rounded-xl border transition-all ${isActive ? 'bg-cobalt-soft border-cobalt shadow-sm' : 'bg-alabaster border-line hover:border-cobalt/40'}">
+                            <div class="flex items-center justify-between gap-2 font-mono text-[10px] mb-1">
+                                <span class="font-bold text-ink">${p.ratio} • ${formatTC(p.duration)}</span>
+                                <span class="px-2 py-0.5 rounded font-bold ${getStatusClass(p.status)}">${p.status}</span>
+                            </div>
+                            <div class="font-bold text-sm text-ink leading-snug">${p.title}</div>
+                            <div class="font-mono text-[10px] text-slatex mt-1">${p.comments.length} pripomienok</div>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            window.selectProject = function (id) {
+                stopPlayback();
+                activeProjectId = id;
+                currentTime = 0;
+                renderAll();
+            };
+
+            function renderActivePlayer() {
+                const p = getActiveProject();
+                if (!p) return;
+
+                document.getElementById('active-proj-title').textContent = p.title;
+                document.getElementById('active-proj-ratio').textContent = p.ratio;
+                const statusEl = document.getElementById('active-proj-status');
+                statusEl.textContent = p.status;
+                statusEl.className = 'px-2.5 py-0.5 rounded font-bold ' + getStatusClass(p.status);
+
+                document.getElementById('player-bg-img').src = p.img;
+                document.getElementById('player-osd-version').textContent = `CLICK&ROLL • ${activeVersion} ${activeVersion === 'V2' ? 'MASTER' : 'ARCHÍV'}`;
+
+                const seek = document.getElementById('player-seek');
+                seek.max = p.duration;
+                seek.value = currentTime;
+
+                document.getElementById('player-current-tc').textContent = formatTC(currentTime);
+                document.getElementById('player-total-tc').textContent = formatTC(p.duration);
+                document.getElementById('comment-target-tc').textContent = formatTC(currentTime);
+
+                const adminSel = document.getElementById('admin-status-select');
+                if (adminSel) adminSel.value = p.status;
+
+                const approveBtn = document.getElementById('approve-btn');
+                if (p.status === 'Schválené') {
+                    approveBtn.textContent = 'Výstup je schválený ✓';
+                    approveBtn.className = 'sm:ml-auto px-5 py-2.5 rounded-xl bg-cobalt-soft text-cobalt border border-cobalt/30 text-xs font-bold';
+                } else {
+                    approveBtn.textContent = 'Schváliť výstup ✓';
+                    approveBtn.className = 'sm:ml-auto px-5 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-bold shadow-sm transition-colors';
+                }
+
+                // Značky pripomienok na časovej osi
+                const markersEl = document.getElementById('timeline-markers');
+                markersEl.innerHTML = p.comments.map(c => {
+                    const pct = Math.min(98, Math.max(2, (c.tc / p.duration) * 100));
+                    return `<span style="left:${pct}%" class="absolute top-0 w-2 h-2 -ml-1 rounded-full bg-amber-300 border border-midnight" title="${formatTC(c.tc)} – ${c.text}"></span>`;
+                }).join('');
+
+                // Zoznam pripomienok
+                const listEl = document.getElementById('comments-list');
+                document.getElementById('comments-count-badge').textContent = p.comments.length;
+                if (p.comments.length === 0) {
+                    listEl.innerHTML = `<div class="text-xs text-slatex py-4 text-center font-mono">Zatiaľ žiadne pripomienky k tomuto videu.</div>`;
+                } else {
+                    const sorted = [...p.comments].sort((a, b) => a.tc - b.tc);
+                    listEl.innerHTML = sorted.map(c => `
+                        <div class="p-3.5 rounded-xl border ${c.role === 'admin' ? 'bg-cobalt-soft/60 border-cobalt/20' : 'bg-alabaster border-line'} space-y-1.5">
+                            <div class="flex items-center justify-between font-mono text-[11px]">
+                                <div class="flex items-center space-x-2">
+                                    <button type="button" onclick="jumpToTime(${c.tc})" class="px-2 py-0.5 rounded bg-terracotta text-white font-bold hover:opacity-85">
+                                        @ ${formatTC(c.tc)}
+                                    </button>
+                                    <span class="font-bold text-ink">${c.author}</span>
+                                </div>
+                                ${c.role === 'admin' ? '<span class="text-cobalt font-bold text-[10px]">ŠTÚDIO</span>' : '<span class="text-slatex text-[10px]">KLIENT</span>'}
+                            </div>
+                            <p class="text-xs sm:text-sm text-ink leading-relaxed">${c.text}</p>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            window.switchVersion = function (ver) {
+                activeVersion = ver;
+                const b2 = document.getElementById('ver-btn-v2');
+                const b1 = document.getElementById('ver-btn-v1');
+                if (ver === 'V2') {
+                    b2.className = 'px-2.5 py-1 rounded-md bg-cobalt text-white font-bold';
+                    b1.className = 'px-2.5 py-1 rounded-md text-slatex hover:text-ink font-medium';
+                } else {
+                    b1.className = 'px-2.5 py-1 rounded-md bg-cobalt text-white font-bold';
+                    b2.className = 'px-2.5 py-1 rounded-md text-slatex hover:text-ink font-medium';
+                }
+                renderActivePlayer();
+                showToast(`Prepnuto na verziu ${ver}.`);
+            };
+
+            function stopPlayback() {
+                isPlaying = false;
+                clearInterval(playInterval);
+                document.getElementById('center-play-icon').textContent = '▶';
+                document.getElementById('bar-play-btn').textContent = 'Play';
+            }
+
+            window.togglePlay = function () {
+                const p = getActiveProject();
+                if (!p) return;
+                if (isPlaying) {
+                    stopPlayback();
+                } else {
+                    isPlaying = true;
+                    document.getElementById('center-play-icon').textContent = '❚❚';
+                    document.getElementById('bar-play-btn').textContent = 'Pause';
+                    playInterval = setInterval(() => {
+                        currentTime += 0.2;
+                        if (currentTime >= p.duration) {
+                            currentTime = 0;
+                            stopPlayback();
+                        }
+                        document.getElementById('player-seek').value = currentTime;
+                        document.getElementById('player-current-tc').textContent = formatTC(currentTime);
+                        document.getElementById('comment-target-tc').textContent = formatTC(currentTime);
+                    }, 200);
+                }
+            };
+
+            window.seekVideo = function (val) {
+                currentTime = parseFloat(val) || 0;
+                document.getElementById('player-current-tc').textContent = formatTC(currentTime);
+                document.getElementById('comment-target-tc').textContent = formatTC(currentTime);
+            };
+
+            window.skipSeconds = function (delta) {
+                const p = getActiveProject();
+                if (!p) return;
+                currentTime = Math.min(p.duration, Math.max(0, currentTime + delta));
+                document.getElementById('player-seek').value = currentTime;
+                document.getElementById('player-current-tc').textContent = formatTC(currentTime);
+                document.getElementById('comment-target-tc').textContent = formatTC(currentTime);
+            };
+
+            window.jumpToTime = function (sec) {
+                currentTime = sec;
+                document.getElementById('player-seek').value = currentTime;
+                document.getElementById('player-current-tc').textContent = formatTC(currentTime);
+                document.getElementById('comment-target-tc').textContent = formatTC(currentTime);
+                showToast(`Presunuté na čas ${formatTC(sec)}.`);
+            };
+
+            window.focusCommentAtCurrentTime = function () {
+                stopPlayback();
+                const input = document.getElementById('comment-input');
+                if (input) {
+                    input.focus();
+                    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            };
+
+            window.addCommentSubmit = function (event) {
+                event.preventDefault();
+                const p = getActiveProject();
+                const input = document.getElementById('comment-input');
+                const text = input.value.trim();
+                if (!p || !text) return;
+
+                p.comments.push({
+                    id: 'c_' + Date.now(),
+                    tc: Math.floor(currentTime),
+                    author: isAdminMode ? 'Click&Roll tím' : 'Traja Mafiáni',
+                    role: isAdminMode ? 'admin' : 'client',
+                    text
+                });
+                if (!isAdminMode && p.status === 'Na schválenie') {
+                    p.status = 'Pripomienky';
+                }
+                input.value = '';
+                saveState();
+                renderAll();
+                showToast(`Pripomienka pridaná na čas ${formatTC(currentTime)}.`);
+            };
+
+            window.approveCurrentProject = function () {
+                const p = getActiveProject();
+                if (!p) return;
+                p.status = 'Schválené';
+                saveState();
+                renderAll();
+                showToast(`Výstup „${p.title}“ bol schválený.`);
+            };
+
+            window.adminChangeStatus = function (newStatus) {
+                const p = getActiveProject();
+                if (!p) return;
+                p.status = newStatus;
+                saveState();
+                renderAll();
+                showToast(`Admin zmenil stav na: ${newStatus}`);
+            };
+
+            window.adminAddProject = function () {
+                const title = document.getElementById('admin-new-title').value.trim();
+                const ratio = document.getElementById('admin-new-ratio').value;
+                const duration = parseInt(document.getElementById('admin-new-duration').value, 10) || 30;
+                if (!title) {
+                    showToast('Zadajte názov nového projektu.');
+                    return;
+                }
+                const newProj = {
+                    id: 'p_' + Date.now(),
+                    title,
+                    ratio,
+                    status: 'Na schválenie',
+                    duration,
+                    img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80',
+                    comments: []
+                };
+                state.projects.unshift(newProj);
+                activeProjectId = newProj.id;
+                document.getElementById('admin-new-title').value = '';
+                saveState();
+                renderAll();
+                showToast(`Projekt „${title}“ bol pridaný.`);
+            };
+
+            // Klávesové skratky pre prehrávač
+            document.addEventListener('keydown', (e) => {
+                if (!state.loggedIn) return;
+                const tag = (e.target.tagName || '').toLowerCase();
+                if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+                if (document.getElementById('tab-player').classList.contains('hidden')) return;
+
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    togglePlay();
+                } else if (e.key === 'j' || e.key === 'J') {
+                    skipSeconds(-5);
+                } else if (e.key === 'l' || e.key === 'L') {
+                    skipSeconds(5);
+                } else if (e.key === 'm' || e.key === 'M') {
+                    e.preventDefault();
+                    focusCommentAtCurrentTime();
+                }
+            });
+
+            // In-Feed simulátor
+            window.switchSimulatorPlatform = function (platform) {
+                const ig = document.getElementById('sim-btn-ig');
+                const tt = document.getElementById('sim-btn-tt');
+                const lbl = document.getElementById('sim-top-label');
+                const handle = document.getElementById('sim-handle');
+                if (platform === 'ig') {
+                    ig.className = 'px-4 py-2 rounded-lg bg-cobalt text-white font-bold';
+                    tt.className = 'px-4 py-2 rounded-lg text-slatex hover:text-ink font-semibold';
+                    lbl.textContent = 'Reels';
+                    handle.textContent = '@trajamafiani';
+                } else {
+                    tt.className = 'px-4 py-2 rounded-lg bg-cobalt text-white font-bold';
+                    ig.className = 'px-4 py-2 rounded-lg text-slatex hover:text-ink font-semibold';
+                    lbl.textContent = 'Pre vás • TikTok';
+                    handle.textContent = '@trajamafiani_sk';
+                }
+            };
+
+            window.toggleSimSafeZone = function (checked) {
+                document.getElementById('sim-safezone-overlay')?.classList.toggle('hidden', !checked);
+            };
+
+            // Režisérska poznámka (hlasovka)
+            window.toggleVoiceNote = function () {
+                const eq = document.getElementById('voice-eq');
+                const btn = document.getElementById('voice-play-btn');
+                const timer = document.getElementById('voice-timer');
+                if (voicePlaying) {
+                    voicePlaying = false;
+                    clearInterval(voiceInterval);
+                    eq.classList.remove('eq-playing');
+                    btn.textContent = '▶';
+                } else {
+                    voicePlaying = true;
+                    eq.classList.add('eq-playing');
+                    btn.textContent = '❚❚';
+                    voiceInterval = setInterval(() => {
+                        voiceSec++;
+                        if (voiceSec >= 34) {
+                            voiceSec = 0;
+                            voicePlaying = false;
+                            clearInterval(voiceInterval);
+                            eq.classList.remove('eq-playing');
+                            btn.textContent = '▶';
+                        }
+                        timer.textContent = `${formatTC(voiceSec)} / 00:34`;
+                    }, 1000);
+                }
+            };
+
+            // Call Sheet Checklist
+            function renderChecklist() {
+                const box = document.getElementById('callsheet-checklist');
+                const doneCount = state.checklist.filter(i => i.done).length;
+                document.getElementById('checklist-progress').textContent = `${doneCount} / ${state.checklist.length} hotovo`;
+
+                box.innerHTML = state.checklist.map(item => `
+                    <label class="flex items-start space-x-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${item.done ? 'bg-cobalt-soft/50 border-cobalt/30' : 'bg-alabaster border-line hover:border-cobalt/30'}">
+                        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" class="accent-[#1D4ED8] w-4 h-4 mt-0.5 shrink-0">
+                        <span class="text-sm ${item.done ? 'line-through text-slatex' : 'text-ink font-medium'}">${item.text}</span>
+                    </label>
+                `).join('');
+            }
+
+            window.toggleChecklistItem = function (id) {
+                const item = state.checklist.find(i => i.id === id);
+                if (item) {
+                    item.done = !item.done;
+                    saveState();
+                    renderChecklist();
+                }
+            };
+
+            // Brand Vault simulované sťahovanie
+            window.simulateDownload = function (filename) {
+                showToast(`Sťahovanie súboru ${filename} bolo spustené...`);
+            };
+
+            // Hodnotenie spolupráce
+            function renderFeedback() {
+                document.querySelectorAll('.star-btn').forEach((btn, idx) => {
+                    btn.className = 'star-btn text-3xl transition-colors ' + (idx < state.rating ? 'text-amber-400' : 'text-gray-300');
+                });
+                const txt = document.getElementById('feedback-text');
+                if (txt && !txt.value && state.feedback) txt.value = state.feedback;
+            }
+
+            window.setRating = function (val) {
+                state.rating = val;
+                saveState();
+                renderFeedback();
+            };
+
+            window.saveFeedbackSubmit = function (event) {
+                event.preventDefault();
+                state.feedback = document.getElementById('feedback-text').value.trim();
+                saveState();
+                document.getElementById('feedback-saved-note')?.classList.remove('hidden');
+                showToast(`Ďakujeme za hodnotenie ${state.rating} / 5!`);
+            };
+
+            function renderAll() {
+                renderStats();
+                renderProjectsList();
+                renderActivePlayer();
+                renderChecklist();
+                renderFeedback();
+            }
+
+            // Štart
+            renderAuthView();
+        })();
+    </script>
+</body>
+</html>
