@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="sk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt – Click&amp;Roll | Produkčný dispečing, Dopyt &amp; Konzultácia</title>
+    <meta name="description" content="Kontaktujte produkčné štúdio Click&Roll vo Vranove nad Topľou. Rezervujte si 15-minútový úvodný hovor, vyžiadajte si ponuku na mesačný balík, event alebo 4K dron. Doprava do 30 km za 0 €.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#FAF9F6',
+                        sand: '#F1EFE9',
+                        ink: '#111318',
+                        slatex: '#525866',
+                        line: '#E5E2DC',
+                        cobalt: {
+                            DEFAULT: '#1D4ED8',
+                            hover: '#1E40AF',
+                            soft: '#EFF6FF',
+                        },
+                        terracotta: {
+                            DEFAULT: '#D95D39',
+                            soft: '#FFF3EF',
+                        },
+                        midnight: '#111827',
+                    },
+                    fontFamily: {
+                        display: ['"Syne"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Syne, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #111318;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background-color: #1D4ED8;
+            color: #FFFFFF;
+        }
+
+        /* Jemná architektonická mriežka v Hero sekcii */
+        .hero-grid-bg {
+            background-color: #FAF9F6;
+            background-image:
+                linear-gradient(to right, rgba(17, 19, 24, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 19, 24, 0.045) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+
+        /* Karty s jemným tieňom a mikro-interakciou */
+        .studio-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E2DC;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease;
+        }
+        .studio-card:hover {
+            transform: translateY(-3px);
+            border-color: #C9C4B5;
+            box-shadow: 0 14px 30px -10px rgba(17, 19, 24, 0.08);
+        }
+
+        /* Scroll-reveal animácia */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 1. FIXNÁ NAVIGÁCIA V HLAVIČKE -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-line">
+        <div class="max-w-[1320px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            
+            <!-- Logo Click&Roll s terakotovým "&" -->
+            <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html')" class="flex items-center space-x-2.5 group shrink-0">
+                <span class="w-3 h-3 rounded-sm bg-cobalt group-hover:bg-terracotta transition-colors"></span>
+                <span class="font-display font-extrabold text-lg sm:text-xl tracking-[-0.02em] text-ink">
+                    Click<span class="text-terracotta">&amp;</span>Roll
+                </span>
+            </a>
+
+            <!-- Stredná navigácia -->
+            <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slatex">
+                <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html')" class="hover:text-ink transition-colors">Domov</a>
+                <a href="sluzby.html" onclick="handleNavPreview(event, 'Služby', 'sluzby.html')" class="hover:text-ink transition-colors">Služby</a>
+                <a href="cennik.html" onclick="handleNavPreview(event, 'Cenník', 'cennik.html')" class="hover:text-ink transition-colors">Cenník</a>
+                <a href="kontakt.html" class="text-cobalt font-bold relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-cobalt">Kontakt</a>
+                <a href="klient.html" onclick="handleNavPreview(event, 'Klientska zóna', 'klient.html')" class="inline-flex items-center space-x-1.5 font-mono text-xs font-bold px-3 py-1.5 rounded-lg bg-cobalt-soft text-cobalt border border-cobalt/20 hover:bg-cobalt hover:text-white transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse"></span>
+                    <span>Klientská zóna</span>
+                </a>
+            </nav>
+
+            <!-- Pravá strana: CTA + Mobilné menu -->
+            <div class="flex items-center space-x-3">
+                <a href="#brief-form" class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-lg bg-cobalt hover:bg-cobalt-hover text-white text-xs font-bold tracking-wide shadow-sm transition-colors">
+                    Rezervovať hovor →
+                </a>
+                <button type="button" id="mobile-menu-btn" aria-label="Otvoriť menu" class="lg:hidden font-mono text-xs font-bold uppercase px-3 py-2 rounded-lg border border-line bg-white text-ink">
+                    Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- Responzívne mobilné menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-line px-4 py-5 space-y-3 text-sm shadow-lg">
+            <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html'); closeMobileMenu();" class="block py-1.5 text-slatex hover:text-ink">Domov</a>
+            <a href="sluzby.html" onclick="handleNavPreview(event, 'Služby', 'sluzby.html'); closeMobileMenu();" class="block py-1.5 text-slatex hover:text-ink">Služby</a>
+            <a href="cennik.html" onclick="handleNavPreview(event, 'Cenník', 'cennik.html'); closeMobileMenu();" class="block py-1.5 text-slatex hover:text-ink">Cenník</a>
+            <a href="kontakt.html" onclick="closeMobileMenu()" class="block py-1.5 text-cobalt font-bold">Kontakt</a>
+            <a href="klient.html" onclick="handleNavPreview(event, 'Klientska zóna', 'klient.html'); closeMobileMenu();" class="block py-1.5 text-terracotta font-bold">● Klientská zóna</a>
+            <div class="pt-3 border-t border-line">
+                <a href="#brief-form" onclick="closeMobileMenu()" class="block text-center w-full py-2.5 rounded-lg bg-cobalt text-white text-xs font-bold">
+                    Rezervovať hovor →
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast notifikácia (bez použitia alert) -->
+    <div id="studio-toast" class="fixed bottom-6 right-6 z-50 hidden bg-midnight text-white border border-cobalt rounded-xl px-5 py-3.5 shadow-2xl font-mono text-xs flex items-center space-x-3 max-w-md">
+        <span class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+        <span id="studio-toast-text">Skopírované do schránky.</span>
+    </div>
+
+    <main id="top" class="pt-16 sm:pt-20">
+
+        <!-- 2. HERO & PRODUKČNÝ DISPEČING -->
+        <section class="hero-grid-bg border-b border-line">
+            <div class="max-w-[1320px] mx-auto px-4 sm:px-8 py-14 sm:py-20 lg:py-24">
+                
+                <!-- Horný stavový riadok -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+                    <span class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-terracotta-soft border border-terracotta/25 font-mono text-xs font-bold text-terracotta">
+                        <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+                        <span>KONTAKT &amp; PRODUKČNÝ DISPEČING • VRANOV NAD TOPĽOU</span>
+                    </span>
+
+                    <div class="inline-flex flex-wrap items-center gap-3 px-3.5 py-1.5 rounded-full bg-white border border-line font-mono text-xs shadow-xs">
+                        <span class="text-slatex">BA / CET: <strong id="live-cet-clock" class="text-ink">--:--</strong></span>
+                        <span class="text-line">|</span>
+                        <span class="inline-flex items-center space-x-1.5 text-cobalt font-bold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span>Kapacity pre nové projekty: Otvorené</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Hlavný nadpis a popis -->
+                <div class="max-w-4xl mb-12">
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[60px] tracking-tight leading-[1.04] text-ink mb-6">
+                        Poďme premeniť váš nápad na obsah, <span class="text-cobalt">ktorý zastaví scrollovanie.</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slatex max-w-2xl leading-relaxed">
+                        Odpovedáme rýchlo — v pracovných dňoch do <strong class="text-ink font-semibold">24 hodín</strong>. Vo <strong class="text-ink font-semibold">Vranove nad Topľou a okolí do 30 km</strong> máte dopravu pri balíkoch za <span class="font-mono font-bold text-terracotta">0 €</span> a pravidelne natáčame po celom východnom aj celom Slovensku.
+                    </p>
+                </div>
+
+                <!-- 3 rýchle kontaktné karty -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Karta 1: E-mail s 1-klik kopírovaním -->
+                    <div class="studio-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="font-mono text-[11px] font-bold text-cobalt uppercase">01 / E-MAILOVÝ DISPEČING</span>
+                                <a href="mailto:ahoj@clickandroll.sk" class="block font-display font-bold text-xl sm:text-2xl text-ink hover:text-cobalt transition-colors mt-1 break-all">
+                                    ahoj@clickandroll.sk
+                                </a>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                    <path d="M3 7l9 6 9-6"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-line flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs text-slatex">Odpoveď do 24 hodín</span>
+                            <button type="button" onclick="copyTextToClipboard('ahoj@clickandroll.sk', 'E-mail ahoj@clickandroll.sk skopírovaný do schránky.')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-cobalt hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                Kopírovať e-mail
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Karta 2: Telefón / WhatsApp -->
+                    <div class="studio-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="font-mono text-[11px] font-bold text-terracotta uppercase">02 / TELEFÓN &amp; WHATSAPP</span>
+                                <a href="tel:+421904123456" class="block font-display font-bold text-xl sm:text-2xl text-ink hover:text-terracotta transition-colors mt-1">
+                                    +421 904 123 456
+                                </a>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-line flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs text-slatex">Po – Pia, 08:30 – 17:30</span>
+                            <button type="button" onclick="copyTextToClipboard('+421 904 123 456', 'Telefónne číslo +421 904 123 456 skopírované.')" class="px-3 py-1.5 rounded-lg bg-alabaster hover:bg-terracotta hover:text-white border border-line font-mono text-[11px] font-bold text-ink transition-colors">
+                                Kopírovať číslo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Karta 3: Základňa & Výjazdy -->
+                    <div class="studio-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="font-mono text-[11px] font-bold text-cobalt uppercase">03 / ZÁKLADŇA &amp; VÝJAZDY</span>
+                                <div class="font-display font-bold text-xl sm:text-2xl text-ink mt-1">
+                                    Vranov nad Topľou • Celé Slovensko
+                                </div>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/>
+                                    <circle cx="12" cy="11" r="2.2"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-line flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs font-bold text-terracotta">0 € doprava do 30 km</span>
+                            <a href="#posobnost" class="font-mono text-xs font-bold text-cobalt hover:underline">
+                                Mapa &amp; výjazdy ↓
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. SEKCIA 01 / TRI CESTY SPOLUPRÁCE & MINI-PLÁNOVAČ KONZULTÁCIE -->
+        <section id="cesty" class="scroll-mt-24 border-b border-line py-16 sm:py-24 reveal-section">
+            <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <span class="font-mono text-xs font-bold text-cobalt uppercase tracking-widest block mb-2">01 / TRI CESTY SPOLUPRÁCE &amp; MINI-PLÁNOVAČ</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight">
+                            Vyberte si smer a rezervujte termín hovoru
+                        </h2>
+                    </div>
+                    <p class="text-sm text-slatex max-w-md">
+                        Kliknutím na vybranú cestu alebo termín hovoru sa údaje automaticky prenesú do produkčného briefu nižšie.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    
+                    <!-- Ľavé 2 stĺpce (7 cols): 3 karty ciest spolupráce -->
+                    <div class="lg:col-span-7 grid grid-cols-1 gap-5">
+                        
+                        <!-- Cesta 01 -->
+                        <button type="button" onclick="selectRouteCard('GROW balíček (od 550 €)', ['Reels & TikTok', 'Produktové & Priestorové foto', 'Kompletná správa sietí'])" class="studio-card text-left rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+                            <div class="space-y-1.5">
+                                <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                                    <span class="px-2.5 py-0.5 rounded bg-cobalt text-white font-bold">01</span>
+                                    <span class="font-bold text-cobalt uppercase">Mesačné balíky pre firmy</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl text-ink group-hover:text-cobalt transition-colors">
+                                    Pravidelný obsah a kompletná správa profilov
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slatex leading-relaxed">
+                                    START <strong class="text-ink">od 350 €</strong>, GROW <strong class="text-ink">od 550 €</strong> alebo PRO <strong class="text-ink">od 800 €</strong> mesačne vrátane natáčacieho bloku a mesačného reportu.
+                                </p>
+                            </div>
+                            <span class="px-4 py-2.5 rounded-xl bg-alabaster group-hover:bg-cobalt group-hover:text-white border border-line font-mono text-xs font-bold text-ink shrink-0 transition-colors">
+                                Predvyplniť →
+                            </span>
+                        </button>
+
+                        <!-- Cesta 02 -->
+                        <button type="button" onclick="selectRouteCard('Event / Oslava / Dron', ['Eventové video & foto', '4K Dron zábery'])" class="studio-card text-left rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+                            <div class="space-y-1.5">
+                                <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                                    <span class="px-2.5 py-0.5 rounded bg-terracotta text-white font-bold">02</span>
+                                    <span class="font-bold text-terracotta uppercase">Eventy, oslavy &amp; 4K dron</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl text-ink group-hover:text-terracotta transition-colors">
+                                    Aftermovie videá, foto reportáže a letecké zábery
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slatex leading-relaxed">
+                                    Video a foto reportáže z podujatí, koncertov, športu či osláv <strong class="text-ink">od 250 €</strong>, svadobné highlighty <strong class="text-ink">od 290 €</strong> a 4K dron <strong class="text-ink">od 120 €</strong>.
+                                </p>
+                            </div>
+                            <span class="px-4 py-2.5 rounded-xl bg-alabaster group-hover:bg-terracotta group-hover:text-white border border-line font-mono text-xs font-bold text-ink shrink-0 transition-colors">
+                                Predvyplniť →
+                            </span>
+                        </button>
+
+                        <!-- Cesta 03 -->
+                        <button type="button" onclick="selectRouteCard('Jednorazové video / foto', ['Reklamný / Náborový spot', 'Podcast & Strih'])" class="studio-card text-left rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+                            <div class="space-y-1.5">
+                                <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                                    <span class="px-2.5 py-0.5 rounded bg-ink text-white font-bold">03</span>
+                                    <span class="font-bold text-ink uppercase">Individuálny projekt alebo Klientská zóna</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl text-ink group-hover:text-cobalt transition-colors">
+                                    Reklamné spoty, podcasty, gastro foto alebo správa sietí
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slatex leading-relaxed">
+                                    Jednorazové projekty na mieru bez viazanosti. Ste už náš klient? Prihláste sa priamo do <a href="klient.html" onclick="event.stopPropagation(); handleNavPreview(event, 'Klientska zóna', 'klient.html')" class="text-cobalt font-bold underline">Klientskej zóny</a>.
+                                </p>
+                            </div>
+                            <span class="px-4 py-2.5 rounded-xl bg-alabaster group-hover:bg-cobalt group-hover:text-white border border-line font-mono text-xs font-bold text-ink shrink-0 transition-colors">
+                                Predvyplniť →
+                            </span>
+                        </button>
+
+                    </div>
+
+                    <!-- Pravý stĺpec (5 cols): 15-minútový úvodný hovor (Mini-plánovač) -->
+                    <div class="lg:col-span-5 rounded-3xl bg-white border-2 border-cobalt p-6 sm:p-8 shadow-md flex flex-col justify-between space-y-6">
+                        <div class="space-y-5">
+                            <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-line font-mono text-xs">
+                                <span class="font-bold text-ink">15-MINÚTOVÝ ÚVODNÝ HOVOR</span>
+                                <span class="px-2.5 py-0.5 rounded bg-cobalt-soft text-cobalt font-bold">BEZPLATNE</span>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slatex leading-relaxed">
+                                Zvoľte si preferovaný deň a čas. Termín sa okamžite prepojí s formulárom nižšie a potvrdíme vám ho telefonicky alebo cez Google Meet.
+                            </p>
+
+                            <!-- Výber dňa -->
+                            <div>
+                                <span class="block font-mono text-[11px] font-bold uppercase text-ink mb-2">1. Preferovaný deň:</span>
+                                <div class="grid grid-cols-3 gap-2 font-mono text-xs" id="planner-days">
+                                    <button type="button" onclick="setPlannerDay('Zajtra', this)" class="pday-btn py-2.5 px-2 rounded-xl bg-cobalt text-white font-bold text-center shadow-xs transition-colors">
+                                        Zajtra
+                                    </button>
+                                    <button type="button" onclick="setPlannerDay('Tento týždeň', this)" class="pday-btn py-2.5 px-2 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-center transition-colors">
+                                        Tento týždeň
+                                    </button>
+                                    <button type="button" onclick="setPlannerDay('Budúci týždeň', this)" class="pday-btn py-2.5 px-2 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-center transition-colors">
+                                        Budúci týždeň
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Výber časového slotu -->
+                            <div>
+                                <span class="block font-mono text-[11px] font-bold uppercase text-ink mb-2">2. Časové okno (CET):</span>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs" id="planner-times">
+                                    <button type="button" onclick="setPlannerTime('09:30', this)" class="ptime-btn py-2.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-center transition-colors">
+                                        09:30
+                                    </button>
+                                    <button type="button" onclick="setPlannerTime('11:00', this)" class="ptime-btn py-2.5 rounded-xl bg-cobalt text-white font-bold text-center shadow-xs transition-colors">
+                                        11:00
+                                    </button>
+                                    <button type="button" onclick="setPlannerTime('14:00', this)" class="ptime-btn py-2.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-center transition-colors">
+                                        14:00
+                                    </button>
+                                    <button type="button" onclick="setPlannerTime('16:00', this)" class="ptime-btn py-2.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-center transition-colors">
+                                        16:00
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-line space-y-3">
+                            <div class="p-3 rounded-xl bg-alabaster border border-line font-mono text-xs flex items-center justify-between">
+                                <span class="text-slatex">Vybraný slot:</span>
+                                <span id="planner-selected-summary" class="font-bold text-cobalt">Zajtra o 11:00 (15 min.)</span>
+                            </div>
+                            <a href="#brief-form" class="block text-center w-full py-3.5 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-colors">
+                                Pokračovať na krátky brief ↓
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SEKCIA 02 / INTERAKTÍVNY PRODUKČNÝ BRIEF & ARCHÍVNY POTVRDZOVACÍ LIST -->
+        <section id="brief-form" class="scroll-mt-24 bg-sand border-b border-line py-16 sm:py-24 reveal-section">
+            <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+                
+                <div class="max-w-2xl mb-10">
+                    <span class="font-mono text-xs font-bold text-terracotta uppercase tracking-widest block mb-2">02 / PRODUKČNÝ BRIEF &amp; NEZÁVÄZNÝ DOPYT</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight mb-3">
+                        Odošlite krátke zadanie do 60 sekúnd
+                    </h2>
+                    <p class="text-sm sm:text-base text-slatex">
+                        Naklikajte si typ spolupráce, vyberte oblasti, o ktoré máte záujem, a my vám pripravíme presný návrh postupu a cenovú kalkuláciu vopred.
+                    </p>
+                </div>
+
+                <!-- Formulár -->
+                <form id="contact-brief-form" onsubmit="handleBriefSubmit(event)" class="rounded-3xl bg-white border border-line p-6 sm:p-10 shadow-sm space-y-8">
+                    
+                    <!-- Krok 1: Výber typu spolupráce -->
+                    <div class="space-y-3">
+                        <label class="block font-mono text-xs font-bold uppercase text-ink">
+                            Krok 1 / Vyberte typ spolupráce *
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 font-mono text-xs" id="collab-type-group">
+                            <button type="button" onclick="setCollabType('START balíček (od 350 €)', this)" class="ctype-btn p-3.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-left transition-colors">
+                                START balíček (od 350 €)
+                            </button>
+                            <button type="button" onclick="setCollabType('GROW balíček (od 550 €)', this)" class="ctype-btn p-3.5 rounded-xl bg-cobalt text-white font-bold text-left shadow-xs transition-colors">
+                                GROW balíček (od 550 €)
+                            </button>
+                            <button type="button" onclick="setCollabType('PRO balíček (od 800 €)', this)" class="ctype-btn p-3.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-left transition-colors">
+                                PRO balíček (od 800 €)
+                            </button>
+                            <button type="button" onclick="setCollabType('Event / Oslava / Dron', this)" class="ctype-btn p-3.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-left transition-colors">
+                                Event / Oslava / Dron
+                            </button>
+                            <button type="button" onclick="setCollabType('Jednorazové video / foto', this)" class="ctype-btn p-3.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-left transition-colors">
+                                Jednorazové video / foto
+                            </button>
+                            <button type="button" onclick="setCollabType('Vlastná kombinácia', this)" class="ctype-btn p-3.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-left transition-colors">
+                                Vlastná kombinácia
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Krok 2: Oblasti záujmu (multi-select chips) -->
+                    <div class="pt-6 border-t border-line space-y-3">
+                        <label class="block font-mono text-xs font-bold uppercase text-ink">
+                            Krok 2 / O aké výstupy máte záujem? (môžete označiť viac možností)
+                        </label>
+                        <div class="flex flex-wrap gap-2.5 font-mono text-xs" id="interest-chips-group">
+                            <button type="button" data-chip="Reels & TikTok" onclick="toggleInterestChip(this)" class="ichip-btn px-3.5 py-2.5 rounded-xl bg-cobalt-soft border border-cobalt text-cobalt font-bold transition-colors">
+                                ✓ Reels &amp; TikTok
+                            </button>
+                            <button type="button" data-chip="Reklamný / Náborový spot" onclick="toggleInterestChip(this)" class="ichip-btn px-3.5 py-2.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold transition-colors">
+                                Reklamný / Náborový spot
+                            </button>
+                            <button type="button" data-chip="Produktové & Priestorové foto" onclick="toggleInterestChip(this)" class="ichip-btn px-3.5 py-2.5 rounded-xl bg-cobalt-soft border border-cobalt text-cobalt font-bold transition-colors">
+                                ✓ Produktové &amp; Priestorové foto
+                            </button>
+                            <button type="button" data-chip="Eventové video & foto" onclick="toggleInterestChip(this)" class="ichip-btn px-3.5 py-2.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold transition-colors">
+                                Eventové video &amp; foto
+                            </button>
+                            <button type="button" data-chip="4K Dron zábery" onclick="toggleInterestChip(this)" class="ichip-btn px-3.5 py-2.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold transition-colors">
+                                4K Dron zábery
+                            </button>
+                            <button type="button" data-chip="Kompletná správa sietí" onclick="toggleInterestChip(this)" class="ichip-btn px-3.5 py-2.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold transition-colors">
+                                Kompletná správa sietí
+                            </button>
+                            <button type="button" data-chip="Podcast & Strih" onclick="toggleInterestChip(this)" class="ichip-btn px-3.5 py-2.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold transition-colors">
+                                Podcast &amp; Strih
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Krok 3: Kontaktné údaje & Lokalita -->
+                    <div class="pt-6 border-t border-line space-y-5">
+                        <div class="font-mono text-xs font-bold uppercase text-ink">
+                            Krok 3 / Kontaktné údaje &amp; detaily projektu
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div>
+                                <label for="bf-name" class="block font-mono text-[11px] font-bold text-slatex uppercase mb-1.5">Meno a priezvisko *</label>
+                                <input type="text" id="bf-name" required placeholder="napr. Martin Kováč" class="w-full px-3.5 py-3 rounded-xl bg-alabaster border border-line text-ink placeholder-gray-400 focus:outline-none focus:border-cobalt text-sm">
+                            </div>
+
+                            <div>
+                                <label for="bf-company" class="block font-mono text-[11px] font-bold text-slatex uppercase mb-1.5">Firma / Názov projektu</label>
+                                <input type="text" id="bf-company" placeholder="napr. Bistro Mlyn / Firemný event" class="w-full px-3.5 py-3 rounded-xl bg-alabaster border border-line text-ink placeholder-gray-400 focus:outline-none focus:border-cobalt text-sm">
+                            </div>
+
+                            <div>
+                                <label for="bf-email" class="block font-mono text-[11px] font-bold text-slatex uppercase mb-1.5">E-mail *</label>
+                                <input type="email" id="bf-email" required placeholder="martin@firma.sk" class="w-full px-3.5 py-3 rounded-xl bg-alabaster border border-line text-ink placeholder-gray-400 focus:outline-none focus:border-cobalt text-sm">
+                            </div>
+
+                            <div>
+                                <label for="bf-phone" class="block font-mono text-[11px] font-bold text-slatex uppercase mb-1.5">Telefón</label>
+                                <input type="tel" id="bf-phone" placeholder="+421 9XX XXX XXX" class="w-full px-3.5 py-3 rounded-xl bg-alabaster border border-line text-ink placeholder-gray-400 focus:outline-none focus:border-cobalt text-sm">
+                            </div>
+
+                            <div>
+                                <label for="bf-location" class="block font-mono text-[11px] font-bold text-slatex uppercase mb-1.5">Mesto / Lokalita natáčania</label>
+                                <input type="text" id="bf-location" placeholder="napr. Vranov nad Topľou, Prešov, Košice..." class="w-full px-3.5 py-3 rounded-xl bg-alabaster border border-line text-ink placeholder-gray-400 focus:outline-none focus:border-cobalt text-sm">
+                            </div>
+
+                            <div>
+                                <label for="bf-callslot" class="block font-mono text-[11px] font-bold text-slatex uppercase mb-1.5">Preferovaný termín hovoru</label>
+                                <input type="text" id="bf-callslot" value="Zajtra o 11:00 (15 min.)" class="w-full px-3.5 py-3 rounded-xl bg-cobalt-soft/75 border border-cobalt/30 text-cobalt font-mono text-xs font-bold focus:outline-none focus:border-cobalt">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="bf-notes" class="block font-mono text-[11px] font-bold text-slatex uppercase mb-1.5">Stručný popis projektu a cieľa *</label>
+                            <textarea id="bf-notes" rows="4" required placeholder="Napíšte nám krátko o vašej firme, produktoch, sociálnych sieťach alebo o termíne a type podujatia..." class="w-full px-3.5 py-3 rounded-xl bg-alabaster border border-line text-ink placeholder-gray-400 focus:outline-none focus:border-cobalt text-sm"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                            <label class="flex items-start space-x-2.5 cursor-pointer">
+                                <input type="checkbox" id="bf-gdpr" required class="accent-[#1D4ED8] w-4 h-4 mt-0.5">
+                                <span class="text-xs text-slatex leading-relaxed">
+                                    Súhlasím so spracovaním osobných údajov štúdiom Click&amp;Roll za účelom vypracovania cenovej ponuky a spätného kontaktu.
+                                </span>
+                            </label>
+
+                            <button type="submit" class="px-7 py-4 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-colors shrink-0">
+                                Odoslať produkčný brief →
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <!-- Archívny potvrdzovací list po odoslaní (DOPYT-2026-XXXX) -->
+                <div id="brief-receipt" class="hidden rounded-3xl bg-white border-2 border-cobalt p-6 sm:p-10 shadow-lg space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-line font-mono text-xs">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="px-2.5 py-1 rounded bg-terracotta text-white font-bold">DISPEČING POTVRDENÝ</span>
+                            <span class="text-slatex">ARCHÍVNY ZÁZNAM CLICK&amp;ROLL</span>
+                        </div>
+                        <span id="rec-code" class="text-sm font-bold text-ink bg-alabaster px-3 py-1 rounded-lg border border-line">DOPYT-2026-4821</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-ink">
+                            Ďakujeme, váš produkčný brief sme zaevidovali!
+                        </h3>
+                        <p class="text-sm text-slatex max-w-2xl leading-relaxed">
+                            Náš produkčný tím si prejde vaše zadanie a ozve sa vám v pracovných dňoch do 24 hodín (alebo v zvolenom termíne úvodného hovoru) s návrhom postupu a presnou kalkuláciou.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-5 rounded-2xl bg-alabaster border border-line font-mono text-xs">
+                        <div class="space-y-2.5">
+                            <div>
+                                <span class="text-slatex block text-[10px] uppercase">KLIENT / PROJEKT</span>
+                                <span id="rec-client" class="font-bold text-ink"></span>
+                            </div>
+                            <div>
+                                <span class="text-slatex block text-[10px] uppercase">KONTAKT</span>
+                                <span id="rec-contact" class="font-bold text-ink"></span>
+                            </div>
+                            <div>
+                                <span class="text-slatex block text-[10px] uppercase">LOKALITA NATÁČANIA</span>
+                                <span id="rec-location" class="font-bold text-ink"></span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <div>
+                                <span class="text-slatex block text-[10px] uppercase">TYP SPOLUPRÁCE</span>
+                                <span id="rec-collab" class="font-bold text-cobalt"></span>
+                            </div>
+                            <div>
+                                <span class="text-slatex block text-[10px] uppercase">VYBRANÉ VÝSTUPY</span>
+                                <span id="rec-interests" class="font-bold text-ink"></span>
+                            </div>
+                            <div>
+                                <span class="text-slatex block text-[10px] uppercase">PREFEROVANÝ TERMÍN HOVORU</span>
+                                <span id="rec-call" class="font-bold text-terracotta"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <button type="button" onclick="copyReceiptSummary()" class="px-5 py-3 rounded-xl bg-cobalt-soft hover:bg-cobalt hover:text-white border border-cobalt/25 text-cobalt font-mono text-xs font-bold transition-colors">
+                            Kopírovať súhrn dopytu
+                        </button>
+                        <button type="button" onclick="resetBriefForm()" class="px-5 py-3 rounded-xl bg-alabaster hover:bg-sand border border-line text-ink font-mono text-xs font-bold transition-colors">
+                            ← Vytvoriť nový dopyt
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. SEKCIA 03 / PÔSOBNOSŤ & DOPRAVA (KONTRASTNÝ TMAVÝ BLOK #111827) -->
+        <section id="posobnost" class="scroll-mt-24 bg-midnight text-white py-16 sm:py-24 reveal-section">
+            <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+                
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 mb-12 border-b border-white/15">
+                    <div>
+                        <span class="font-mono text-xs font-bold text-terracotta uppercase tracking-widest block mb-2">03 / PÔSOBNOSŤ &amp; DOPRAVA</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+                            Kde všade natáčame a ako počítame dopravu
+                        </h2>
+                    </div>
+                    <p class="text-sm text-gray-300 max-w-md">
+                        Sídlime vo Vranove nad Topľou, no naša technika je mobilná. Prídeme priamo do vašej prevádzky, kancelárie, haly alebo na miesto konania podujatia.
+                    </p>
+                </div>
+
+                <!-- 3 zóny pôsobnosti -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+                    
+                    <!-- Zóna 1 -->
+                    <div class="rounded-2xl bg-white/[0.06] border-2 border-cobalt p-6 space-y-3">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="px-2.5 py-0.5 rounded bg-cobalt text-white font-bold">ZÓNA 01 • DO 30 KM</span>
+                            <span class="text-terracotta font-bold">0 € DOPRAVA</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">
+                            Vranov nad Topľou &amp; bezprostredné okolie
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            Vranov nad Topľou, Humenné, Michalovce, Strážske, Hanušovce nad Topľou a okolité obce do 30 km majú výjazd pri produkčných balíkoch za <strong class="text-white">0 €</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Zóna 2 -->
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/15 p-6 space-y-3">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="px-2.5 py-0.5 rounded bg-white/10 text-white font-bold">ZÓNA 02 • VÝCHODNÉ SR</span>
+                            <span class="text-gray-300 font-semibold">ZVÝHODNENÝ VÝJAZD</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">
+                            Prešovský &amp; Košický kraj
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            Pravidelne natáčame v mestách Prešov, Košice, Bardejov, Sabinov, Stropkov, Svidník, Trebišov či Poprad. Cestovné náklady vám vždy uvedieme vopred v ponuke.
+                        </p>
+                    </div>
+
+                    <!-- Zóna 3 -->
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/15 p-6 space-y-3">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="px-2.5 py-0.5 rounded bg-white/10 text-white font-bold">ZÓNA 03 • CELÁ SR</span>
+                            <span class="text-terracotta font-semibold">CELODENNÉ &amp; EVENTY</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">
+                            Výjazdy po celom Slovensku
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            Pri celodenných produkciách, reklamných spotoch, 4K dronových výjazdoch alebo väčších eventoch cestujeme za klientmi po celej Slovenskej republike.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Rýchly prechod pre existujúcich klientov -->
+                <div class="rounded-2xl bg-white/[0.04] border border-white/15 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="font-mono text-xs font-bold text-terracotta uppercase">PRE EXISTUJÚCICH KLIENTOV CLICK&amp;ROLL</div>
+                        <p class="text-sm text-gray-200">
+                            Potrebujete skontrolovať Call Sheet najbližšieho natáčania alebo pripomienkovať rozpracované video?
+                        </p>
+                    </div>
+                    <a href="klient.html" onclick="handleNavPreview(event, 'Klientska zóna', 'klient.html')" class="px-5 py-3 rounded-xl bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-bold uppercase tracking-wider shrink-0 transition-colors">
+                        Vstúpiť do Klientskej zóny →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. SEKCIA 04 / ČASTÉ OTÁZKY PRED PRVÝM HOVOROM (FAQ ACCORDION) -->
+        <section id="faq" class="scroll-mt-24 py-16 sm:py-24 reveal-section">
+            <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+                
+                <div class="max-w-2xl mb-10">
+                    <span class="font-mono text-xs font-bold text-cobalt uppercase tracking-widest block mb-2">04 / ČASTÉ OTÁZKY PRED PRVÝM HOVOROM</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ink tracking-tight">
+                        Všetko dôležité pred začiatkom spolupráce
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    
+                    <div class="rounded-2xl bg-white border border-line overflow-hidden">
+                        <button type="button" onclick="toggleContactFaq(1)" class="w-full px-6 py-4.5 text-left text-sm sm:text-base font-bold text-ink flex justify-between items-center gap-4">
+                            <span>Ako rýchlo po úvodnom hovore vieme začať natáčať?</span>
+                            <span id="cfaq-icon-1" class="font-mono text-cobalt font-bold text-lg">−</span>
+                        </button>
+                        <div id="cfaq-body-1" class="px-6 pb-5 pt-3 text-xs sm:text-sm text-slatex leading-relaxed border-t border-line">
+                            Po krátkom 15-minútovom hovore vám do 24 hodín pošleme presný návrh balíka alebo rozpis služieb. Prvý natáčací termín vo Vranove nad Topľou a okolí dokážeme zvyčajne naplánovať už do 5 až 7 pracovných dní.
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-white border border-line overflow-hidden">
+                        <button type="button" onclick="toggleContactFaq(2)" class="w-full px-6 py-4.5 text-left text-sm sm:text-base font-bold text-ink flex justify-between items-center gap-4">
+                            <span>Čo všetko od nás potrebujete pripraviť pred natáčaním?</span>
+                            <span id="cfaq-icon-2" class="font-mono text-cobalt font-bold text-lg">+</span>
+                        </button>
+                        <div id="cfaq-body-2" class="hidden px-6 pb-5 pt-3 text-xs sm:text-sm text-slatex leading-relaxed border-t border-line">
+                            Nemusíte vymýšľať scenáre ani sa učiť texty naspamäť. Dva dni vopred dostanete jednoduchý Call Sheet so zoznamom záberov a 3 otázkami, na ktoré pred kamerou odpoviete vlastnými slovami priamo počas vašej práce.
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-white border border-line overflow-hidden">
+                        <button type="button" onclick="toggleContactFaq(3)" class="w-full px-6 py-4.5 text-left text-sm sm:text-base font-bold text-ink flex justify-between items-center gap-4">
+                            <span>Ako sa počítajú cestovné náklady mimo Vranova nad Topľou?</span>
+                            <span id="cfaq-icon-3" class="font-mono text-cobalt font-bold text-lg">+</span>
+                        </button>
+                        <div id="cfaq-body-3" class="hidden px-6 pb-5 pt-3 text-xs sm:text-sm text-slatex leading-relaxed border-t border-line">
+                            Do vzdialenosti 30 km od Vranova nad Topľou (napr. Humenné, Michalovce, Strážske, Hanušovce n/T) je doprava pri produkčných balíkoch za 0 €. Pri vzdialenejších lokalitách v rámci Prešovského, Košického kraja alebo celej SR uvádzame presnú cenu výjazdu vopred v cenovej ponuke.
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-white border border-line overflow-hidden">
+                        <button type="button" onclick="toggleContactFaq(4)" class="w-full px-6 py-4.5 text-left text-sm sm:text-base font-bold text-ink flex justify-between items-center gap-4">
+                            <span>Ako prebiehajú úpravy a schvaľovanie videí v Klientskej zóne?</span>
+                            <span id="cfaq-icon-4" class="font-mono text-cobalt font-bold text-lg">+</span>
+                        </button>
+                        <div id="cfaq-body-4" class="hidden px-6 pb-5 pt-3 text-xs sm:text-sm text-slatex leading-relaxed border-t border-line">
+                            Hotové videá a fotografie nahráme do Klientskej zóny Click&amp;Roll. Tam si ich pozriete v náhľade telefónu, jedným klikom zapíšete pripomienku ku konkrétnej sekunde videa a po zapracovaní výstup schválite na publikovanie.
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. PÄTIČKA CLICK&ROLL -->
+    <footer class="bg-sand border-t border-line py-12 text-xs text-slatex">
+        <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-line">
+                <div class="md:col-span-5 space-y-3">
+                    <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html')" class="inline-flex items-center space-x-2.5">
+                        <span class="w-2.5 h-2.5 rounded-sm bg-cobalt"></span>
+                        <span class="font-display font-extrabold text-lg tracking-[-0.02em] text-ink">
+                            Click<span class="text-terracotta">&amp;</span>Roll
+                        </span>
+                    </a>
+                    <p class="text-xs text-slatex max-w-sm leading-relaxed">
+                        Kreatívne a produkčné štúdio so sídlom vo Vranove nad Topľou. Krátke videá Reels/TikTok, reklamné spoty, fotografia, eventy, 4K dron a správa sociálnych sietí.
+                    </p>
+                </div>
+
+                <div class="md:col-span-4 space-y-2 font-mono text-xs">
+                    <div class="font-bold text-ink uppercase text-[11px]">Lokalita &amp; Kontakt</div>
+                    <div>Vranov nad Topľou • Prešov • Košice • Celá SR</div>
+                    <div>
+                        <a href="mailto:ahoj@clickandroll.sk" class="text-cobalt font-bold hover:underline">ahoj@clickandroll.sk</a>
+                    </div>
+                    <div>+421 904 123 456 • 0 € doprava do 30 km</div>
+                </div>
+
+                <div class="md:col-span-3 space-y-2 font-mono text-xs">
+                    <div class="font-bold text-ink uppercase text-[11px]">Podstránky</div>
+                    <div class="flex flex-col space-y-1.5">
+                        <a href="index.html" onclick="handleNavPreview(event, 'Domov', 'index.html')" class="hover:text-cobalt transition-colors">Domov</a>
+                        <a href="sluzby.html" onclick="handleNavPreview(event, 'Služby', 'sluzby.html')" class="hover:text-cobalt transition-colors">Služby</a>
+                        <a href="cennik.html" onclick="handleNavPreview(event, 'Cenník', 'cennik.html')" class="hover:text-cobalt transition-colors">Cenník</a>
+                        <a href="kontakt.html" class="text-cobalt font-bold">Kontakt</a>
+                        <a href="klient.html" onclick="handleNavPreview(event, 'Klientska zóna', 'klient.html')" class="hover:text-terracotta transition-colors">Klientská zóna</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px]">
+                <div>© 2026 Click&amp;Roll — Všetky práva vyhradené.</div>
+                <div class="flex items-center space-x-5">
+                    <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-cobalt transition-colors">Instagram</a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener" class="hover:text-cobalt transition-colors">TikTok</a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener" class="hover:text-cobalt transition-colors">YouTube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla JavaScript -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mobilné menu & Toast notifikácia
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            }
+            window.closeMobileMenu = function () {
+                if (mobileMenu) mobileMenu.classList.add('hidden');
+            };
+
+            function showToast(msg) {
+                const toast = document.getElementById('studio-toast');
+                const text = document.getElementById('studio-toast-text');
+                if (!toast || !text) return;
+                text.textContent = msg;
+                toast.classList.remove('hidden');
+                clearTimeout(window._crToast);
+                window._crToast = setTimeout(() => toast.classList.add('hidden'), 3400);
+            }
+
+            window.handleNavPreview = function (event, label, url) {
+                if (window.location.protocol === 'about:' || window.location.href.includes('srcdoc')) {
+                    event.preventDefault();
+                    showToast(`Podstránka „${label}“ (${url}) je prepojená v projekte Click&Roll.`);
+                }
+            };
+
+            // 2. Kopírovanie do schránky (cez execCommand pre 100% kompatibilitu v iFrame)
+            window.copyTextToClipboard = function (text, successMsg) {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(successMsg || 'Skopírované do schránky.');
+                } catch (e) {
+                    showToast('Text je pripravený na skopírovanie: ' + text);
+                }
+                document.body.removeChild(temp);
+            };
+
+            // 3. Živý slovenský čas (Europe/Bratislava)
+            function updateSlovakClock() {
+                const clockEl = document.getElementById('live-cet-clock');
+                if (!clockEl) return;
+                try {
+                    const now = new Date();
+                    const formatted = new Intl.DateTimeFormat('sk-SK', {
+                        timeZone: 'Europe/Bratislava',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }).format(now);
+                    clockEl.textContent = formatted;
+                } catch (e) {
+                    clockEl.textContent = '09:30';
+                }
+            }
+            updateSlovakClock();
+            setInterval(updateSlovakClock, 30000);
+
+            // 4. Scroll reveal animácia
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                });
+            }, { threshold: 0.08 });
+            document.querySelectorAll('.reveal-section').forEach(el => observer.observe(el));
+
+            // 5. Mini-plánovač 15-minútového hovoru
+            let selectedDay = 'Zajtra';
+            let selectedTime = '11:00';
+
+            function syncPlannerSlot() {
+                const text = `${selectedDay} o ${selectedTime} (15 min.)`;
+                const summaryEl = document.getElementById('planner-selected-summary');
+                const inputEl = document.getElementById('bf-callslot');
+                if (summaryEl) summaryEl.textContent = text;
+                if (inputEl) inputEl.value = text;
+            }
+
+            window.setPlannerDay = function (day, btnEl) {
+                selectedDay = day;
+                document.querySelectorAll('.pday-btn').forEach(btn => {
+                    btn.className = 'pday-btn py-2.5 px-2 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-center transition-colors';
+                });
+                if (btnEl) {
+                    btnEl.className = 'pday-btn py-2.5 px-2 rounded-xl bg-cobalt text-white font-bold text-center shadow-xs transition-colors';
+                }
+                syncPlannerSlot();
+            };
+
+            window.setPlannerTime = function (time, btnEl) {
+                selectedTime = time;
+                document.querySelectorAll('.ptime-btn').forEach(btn => {
+                    btn.className = 'ptime-btn py-2.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-center transition-colors';
+                });
+                if (btnEl) {
+                    btnEl.className = 'ptime-btn py-2.5 rounded-xl bg-cobalt text-white font-bold text-center shadow-xs transition-colors';
+                }
+                syncPlannerSlot();
+            };
+
+            // 6. Krok 1 & Krok 2 formulára (Typ spolupráce & Oblasti záujmu)
+            let selectedCollabType = 'GROW balíček (od 550 €)';
+            let selectedInterests = new Set(['Reels & TikTok', 'Produktové & Priestorové foto']);
+
+            window.setCollabType = function (typeLabel, btnEl) {
+                selectedCollabType = typeLabel;
+                document.querySelectorAll('.ctype-btn').forEach(btn => {
+                    if (btn.textContent.trim() === typeLabel) {
+                        btn.className = 'ctype-btn p-3.5 rounded-xl bg-cobalt text-white font-bold text-left shadow-xs transition-colors';
+                    } else {
+                        btn.className = 'ctype-btn p-3.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold text-left transition-colors';
+                    }
+                });
+                if (btnEl) {
+                    btnEl.className = 'ctype-btn p-3.5 rounded-xl bg-cobalt text-white font-bold text-left shadow-xs transition-colors';
+                }
+            };
+
+            function renderInterestChips() {
+                document.querySelectorAll('.ichip-btn').forEach(btn => {
+                    const chipName = btn.getAttribute('data-chip');
+                    if (selectedInterests.has(chipName)) {
+                        btn.className = 'ichip-btn px-3.5 py-2.5 rounded-xl bg-cobalt-soft border border-cobalt text-cobalt font-bold transition-colors';
+                        btn.textContent = '✓ ' + chipName;
+                    } else {
+                        btn.className = 'ichip-btn px-3.5 py-2.5 rounded-xl bg-alabaster border border-line text-slatex hover:text-ink font-semibold transition-colors';
+                        btn.textContent = chipName;
+                    }
+                });
+            }
+
+            window.toggleInterestChip = function (btnEl) {
+                const chipName = btnEl.getAttribute('data-chip');
+                if (!chipName) return;
+                if (selectedInterests.has(chipName)) {
+                    selectedInterests.delete(chipName);
+                } else {
+                    selectedInterests.add(chipName);
+                }
+                renderInterestChips();
+            };
+
+            window.selectRouteCard = function (collabLabel, chipsToActivate) {
+                setCollabType(collabLabel);
+                if (Array.isArray(chipsToActivate) && chipsToActivate.length > 0) {
+                    selectedInterests = new Set(chipsToActivate);
+                    renderInterestChips();
+                }
+                document.getElementById('brief-form').scrollIntoView({ behavior: 'smooth' });
+                showToast(`Predvyplnené: ${collabLabel}`);
+            };
+
+            // 7. Podpora URL parametrov (?balicek=... alebo ?sluzba=...) pri príchode z cennik.html / sluzby.html
+            function applyUrlPrefill() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const balicek = (params.get('balicek') || '').toLowerCase();
+                    const sluzba = (params.get('sluzba') || '').toLowerCase();
+
+                    if (balicek.includes('start')) {
+                        setCollabType('START balíček (od 350 €)');
+                    } else if (balicek.includes('grow')) {
+                        setCollabType('GROW balíček (od 550 €)');
+                    } else if (balicek.includes('pro')) {
+                        setCollabType('PRO balíček (od 800 €)');
+                    } else if (balicek.includes('event') || sluzba.includes('event') || sluzba.includes('dron')) {
+                        setCollabType('Event / Oslava / Dron');
+                        selectedInterests = new Set(['Eventové video & foto', '4K Dron zábery']);
+                        renderInterestChips();
+                    } else if (sluzba) {
+                        setCollabType('Jednorazové video / foto');
+                        const notesEl = document.getElementById('bf-notes');
+                        if (notesEl && !notesEl.value) {
+                            notesEl.value = `Mám záujem o službu: ${params.get('sluzba')}. `;
+                        }
+                    }
+                } catch (e) {
+                    // Ignorovať v prostredí bez URL query
+                }
+            }
+            applyUrlPrefill();
+
+            // 8. Odoslanie formulára a generovanie archívneho potvrdzovacieho listu (DOPYT-2026-XXXX)
+            let lastReceiptSummaryText = '';
+
+            window.handleBriefSubmit = function (event) {
+                event.preventDefault();
+                const name = document.getElementById('bf-name').value.trim();
+                const company = document.getElementById('bf-company').value.trim();
+                const email = document.getElementById('bf-email').value.trim();
+                const phone = document.getElementById('bf-phone').value.trim();
+                const location = document.getElementById('bf-location').value.trim() || 'Neuvedená (upresníme na hovore)';
+                const callSlot = document.getElementById('bf-callslot').value.trim() || `${selectedDay} o ${selectedTime} (15 min.)`;
+                const notes = document.getElementById('bf-notes').value.trim();
+
+                const rnd = Math.floor(1000 + Math.random() * 8999);
+                const code = `DOPYT-2026-${rnd}`;
+                const interestsText = selectedInterests.size > 0 ? Array.from(selectedInterests).join(', ') : 'Individuálny rozsah';
+                const clientDisplay = company ? `${name} • ${company}` : name;
+                const contactDisplay = phone ? `${email} • ${phone}` : email;
+
+                document.getElementById('rec-code').textContent = code;
+                document.getElementById('rec-client').textContent = clientDisplay;
+                document.getElementById('rec-contact').textContent = contactDisplay;
+                document.getElementById('rec-location').textContent = location;
+                document.getElementById('rec-collab').textContent = selectedCollabType;
+                document.getElementById('rec-interests').textContent = interestsText;
+                document.getElementById('rec-call').textContent = callSlot;
+
+                lastReceiptSummaryText = [
+                    `Click&Roll — Potvrdenie dopytu (${code})`,
+                    `Klient: ${clientDisplay}`,
+                    `Kontakt: ${contactDisplay}`,
+                    `Typ spolupráce: ${selectedCollabType}`,
+                    `Výstupy: ${interestsText}`,
+                    `Lokalita: ${location}`,
+                    `Termín hovoru: ${callSlot}`,
+                    `Zadanie: ${notes}`
+                ].join('\n');
+
+                document.getElementById('contact-brief-form').classList.add('hidden');
+                document.getElementById('brief-receipt').classList.remove('hidden');
+                document.getElementById('brief-form').scrollIntoView({ behavior: 'smooth' });
+                showToast(`Produkčný brief ${code} bol úspešne odoslaný.`);
+            };
+
+            window.copyReceiptSummary = function () {
+                if (lastReceiptSummaryText) {
+                    copyTextToClipboard(lastReceiptSummaryText, 'Súhrn dopytu bol skopírovaný do schránky.');
+                }
+            };
+
+            window.resetBriefForm = function () {
+                document.getElementById('contact-brief-form').reset();
+                syncPlannerSlot();
+                document.getElementById('brief-receipt').classList.add('hidden');
+                document.getElementById('contact-brief-form').classList.remove('hidden');
+            };
+
+            // 9. FAQ Akordeón
+            window.toggleContactFaq = function (num) {
+                const body = document.getElementById('cfaq-body-' + num);
+                const icon = document.getElementById('cfaq-icon-' + num);
+                if (!body || !icon) return;
+                const willOpen = body.classList.contains('hidden');
+                body.classList.toggle('hidden', !willOpen);
+                icon.textContent = willOpen ? '−' : '+';
+            };
+        })();
+    </script>
+</body>
+</html>
